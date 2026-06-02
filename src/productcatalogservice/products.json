@@ -1,0 +1,1528 @@
+{
+    "products": [
+        {
+            "id": "OLJCESPC7Z",
+            "name": "Sunglasses",
+            "description": "Add a modern touch to your outfits with these sleek aviator sunglasses.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 19,
+                "nanos": 990000000
+            },
+            "picture": "/static/img/products/sunglasses.jpg",
+            "categories": [
+                "accessories"
+            ]
+        },
+        {
+            "id": "66VCHSJNUP",
+            "name": "Tank Top",
+            "description": "Perfectly cropped cotton tank, with a scooped neckline.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 18,
+                "nanos": 990000000
+            },
+            "picture": "/static/img/products/tank-top.jpg",
+            "categories": [
+                "clothing",
+                "tops"
+            ]
+        },
+        {
+            "id": "1YMWWN1N4O",
+            "name": "Watch",
+            "description": "This gold-tone stainless steel watch will work with most of your outfits.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 109,
+                "nanos": 990000000
+            },
+            "picture": "/static/img/products/watch.jpg",
+            "categories": [
+                "accessories"
+            ]
+        },
+        {
+            "id": "L9ECAV7KIM",
+            "name": "Loafers",
+            "description": "A neat addition to your summer wardrobe.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 89,
+                "nanos": 990000000
+            },
+            "picture": "/static/img/products/loafers.jpg",
+            "categories": [
+                "footwear"
+            ]
+        },
+        {
+            "id": "2ZYFJ3GM2N",
+            "name": "Hairdryer",
+            "description": "This lightweight hairdryer has 3 heat and speed settings. It's perfect for travel.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 24,
+                "nanos": 990000000
+            },
+            "picture": "/static/img/products/hairdryer.jpg",
+            "categories": [
+                "hair",
+                "beauty"
+            ]
+        },
+        {
+            "id": "0PUK6V6EV0",
+            "name": "Candle Holder",
+            "description": "This small but intricate candle holder is an excellent gift.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 18,
+                "nanos": 990000000
+            },
+            "picture": "/static/img/products/candle-holder.jpg",
+            "categories": [
+                "decor",
+                "home"
+            ]
+        },
+        {
+            "id": "LS4PSXUNUM",
+            "name": "Salt & Pepper Shakers",
+            "description": "Add some flavor to your kitchen.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 18,
+                "nanos": 490000000
+            },
+            "picture": "/static/img/products/salt-and-pepper-shakers.jpg",
+            "categories": [
+                "kitchen"
+            ]
+        },
+        {
+            "id": "9SIQT8TOJO",
+            "name": "Bamboo Glass Jar",
+            "description": "This bamboo glass jar can hold 57 oz (1.7 l) and is perfect for any kitchen.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 5,
+                "nanos": 490000000
+            },
+            "picture": "/static/img/products/bamboo-glass-jar.jpg",
+            "categories": [
+                "kitchen"
+            ]
+        },
+        {
+            "id": "6E92ZMYYFZ",
+            "name": "Mug",
+            "description": "A simple mug with a mustard interior.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 8,
+                "nanos": 990000000
+            },
+            "picture": "/static/img/products/mug.jpg",
+            "categories": [
+                "kitchen"
+            ]
+        },
+        {
+            "id": "7VGAMER01X",
+            "name": "The Legend of Zelda: Tears of the Kingdom",
+            "description": "Nintendo's epic open-air adventure. Explore the vast floating islands above Hyrule and the dangerous depths below.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 69,
+                "nanos": 990000000
+            },
+            "picture": "/static/img/products/zelda-totk.jpg",
+            "categories": [
+                "video games",
+                "entertainment"
+            ]
+        },
+        {
+            "id": "8VGAMER02X",
+            "name": "Super Mario Odyssey",
+            "description": "Mario's globe-trotting 3D platforming adventure. Explore incredible kingdoms and rescue Princess Peach.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 59,
+                "nanos": 990000000
+            },
+            "picture": "/static/img/products/mario-odyssey.jpg",
+            "categories": [
+                "video games",
+                "entertainment"
+            ]
+        },
+        {
+            "id": "9VGAMER03X",
+            "name": "Animal Crossing: New Horizons",
+            "description": "Escape to a deserted island and create your own paradise.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 59,
+                "nanos": 990000000
+            },
+            "picture": "/static/img/products/animal-crossing.jpg",
+            "categories": [
+                "video games",
+                "entertainment"
+            ]
+        },
+        {
+            "id": "0LINGER01X",
+            "name": "Lace String Thong",
+            "description": "Our softest, stretchiest lace ever in a sexy string thong silhouette.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 14,
+                "nanos": 990000000
+            },
+            "picture": "/static/img/products/lace-string-thong.jpg",
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "1LINGER02X",
+            "name": "Lace Low-Rise Boyshort",
+            "description": "Ultra-low rise boyshort in our soft, stretchy lace with a hip-slung silhouette.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 19,
+                "nanos": 990000000
+            },
+            "picture": "/static/img/products/lace-boyshort.jpg",
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "2LINGER03X",
+            "name": "Wicked Unlined Lace Teddy",
+            "description": "A seductive unlined lace teddy with dramatic cutouts and strappy accents.",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 59,
+                "nanos": 990000000
+            },
+            "picture": "/static/img/products/lace-teddy.jpg",
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "XAJI0Y6DPB",
+            "name": "Spotted Spatula Set",
+            "description": "Heat-resistant silicone spatula set with 3 sizes. Perfect for scraping, folding, and spreading.",
+            "picture": "/static/img/products/spatula-set.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 14,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "HSAHXTHV3A",
+            "name": "Classic Chef's Knife",
+            "description": "Professional 8-inch chef's knife with high-carbon stainless steel blade and ergonomic handle.",
+            "picture": "/static/img/products/chef-knife.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 49,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "3ZMF8MDD4V",
+            "name": "Swivel Vegetable Peeler",
+            "description": "Sharp stainless steel swivel peeler with comfortable rubber grip handle.",
+            "picture": "/static/img/products/vegetable-peeler.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 8,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "30T9NT3W5U",
+            "name": "Stainless Garlic Press",
+            "description": "Heavy-duty garlic crusher with ergonomic handles. Easy to clean and dishwasher safe.",
+            "picture": "/static/img/products/garlic-press.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 12,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "ZBIKCIDKWN",
+            "name": "Nesting Measuring Cups",
+            "description": "Set of 6 stainless steel measuring cups with etched markings. Nest for compact storage.",
+            "picture": "/static/img/products/measuring-cups.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 16,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "NHJ7XVG0FN",
+            "name": "Porcelain Mixing Bowls",
+            "description": "Set of 3 nesting porcelain mixing bowls in assorted sizes. Microwave and dishwasher safe.",
+            "picture": "/static/img/products/mixing-bowls.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 29,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "9XUY41IBLJ",
+            "name": "Professional Colander",
+            "description": "Large 5-quart stainless steel colander with sturdy base and comfortable handles.",
+            "picture": "/static/img/products/colander.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 22,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "H75LXO6QJI",
+            "name": "Maple Cutting Board",
+            "description": "Thick end-grain maple cutting board. 18x12 inches with juice groove.",
+            "picture": "/static/img/products/cutting-board.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 44,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "UJV6OH9SDB",
+            "name": "Digital Kitchen Scale",
+            "description": "Precision digital scale with tare function. Measures up to 11 lbs in 1g increments.",
+            "picture": "/static/img/products/kitchen-scale.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 24,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "DW2PCN9T84",
+            "name": "Multifunction Vegetable Chopper",
+            "description": "All-in-one vegetable chopper with interchangeable blades for dicing, slicing, and grating.",
+            "picture": "/static/img/products/vegetable-chopper.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 34,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "AZYTJXEPQ8",
+            "name": "Adjustable Mandoline Slicer",
+            "description": "Professional mandoline with 5 adjustable thickness settings. Includes finger guard.",
+            "picture": "/static/img/products/mandoline-slicer.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 28,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "5JSG65KXVF",
+            "name": "Premium Kitchen Shears",
+            "description": "Heavy-duty stainless steel kitchen shears with micro-serrated blades. Detachable for cleaning.",
+            "picture": "/static/img/products/kitchen-shears.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 18,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "1T2TALA753",
+            "name": "Lemon Squeezer",
+            "description": "Sturdy stainless steel hand press juicer. Extracts maximum juice with minimum effort.",
+            "picture": "/static/img/products/lemon-squeezer.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 11,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "LC58DRC11E",
+            "name": "Pastry Blender",
+            "description": "Comfortable pastry cutter with stainless steel blades for blending butter into flour.",
+            "picture": "/static/img/products/pastry-blender.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 9,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "RTJ5PHT0HL",
+            "name": "French Rolling Pin",
+            "description": "Sleek tapered French rolling pin crafted from solid beechwood. Perfect for even rolling.",
+            "picture": "/static/img/products/rolling-pin.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 19,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "kitchen gadgets"
+            ]
+        },
+        {
+            "id": "9XPSEIMVIH",
+            "name": "Ceramic Toothbrush Holder",
+            "description": "Minimalist ceramic toothbrush holder with drainage holes. Holds up to 4 toothbrushes.",
+            "picture": "/static/img/products/toothbrush-holder.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 14,
+                "nanos": 990000000
+            },
+            "categories": [
+                "bathroom",
+                "home"
+            ]
+        },
+        {
+            "id": "CWI64CIYHE",
+            "name": "Automatic Soap Dispenser",
+            "description": "Motion-activated foam soap dispenser with adjustable volume. Runs on 4 AA batteries.",
+            "picture": "/static/img/products/soap-dispenser.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 24,
+                "nanos": 990000000
+            },
+            "categories": [
+                "bathroom",
+                "home"
+            ]
+        },
+        {
+            "id": "7UR23GDPPQ",
+            "name": "Modern Towel Rack",
+            "description": "Stainless steel freestanding towel rack with 3 bars. Holds up to 6 bath towels.",
+            "picture": "/static/img/products/towel-rack.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 39,
+                "nanos": 990000000
+            },
+            "categories": [
+                "bathroom",
+                "home"
+            ]
+        },
+        {
+            "id": "0Y9DOM5IGQ",
+            "name": "Corner Shower Caddy",
+            "description": "Adjustable rustproof aluminum shower caddy with 4 shelves and hooks.",
+            "picture": "/static/img/products/shower-caddy.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 28,
+                "nanos": 990000000
+            },
+            "categories": [
+                "bathroom",
+                "home"
+            ]
+        },
+        {
+            "id": "PKI7P5TB94",
+            "name": "Plush Bath Mat",
+            "description": "Extra-thick microfiber bath mat with non-slip backing. Machine washable. 30x20 inches.",
+            "picture": "/static/img/products/bath-mat.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 22,
+                "nanos": 990000000
+            },
+            "categories": [
+                "bathroom",
+                "home"
+            ]
+        },
+        {
+            "id": "874FRHOCN9",
+            "name": "Toilet Brush Set",
+            "description": "Sleek toilet brush with holder. Angled head for thorough cleaning. Matte finish.",
+            "picture": "/static/img/products/toilet-brush.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 16,
+                "nanos": 990000000
+            },
+            "categories": [
+                "bathroom",
+                "home"
+            ]
+        },
+        {
+            "id": "J2QP89UZFK",
+            "name": "Makeup Organizer",
+            "description": "Clear acrylic makeup organizer with 8 compartments and 2 drawers.",
+            "picture": "/static/img/products/makeup-organizer.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 19,
+                "nanos": 990000000
+            },
+            "categories": [
+                "bathroom",
+                "beauty"
+            ]
+        },
+        {
+            "id": "8UT0CVS4F8",
+            "name": "Bathroom Waste Bin",
+            "description": "Slim 3-gallon waste bin with step pedal and removable inner bucket.",
+            "picture": "/static/img/products/bathroom-bin.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 18,
+                "nanos": 990000000
+            },
+            "categories": [
+                "bathroom",
+                "home"
+            ]
+        },
+        {
+            "id": "CGVYIE6IVW",
+            "name": "Floating Bathroom Shelf",
+            "description": "Bamboo floating shelf with towel bar. 24 inches wide. Easy wall mount.",
+            "picture": "/static/img/products/bathroom-shelf.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 32,
+                "nanos": 990000000
+            },
+            "categories": [
+                "bathroom",
+                "home"
+            ]
+        },
+        {
+            "id": "PVS7HZIOYK",
+            "name": "Adhesive Robe Hook",
+            "description": "Set of 3 heavy-duty adhesive robe hooks. No drilling required. Holds up to 10 lbs each.",
+            "picture": "/static/img/products/robe-hook.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 9,
+                "nanos": 990000000
+            },
+            "categories": [
+                "bathroom",
+                "home"
+            ]
+        },
+        {
+            "id": "L1CQ99CHJ7",
+            "name": "Decorative Soap Dish",
+            "description": "Glazed ceramic soap dish with drainage ridges. Coordinates with any bathroom decor.",
+            "picture": "/static/img/products/soap-dish.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 7,
+                "nanos": 990000000
+            },
+            "categories": [
+                "bathroom",
+                "home"
+            ]
+        },
+        {
+            "id": "55NF4ZW9XA",
+            "name": "Electric Toothbrush Set",
+            "description": "Sonic electric toothbrush with 5 cleaning modes. Includes 2 brush heads and charging base.",
+            "picture": "/static/img/products/toothbrush-set.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 44,
+                "nanos": 990000000
+            },
+            "categories": [
+                "bathroom",
+                "beauty"
+            ]
+        },
+        {
+            "id": "3KX7EEDTJV",
+            "name": "Curved Claw Hammer",
+            "description": "16-oz steel hammer with shock-absorbing rubber grip and magnetic nail holder.",
+            "picture": "/static/img/products/hammer.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 18,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tools",
+                "hardware"
+            ]
+        },
+        {
+            "id": "ZHWJR64DPJ",
+            "name": "Precision Screwdriver Set",
+            "description": "32-piece precision screwdriver set with magnetic bits and rotating handle.",
+            "picture": "/static/img/products/screwdriver-set.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 22,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tools",
+                "hardware"
+            ]
+        },
+        {
+            "id": "A1WJ0TPAC5",
+            "name": "Retractable Tape Measure",
+            "description": "25-foot tape measure with auto-lock mechanism and padded rubber case.",
+            "picture": "/static/img/products/tape-measure.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 12,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tools",
+                "hardware"
+            ]
+        },
+        {
+            "id": "6T4UFEL624",
+            "name": "Torpedo Spirit Level",
+            "description": "9-inch aluminum level with 3 vials. Strong magnetic edge for hands-free use.",
+            "picture": "/static/img/products/level.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 14,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tools",
+                "hardware"
+            ]
+        },
+        {
+            "id": "6HID25OWF7",
+            "name": "Linesman Pliers",
+            "description": "8-inch heavy-duty linesman pliers with induction-hardened cutting edges.",
+            "picture": "/static/img/products/pliers.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 16,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tools",
+                "hardware"
+            ]
+        },
+        {
+            "id": "5935A0L725",
+            "name": "Combination Wrench Set",
+            "description": "8-piece metric combination wrench set. Chrome vanadium steel with polished finish.",
+            "picture": "/static/img/products/wrench-set.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 28,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tools",
+                "hardware"
+            ]
+        },
+        {
+            "id": "3J2D54I3QK",
+            "name": "Retractable Utility Knife",
+            "description": "Heavy-duty utility knife with quick-change blade mechanism and ergonomic handle.",
+            "picture": "/static/img/products/utility-knife.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 9,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tools",
+                "hardware"
+            ]
+        },
+        {
+            "id": "2IAGL58KXO",
+            "name": "Compact Power Drill",
+            "description": "12V cordless drill with 10 clutch settings. Includes battery, charger, and 20 bits.",
+            "picture": "/static/img/products/power-drill.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 59,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tools",
+                "hardware"
+            ]
+        },
+        {
+            "id": "9T7E8G8JDP",
+            "name": "Folding Hand Saw",
+            "description": "Sharp 7-inch folding saw with ergonomic handle and locking blade mechanism.",
+            "picture": "/static/img/products/hand-saw.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 16,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tools",
+                "hardware"
+            ]
+        },
+        {
+            "id": "0LVSNUJZA7",
+            "name": "Heavy-Duty Tool Box",
+            "description": "Durable plastic tool box with removable tray and metal latches. 18 compartments.",
+            "picture": "/static/img/products/tool-box.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 34,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tools",
+                "hardware"
+            ]
+        },
+        {
+            "id": "TZ0YNCXLL4",
+            "name": "Leather Work Gloves",
+            "description": "Premium goatskin work gloves with reinforced palm and elastic wrist.",
+            "picture": "/static/img/products/work-gloves.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 19,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tools",
+                "hardware"
+            ]
+        },
+        {
+            "id": "ZKLOOKEP7Y",
+            "name": "Tactical LED Flashlight",
+            "description": "1000-lumen rechargeable flashlight with zoomable beam. Waterproof and impact resistant.",
+            "picture": "/static/img/products/flashlight.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 29,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tools",
+                "hardware"
+            ]
+        },
+        {
+            "id": "6WKTAKPUXQ",
+            "name": "Waterproof Bluetooth Speaker",
+            "description": "Portable waterproof speaker with 360-degree sound. 12-hour battery life.",
+            "picture": "/static/img/products/bluetooth-speaker.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 39,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "electronics"
+            ]
+        },
+        {
+            "id": "PHR62GDSWM",
+            "name": "True Wireless Earbuds",
+            "description": "Ergonomic wireless earbuds with noise isolation and 24-hour total battery life.",
+            "picture": "/static/img/products/wireless-earbuds.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 49,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "electronics"
+            ]
+        },
+        {
+            "id": "31YIHAIR4C",
+            "name": "7-Port USB 3.0 Hub",
+            "description": "High-speed 7-port USB hub with individual power switches and LED indicators.",
+            "picture": "/static/img/products/usb-hub.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 22,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "electronics"
+            ]
+        },
+        {
+            "id": "OWGZRIXA11",
+            "name": "10000mAh Power Bank",
+            "description": "Ultra-slim 10000mAh portable charger with USB-C and dual USB outputs.",
+            "picture": "/static/img/products/power-bank.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 25,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "electronics"
+            ]
+        },
+        {
+            "id": "DPG8SBI4Q2",
+            "name": "Adjustable Phone Stand",
+            "description": "Foldable aluminum phone stand with adjustable viewing angle. Compatible with all phones.",
+            "picture": "/static/img/products/phone-stand.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 12,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "accessories"
+            ]
+        },
+        {
+            "id": "Y9V86WZS3T",
+            "name": "Laptop Sleeve Case",
+            "description": "Padded neoprene laptop sleeve with zipper closure. Fits up to 15.6-inch laptops.",
+            "picture": "/static/img/products/laptop-sleeve.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 19,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "accessories"
+            ]
+        },
+        {
+            "id": "60RJIW1SWJ",
+            "name": "Extended Mouse Pad",
+            "description": "Large 36x18 inch gaming mouse pad with stitched edges and non-slip rubber base.",
+            "picture": "/static/img/products/mouse-pad.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 16,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "electronics"
+            ]
+        },
+        {
+            "id": "CKJLTEIYZC",
+            "name": "HD Webcam 1080p",
+            "description": "Full HD 1080p webcam with built-in microphone and privacy shutter.",
+            "picture": "/static/img/products/webcam.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 34,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "electronics"
+            ]
+        },
+        {
+            "id": "OTOHP6VZ41",
+            "name": "LED Desk Lamp",
+            "description": "Adjustable LED desk lamp with 5 brightness levels and USB charging port.",
+            "picture": "/static/img/products/desk-lamp.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 29,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "home"
+            ]
+        },
+        {
+            "id": "NAM148P0TV",
+            "name": "Cable Management Box",
+            "description": "Hide power strips and cables in this wooden cable management box with ventilation slots.",
+            "picture": "/static/img/products/cable-organizer.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 24,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "home"
+            ]
+        },
+        {
+            "id": "HHPBMYOFQE",
+            "name": "Screen Cleaning Kit",
+            "description": "Professional screen cleaner with microfiber cloths and streak-free formula.",
+            "picture": "/static/img/products/screen-cleaner.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 8,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "accessories"
+            ]
+        },
+        {
+            "id": "WAOUAXEQBN",
+            "name": "Ergonomic Keyboard Wrist Rest",
+            "description": "Memory foam wrist rest with breathable fabric. Standard 18-inch width.",
+            "picture": "/static/img/products/wrist-rest.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 14,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "accessories"
+            ]
+        },
+        {
+            "id": "HL1N13JCAT",
+            "name": "Multi-Device Charging Dock",
+            "description": "Charge 4 devices simultaneously. Compatible with phones, watches, and earbuds.",
+            "picture": "/static/img/products/charging-dock.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 35,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "electronics"
+            ]
+        },
+        {
+            "id": "9MX2X18HAF",
+            "name": "Smart Wi-Fi Plug",
+            "description": "Voice-controlled smart plug compatible with Alexa and Google Assistant. Energy monitoring.",
+            "picture": "/static/img/products/smart-plug.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 18,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "electronics"
+            ]
+        },
+        {
+            "id": "EYUHZ1GV0E",
+            "name": "USB LED Strip Lights",
+            "description": "16.4ft RGB LED strip with remote control. Music sync mode and 16 million colors.",
+            "picture": "/static/img/products/led-strip.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 15,
+                "nanos": 990000000
+            },
+            "categories": [
+                "tech",
+                "home"
+            ]
+        },
+        {
+            "id": "38DALY8OZC",
+            "name": "Professional Pruning Shears",
+            "description": "Sharp titanium-coated bypass pruners with ergonomic sap-resistant handles.",
+            "picture": "/static/img/products/pruning-shears.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 22,
+                "nanos": 990000000
+            },
+            "categories": [
+                "gardening",
+                "outdoor"
+            ]
+        },
+        {
+            "id": "YWD14VE92M",
+            "name": "Gardening Gloves",
+            "description": "Breathable cotton gloves with nitrile-coated palms for excellent grip and puncture resistance.",
+            "picture": "/static/img/products/garden-gloves.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 12,
+                "nanos": 990000000
+            },
+            "categories": [
+                "gardening",
+                "outdoor"
+            ]
+        },
+        {
+            "id": "PNSM43D8W3",
+            "name": "3-Piece Garden Trowel Set",
+            "description": "Stainless steel hand trowel, cultivator, and weeder with comfortable rubberized grips.",
+            "picture": "/static/img/products/trowel-set.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 16,
+                "nanos": 990000000
+            },
+            "categories": [
+                "gardening",
+                "outdoor"
+            ]
+        },
+        {
+            "id": "ZP08J3TRP0",
+            "name": "Galvanized Watering Can",
+            "description": "2-gallon galvanized steel watering can with removable rose sprinkler head.",
+            "picture": "/static/img/products/watering-can.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 24,
+                "nanos": 990000000
+            },
+            "categories": [
+                "gardening",
+                "outdoor"
+            ]
+        },
+        {
+            "id": "J43D5IQVNB",
+            "name": "Adjustable Hose Nozzle",
+            "description": "8-pattern spray nozzle with trigger lock and ergonomic handle. Solid brass construction.",
+            "picture": "/static/img/products/hose-nozzle.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 14,
+                "nanos": 990000000
+            },
+            "categories": [
+                "gardening",
+                "outdoor"
+            ]
+        },
+        {
+            "id": "4GH2M5ZJA8",
+            "name": "Terracotta Plant Pot Set",
+            "description": "Set of 4 terracotta pots with saucers. 6, 8, 10, and 12 inch diameters.",
+            "picture": "/static/img/products/plant-pots.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 28,
+                "nanos": 990000000
+            },
+            "categories": [
+                "gardening",
+                "outdoor"
+            ]
+        },
+        {
+            "id": "DZR1YXR2DH",
+            "name": "Seed Starter Kit",
+            "description": "48-cell seed starter tray with humidity dome, water mat, and growing guide.",
+            "picture": "/static/img/products/seed-starter.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 18,
+                "nanos": 990000000
+            },
+            "categories": [
+                "gardening",
+                "outdoor"
+            ]
+        },
+        {
+            "id": "YLURTP0LZJ",
+            "name": "Garden Fork",
+            "description": "Heavy-duty stainless steel garden fork with D-grip handle for easy soil turning.",
+            "picture": "/static/img/products/garden-fork.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 26,
+                "nanos": 990000000
+            },
+            "categories": [
+                "gardening",
+                "outdoor"
+            ]
+        },
+        {
+            "id": "JEGET1GHR0",
+            "name": "Leaf Rake",
+            "description": "Flexible 24-inch leaf rake with ergonomic handle. Lightweight and easy to maneuver.",
+            "picture": "/static/img/products/garden-rake.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 19,
+                "nanos": 990000000
+            },
+            "categories": [
+                "gardening",
+                "outdoor"
+            ]
+        },
+        {
+            "id": "9SKDGIGATJ",
+            "name": "Kneeling Garden Pad",
+            "description": "Thick foam kneeling pad with waterproof cover and built-in tool pockets.",
+            "picture": "/static/img/products/garden-kneeler.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 15,
+                "nanos": 990000000
+            },
+            "categories": [
+                "gardening",
+                "outdoor"
+            ]
+        },
+        {
+            "id": "9TZE5R5UQP",
+            "name": "Wooden Bird Feeder",
+            "description": "Handcrafted cedar bird feeder with removable roof for easy filling. Holds 2 lbs of seed.",
+            "picture": "/static/img/products/bird-feeder.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 32,
+                "nanos": 990000000
+            },
+            "categories": [
+                "gardening",
+                "outdoor"
+            ]
+        },
+        {
+            "id": "GB7R3OCWBF",
+            "name": "Plant Label Set",
+            "description": "100-pack of weatherproof plant labels with soft pencil. Bamboo construction.",
+            "picture": "/static/img/products/plant-labels.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 8,
+                "nanos": 990000000
+            },
+            "categories": [
+                "gardening",
+                "outdoor"
+            ]
+        },
+        {
+            "id": "UK9E1V2ISQ",
+            "name": "Cashmere Blend Scarf",
+            "description": "Luxuriously soft cashmere-blend scarf in classic herringbone pattern. 70x200 cm.",
+            "picture": "/static/img/products/scarf.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 44,
+                "nanos": 990000000
+            },
+            "categories": [
+                "clothing",
+                "accessories"
+            ]
+        },
+        {
+            "id": "P49KWV08HH",
+            "name": "Genuine Leather Belt",
+            "description": "Full-grain leather belt with brushed nickel buckle. 1.5 inches wide. Handcrafted.",
+            "picture": "/static/img/products/belt.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 38,
+                "nanos": 990000000
+            },
+            "categories": [
+                "clothing",
+                "accessories"
+            ]
+        },
+        {
+            "id": "XFGCAQVKIZ",
+            "name": "Minimalist RFID Wallet",
+            "description": "Slim bifold wallet with RFID blocking. Holds 8 cards and cash. Genuine leather.",
+            "picture": "/static/img/products/wallet.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 29,
+                "nanos": 990000000
+            },
+            "categories": [
+                "clothing",
+                "accessories"
+            ]
+        },
+        {
+            "id": "ZQY72WX7PT",
+            "name": "Classic Baseball Cap",
+            "description": "Premium cotton twill baseball cap with embroidered eyelets and adjustable strap.",
+            "picture": "/static/img/products/baseball-cap.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 22,
+                "nanos": 990000000
+            },
+            "categories": [
+                "clothing",
+                "accessories"
+            ]
+        },
+        {
+            "id": "X63CFL0UKE",
+            "name": "Merino Wool Beanie",
+            "description": "Thermal merino wool beanie with fleece lining for extra warmth. One size fits most.",
+            "picture": "/static/img/products/beanie.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 24,
+                "nanos": 990000000
+            },
+            "categories": [
+                "clothing",
+                "accessories"
+            ]
+        },
+        {
+            "id": "YZ7SRCBPLJ",
+            "name": "Touchscreen Gloves",
+            "description": "Knitted gloves with conductive fingertips for touchscreen use. Soft acrylic blend.",
+            "picture": "/static/img/products/gloves.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 16,
+                "nanos": 990000000
+            },
+            "categories": [
+                "clothing",
+                "accessories"
+            ]
+        },
+        {
+            "id": "D84U89YJB1",
+            "name": "Canvas Tote Bag",
+            "description": "Heavy-duty canvas tote with leather handles and interior pocket. 18x14x6 inches.",
+            "picture": "/static/img/products/tote-bag.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 28,
+                "nanos": 990000000
+            },
+            "categories": [
+                "clothing",
+                "accessories"
+            ]
+        },
+        {
+            "id": "QX6GVWRDML",
+            "name": "Crossbody Phone Bag",
+            "description": "Compact crossbody bag with adjustable strap. Fits phone, wallet, and keys.",
+            "picture": "/static/img/products/crossbody-bag.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 34,
+                "nanos": 990000000
+            },
+            "categories": [
+                "clothing",
+                "accessories"
+            ]
+        },
+        {
+            "id": "Y4LYK83TQL",
+            "name": "Hair Clips Set",
+            "description": "Set of 6 non-slip velvet hair clips in assorted sizes. Gentle on hair.",
+            "picture": "/static/img/products/hair-clips.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 10,
+                "nanos": 990000000
+            },
+            "categories": [
+                "clothing",
+                "accessories"
+            ]
+        },
+        {
+            "id": "L8OS9XTOGN",
+            "name": "Hard Sunglasses Case",
+            "description": "Protective hard shell sunglasses case with microfiber interior and carabiner clip.",
+            "picture": "/static/img/products/sunglasses-case.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 13,
+                "nanos": 990000000
+            },
+            "categories": [
+                "clothing",
+                "accessories"
+            ]
+        },
+        {
+            "id": "1W1HT7PZE9",
+            "name": "Lace Cheeky Panty",
+            "description": "Seductive lace cheeky with scalloped edges. Medium coverage with a flirty cut.",
+            "picture": "/static/img/products/lace-cheeky.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 14,
+                "nanos": 990000000
+            },
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "VIFTTD96QE",
+            "name": "Lace Hipster Panty",
+            "description": "Comfortable lace hipster with a classic mid-rise fit. Soft stretch elastic waistband.",
+            "picture": "/static/img/products/lace-hipster.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 14,
+                "nanos": 990000000
+            },
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "3RZSJ49ITN",
+            "name": "Lace High-Waist Panty",
+            "description": "Retro-inspired high-waist lace panty with tummy control panel. Full coverage.",
+            "picture": "/static/img/products/lace-high-waist.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 18,
+                "nanos": 990000000
+            },
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "7S55J2O7S3",
+            "name": "Lace Brazilian Panty",
+            "description": "Minimal back coverage Brazilian cut in delicate stretch lace with bow detail.",
+            "picture": "/static/img/products/lace-brazilian.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 13,
+                "nanos": 990000000
+            },
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "KKV9RFTMTT",
+            "name": "Lace G-String Panty",
+            "description": "Ultra-minimal g-string in sheer stretch lace with adjustable side ties.",
+            "picture": "/static/img/products/lace-gstring.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 12,
+                "nanos": 990000000
+            },
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "QLGZUI1B0Z",
+            "name": "Lace Corset Thong",
+            "description": "Sensual corset-style thong with satin ribbon lacing at the back.",
+            "picture": "/static/img/products/lace-corset-thong.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 16,
+                "nanos": 990000000
+            },
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "3NX39RBSV5",
+            "name": "Lace Bikini Panty",
+            "description": "Classic bikini silhouette in floral stretch lace. Moderate coverage with clean edges.",
+            "picture": "/static/img/products/lace-bikini.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 14,
+                "nanos": 990000000
+            },
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "5PSQ0OXFQ8",
+            "name": "Lace Tanga Panty",
+            "description": "Tanga cut with delicate lace sides. A perfect balance of coverage and sex appeal.",
+            "picture": "/static/img/products/lace-tanga.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 13,
+                "nanos": 990000000
+            },
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "MYX444NLZ1",
+            "name": "Lace V-String Panty",
+            "description": "Daring v-string with V-shaped waistband in sheer mesh and lace.",
+            "picture": "/static/img/products/lace-vstring.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 12,
+                "nanos": 990000000
+            },
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "5BCW790PDW",
+            "name": "Lace Crotchless Panty",
+            "description": "Open-crotch design in intricate stretch lace with adjustable side straps.",
+            "picture": "/static/img/products/lace-crotchless.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 18,
+                "nanos": 990000000
+            },
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "5PY6B2KNFT",
+            "name": "Sheer Lace Mesh Panty",
+            "description": "Ultra-sheer mesh panty with lace trim. Invisible under tight clothing.",
+            "picture": "/static/img/products/lace-mesh.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 13,
+                "nanos": 990000000
+            },
+            "categories": [
+                "lingerie"
+            ]
+        },
+        {
+            "id": "U2GC5WI6FQ",
+            "name": "Lace Cheeky with Bow",
+            "description": "Flirty cheeky panty with oversized satin bow at center front. Stretch lace.",
+            "picture": "/static/img/products/lace-cheeky-bow.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 15,
+                "nanos": 990000000
+            },
+            "categories": [
+                "lingerie"
+            ]
+        }
+    ]
+}
