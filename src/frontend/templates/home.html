@@ -24,18 +24,21 @@
         </div>
         {{ end }}
 
-        <div class="row hot-products-row px-xl-6">
+        {{/* ——— Search or filtered view ——— */}}
+        {{ if or $.search_query $.active_category }}
 
+        <div class="row hot-products-row px-xl-6">
           <div class="col-12">
-            <h3>{{ if $.search_query }}Search: &ldquo;{{$.search_query}}&rdquo; ({{ len $.products }}){{ else if $.active_category }}{{$.active_category}}{{ else }}New Arrivals{{ end }}</h3>
+            <h3>{{ if $.search_query }}Search: &ldquo;{{$.search_query}}&rdquo; ({{ len $.products }}){{ else }}{{$.active_category}}{{ end }}</h3>
           </div>
 
           {{ if len $.products | eq 0 }}
           <div class="col-12 text-center py-5">
             <p style="font-size:18px;color:#888;">No items found{{ if $.search_query }} for &ldquo;{{$.search_query}}&rdquo;{{ end }}.</p>
-            <p><a href="{{ $.baseUrl }}/" style="color:#853B5C;">Browse all vintage</a></p>
+            <p><a href="{{ $.baseUrl }}/" style="color:#1E4D2B;">Browse all vintage</a></p>
           </div>
           {{ end }}
+
           {{ range $.products }}
           <div class="col-md-4 hot-product-card">
             <a href="{{ $.baseUrl }}/product/{{.Item.Id}}">
@@ -48,8 +51,58 @@
             </div>
           </div>
           {{ end }}
-
         </div>
+
+        {{/* ——— Homepage: two gender sections ——— */}}
+        {{ else }}
+
+        {{ if $.women_products }}
+        <div class="gender-section">
+          <div class="gender-section-header">
+            <h2 class="gender-heading">Women</h2>
+            <a href="{{ $.baseUrl }}/category/women" class="gender-view-all">View all →</a>
+          </div>
+          <div class="row hot-products-row px-xl-6">
+            {{ range $.women_products }}
+            <div class="col-md-4 hot-product-card">
+              <a href="{{ $.baseUrl }}/product/{{.Item.Id}}">
+                <img loading="lazy" src="{{ productImageURL $.baseUrl .Item.Picture }}">
+                <div class="hot-product-card-img-overlay"></div>
+              </a>
+              <div>
+                <div class="hot-product-card-name">{{ .Item.Name }}</div>
+                <div class="hot-product-card-price">{{ renderMoney .Price }}</div>
+              </div>
+            </div>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+
+        {{ if $.men_products }}
+        <div class="gender-section">
+          <div class="gender-section-header">
+            <h2 class="gender-heading">Men</h2>
+            <a href="{{ $.baseUrl }}/category/men" class="gender-view-all">View all →</a>
+          </div>
+          <div class="row hot-products-row px-xl-6">
+            {{ range $.men_products }}
+            <div class="col-md-4 hot-product-card">
+              <a href="{{ $.baseUrl }}/product/{{.Item.Id}}">
+                <img loading="lazy" src="{{ productImageURL $.baseUrl .Item.Picture }}">
+                <div class="hot-product-card-img-overlay"></div>
+              </a>
+              <div>
+                <div class="hot-product-card-name">{{ .Item.Name }}</div>
+                <div class="hot-product-card-price">{{ renderMoney .Price }}</div>
+              </div>
+            </div>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+
+        {{ end }}
 
         <div class="row d-none d-lg-block home-desktop-footer-row">
           <div class="col-12 p-0">

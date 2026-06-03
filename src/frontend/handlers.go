@@ -72,6 +72,15 @@ var (
 
 var validEnvs = []string{"local", "gcp", "azure", "aws", "onprem", "alibaba"}
 
+func hasCategory(cats []string, cat string) bool {
+	for _, c := range cats {
+		if strings.EqualFold(c, cat) {
+			return true
+		}
+	}
+	return false
+}
+
 func (fe *frontendServer) homeHandler(w http.ResponseWriter, r *http.Request) {
 	log := r.Context().Value(ctxKeyLog{}).(logrus.FieldLogger)
 	log.WithField("currency", currentCurrency(r)).Info("home")
@@ -104,6 +113,15 @@ func (fe *frontendServer) homeHandler(w http.ResponseWriter, r *http.Request) {
 		}
 		ps[i] = productView{p, price}
 	}
+	var womenPs, menPs []productView
+	for _, pv := range ps {
+		if hasCategory(pv.Item.GetCategories(), "women") {
+			womenPs = append(womenPs, pv)
+		}
+		if hasCategory(pv.Item.GetCategories(), "men") {
+			menPs = append(menPs, pv)
+		}
+	}
 
 	// Set ENV_PLATFORM (default to local if not set; use env var if set; otherwise detect GCP, which overrides env)_
 	var env = os.Getenv("ENV_PLATFORM")
@@ -126,13 +144,15 @@ func (fe *frontendServer) homeHandler(w http.ResponseWriter, r *http.Request) {
 	uniqueCats := extractCategories(products)
 
 	if err := templates.ExecuteTemplate(w, "home", injectCommonTemplateData(r, map[string]interface{}{
-		"show_currency":  true,
-		"currencies":     currencies,
-		"products":       ps,
-		"cart_size":      cartSize(cart),
-		"banner_color":   os.Getenv("BANNER_COLOR"), // illustrates canary deployments
-		"ad":             fe.chooseAd(r.Context(), []string{}, log),
-		"all_categories": uniqueCats,
+		"show_currency":   true,
+		"currencies":      currencies,
+		"products":        ps,
+		"women_products":  womenPs,
+		"men_products":    menPs,
+		"cart_size":       cartSize(cart),
+		"banner_color":    os.Getenv("BANNER_COLOR"),
+		"ad":              fe.chooseAd(r.Context(), []string{}, log),
+		"all_categories":  uniqueCats,
 	})); err != nil {
 		log.Error(err)
 	}

@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wolf Reyet Vintage — Unique Vintage Clothing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8F4E8;
+      --header-bg: #1E4D2B;
+      --accent: #B8860B;
+      --text: #1C1C1C;
+      --footer-bg: #122D18;
+      --border: #D4C9A8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .wordmark {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--header-bg);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .wordmark em {
+      font-style: italic;
+      font-weight: 400;
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      margin-left: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      color: color-mix(in srgb, var(--text) 70%, transparent);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 980px;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background: color-mix(in srgb, var(--header-bg) 8%, var(--bg));
+      color: var(--header-bg);
+    }
+
+    .nav-bag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--header-bg);
+      text-decoration: none;
+    }
+
+    .hero {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 44px 24px 28px;
+      text-align: center;
+    }
+
+    .hero .eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+
+    .hero p {
+      margin-top: 14px;
+      font-size: 16px;
+      color: color-mix(in srgb, var(--text) 65%, transparent);
+    }
+
+    .hero .stats {
+      margin-top: 20px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 500;
+      color: color-mix(in srgb, var(--text) 55%, transparent);
+    }
+
+    .filters {
+      max-width: 1120px;
+      margin: 0 auto 8px;
+      padding: 0 24px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 980px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--header-bg);
+      border-color: var(--header-bg);
+      color: #fff;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+    }
+
+    .decade-section {
+      margin-bottom: 52px;
+      scroll-margin-top: 52px;
+    }
+
+    .decade-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .decade-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .decade-header p {
+      margin-top: 4px;
+      font-size: 13px;
+      color: color-mix(in srgb, var(--text) 55%, transparent);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px 20px;
+    }
+
+    .listing {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .listing.hidden { display: none; }
+
+    .listing .img-wrap {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #f5f3ee;
+    }
+
+    .listing img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      padding: 8px;
+    }
+
+    .listing .body {
+      padding: 16px 18px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .badges {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 4px;
+    }
+
+    .badge-decade { background: color-mix(in srgb, var(--header-bg) 12%, var(--bg)); color: var(--header-bg); }
+    .badge-women { background: color-mix(in srgb, var(--accent) 15%, var(--bg)); color: var(--accent); }
+    .badge-men { background: color-mix(in srgb, var(--header-bg) 15%, var(--bg)); color: var(--header-bg); }
+    .badge-type { background: #fff; border: 1px solid var(--border); color: color-mix(in srgb, var(--text) 60%, transparent); }
+    .badge-unique { background: var(--header-bg); color: #fff; }
+    .badge-lingerie { background: color-mix(in srgb, #8b4562 12%, var(--bg)); color: #8b4562; }
+    .badge-military { background: color-mix(in srgb, #3d4f3a 15%, var(--bg)); color: #3d4f3a; }
+
+    .category-section {
+      margin-bottom: 64px;
+      scroll-margin-top: 52px;
+    }
+
+    .category-section > .category-header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .category-section > .category-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .category-section > .category-header p {
+      margin-top: 6px;
+      font-size: 14px;
+      color: color-mix(in srgb, var(--text) 55%, transparent);
+    }
+
+    .filter-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      align-self: center;
+    }
+
+    .listing h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: color-mix(in srgb, var(--text) 55%, transparent);
+      margin-bottom: 8px;
+    }
+
+    .meta-row strong { color: var(--text); font-weight: 600; }
+
+    .listing .price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .listing .desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: color-mix(in srgb, var(--text) 72%, transparent);
+      flex: 1;
+    }
+
+    .listing .source {
+      margin-top: 10px;
+      font-size: 10px;
+      color: color-mix(in srgb, var(--text) 38%, transparent);
+    }
+
+    .site-footer {
+      background: var(--footer-bg);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .site-footer p {
+      font-size: 12px;
+      line-height: 1.7;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .site-footer .wordmark-footer {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="#">Wolf Reyet <em>Vintage</em></a>
+      <nav class="nav-links" aria-label="Categories">
+        <a href="#women-lingerie">Women · Lingerie</a>
+        <a href="#women-clothing">Women · Clothing</a>
+        <a href="#men-military">Men · Military</a>
+        <a href="#men-clothing">Men · Clothing</a>
+      </nav>
+      <a class="nav-bag" href="#">Bag (0)</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Variant 1 · Department Store Palette</p>
+    <h1>One-of-a-kind vintage clothing.<br>1920s–1970s only.</h1>
+    <p>A curated marketplace like Etsy or Poshmark — every listing is a unique garment. Browse by category: women's lingerie, women's clothing, men's military, and men's clothing.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <div class="filters" role="group" aria-label="Filter by category">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="women">Women</button>
+    <button class="filter-btn" data-filter="men">Men</button>
+    <span class="filter-divider" aria-hidden="true"></span>
+    <button class="filter-btn" data-filter="lingerie">Lingerie</button>
+    <button class="filter-btn" data-filter="military">Military</button>
+  </div>
+
+  <main id="catalog"></main>
+
+  <footer class="site-footer">
+    <p class="wordmark-footer">Wolf Reyet <em>Vintage</em></p>
+    <p>Demo marketplace prototype · Variant 1 palette · Garment photos from museum collections (Metropolitan Museum of Art, DPLA, regional museums) via Wikimedia Commons.</p>
+  </footer>
+
+  <script>
+    function c(path) {
+      return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + path;
+    }
+
+    /* Every listing: unique image, clothing garment only, 1920s–1970s */
+    var products = [
+      /* —— 1920s —— */
+      { decade: '1920s', gender: 'women', category: 'clothing', type: 'Dress', id: 'WRV001', size: 'XS', condition: 'Excellent',
+        name: '1920s Beaded Flapper Evening Dress',
+        price: '$285.00',
+        image: c('1920s_Maria_Monaci_Gallenga_evening_tabard_dress,_gold-printed_velvet_01.jpg'),
+        imageCredit: 'Maria Monaci Gallenga evening dress, c. 1920s — Wikimedia Commons',
+        description: 'Genuine 1920s flapper evening dress in gold-printed velvet with hand-applied Art Deco tabard paneling. Drop-waist silhouette, glass-bead fringe at hem. Original Gallenga-era construction. One-of-a-kind — only this piece available, size XS.' },
+      { decade: '1920s', gender: 'women', category: 'clothing', type: 'Dress', id: 'WRV001b', size: 'S', condition: 'Very Good',
+        name: '1920s Black & Gold Lace Evening Dress',
+        price: '$265.00',
+        image: c('1920s_black_and_gold_lace_dress.jpg'),
+        imageCredit: '1920s black and gold lace dress — Wikimedia Commons',
+        description: 'Roaring Twenties lace evening dress in black silk with gold metallic thread overlay. Scalloped hem, sleeveless bodice, side snap closure. Authentic Jazz Age construction. Unique piece — size S, single listing.' },
+      { decade: '1920s', gender: 'women', category: 'clothing', type: 'Hat', id: 'WRV002', size: 'One Size', condition: 'Excellent',
+        name: 'Art Deco Wool Cloche Hat',
+        price: '$95.00',
+        image: c('Evening_cloche_MET_67.110.39_CP3.jpg'),
+        imageCredit: 'Evening cloche, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Deep burgundy wool felt cloche with grosgrain ribbon trim and hand-applied Art Deco brooch accent. The defining Jazz Age silhouette. One size fits most. Single unique hat — when it\'s gone, it\'s gone.' },
+      { decade: '1920s', gender: 'men', category: 'clothing', type: 'Jacket', id: 'WRV-M01', size: 'M', condition: 'Very Good',
+        name: '1920s Silk Smoking Jacket',
+        price: '$195.00',
+        image: c('Smoking_jacket_MET_58.71_CP4.jpg'),
+        imageCredit: 'Smoking jacket, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Quilted silk smoking jacket with shawl collar and tie belt — the gentleman's lounge uniform of the 1920s. Rich jacquard weave, fully lined. Size M. One unique piece from a private estate collection.' },
+      { decade: '1920s', gender: 'men', category: 'clothing', type: 'Suit', id: 'WRV-M02', size: '40R', condition: 'Good',
+        name: '1920s Single-Breasted Sack Suit',
+        price: '$275.00',
+        image: c('Suit_MET_67.20.1a-b_front_CP4.jpg'),
+        imageCredit: 'Sack suit, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Classic Jazz Age sack suit in wool with natural shoulders, three-button front, and wide notch lapels. High-rise trousers with turn-up cuffs. Chest 40, regular length. One complete suit — unique listing.' },
+
+      /* —— 1930s —— */
+      { decade: '1930s', gender: 'women', category: 'clothing', type: 'Dress', id: 'WRV005', size: 'S', condition: 'Excellent',
+        name: '1930s Bias-Cut Satin Evening Gown',
+        price: '$245.00',
+        image: c('Evening_dress_MET_88.146.59_front_CP4.jpg'),
+        imageCredit: 'Bias-cut evening dress, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Hollywood Glamour-era bias-cut gown in champagne satin. Liquid drape, cowl neckline, spaghetti straps, open back. Circa 1938 dressmaker construction. Size S. One-of-a-kind gown.' },
+      { decade: '1930s', gender: 'women', category: 'clothing', type: 'Dress', id: 'WRV005b', size: 'M', condition: 'Very Good',
+        name: '1930s Day Dress in Crepe',
+        price: '$165.00',
+        image: c('Dress_MET_41.1153_front_CP4.jpg'),
+        imageCredit: 'Day dress, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Bias-cut day dress in printed silk crepe with cap sleeves and midi-length hem. Typical 1930s feminine silhouette with natural waist. Size M. Single unique garment.' },
+      { decade: '1930s', gender: 'men', category: 'clothing', type: 'Suit', id: 'WRV-M03', size: '42R', condition: 'Excellent',
+        name: '1930s Double-Breasted Pinstripe Suit',
+        price: '$295.00',
+        image: c('Suit_MET_60.87.61a-c_front_CP4.jpg'),
+        imageCredit: 'Double-breasted suit, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Charcoal pinstripe wool suit with peak lapels, padded shoulders, and high-rise flat-front trousers. Depression-era power dressing at its finest. Chest 42. One complete suit available.' },
+      { decade: '1930s', gender: 'men', category: 'clothing', type: 'Jacket', id: 'WRV-M03b', size: 'L', condition: 'Very Good',
+        name: '1930s Formal Evening Jacket',
+        price: '$185.00',
+        image: c('Evening_jacket_MET_50.72.13_front_CP4.jpg'),
+        imageCredit: 'Evening jacket, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Black wool evening jacket with satin peak lapels and single-button closure. 1930s formalwear staple for white-tie and black-tie occasions. Size L. Unique single jacket listing.' },
+
+      /* —— 1940s —— */
+      { decade: '1940s', gender: 'women', category: 'clothing', type: 'Coat', id: 'WRV006', size: 'M', condition: 'Very Good',
+        name: '1940s Navy Wool Swing Coat',
+        price: '$225.00',
+        image: c('Coat_MET_61.183_front_CP4.jpg'),
+        imageCredit: 'Wool coat, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Utility-era swing coat in heavyweight navy wool. A-line silhouette, structured shoulders, large revers collar, deep patch pockets. Fully lined in cream satin. Size M. One coat — dry clean only.' },
+      { decade: '1940s', gender: 'women', category: 'clothing', type: 'Trousers', id: 'WRV007', size: '28" Waist', condition: 'Good',
+        name: '1940s High-Rise Gabardine Trousers',
+        price: '$165.00',
+        image: c('Trousers_MET_40.482_front_CP4.jpg'),
+        imageCredit: 'High-rise trousers, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Wide-leg wool gabardine trousers with high-rise waistband, side zip, and four front pleats. Wartime women\'s workwear cut. 28-inch waist. One pair available.' },
+      { decade: '1940s', gender: 'women', category: 'clothing', type: 'Scarf', id: 'WRV008', size: '35×35"', condition: 'Excellent',
+        name: '1940s Liberty Print Silk Head Scarf',
+        price: '$55.00',
+        image: c('Scarf_MET_55.26.129_CP4.jpg'),
+        imageCredit: 'Printed silk scarf, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Wartime-era printed silk scarf in floral Liberty style — worn as headband, neckerchief, or chignon wrap. Coral, navy, and ivory palette. 35×35 inches. One scarf, unique print.' },
+      { decade: '1940s', gender: 'women', category: 'clothing', type: 'Dress', id: 'WRV006b', size: 'S', condition: 'Very Good',
+        name: '1940s Utility Day Dress',
+        price: '$145.00',
+        image: c('Evening_dress_MET_67.110.184a-b_CP4.jpg'),
+        imageCredit: 'Day dress, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Wartime utility dress in rayon with padded shoulders, A-line skirt, and self-fabric belt. Ration-era practical elegance. Size S. Single unique dress.' },
+      { decade: '1940s', gender: 'men', category: 'clothing', type: 'Jacket', id: 'WRV-M04', size: 'L', condition: 'Good',
+        name: '1940s Wide-Shoulder Zoot Jacket',
+        price: '$245.00',
+        image: c('Jacket_MET_57.113.14_front_CP4.jpg'),
+        imageCredit: 'Wide-shoulder jacket, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Oversized single-breasted jacket with padded shoulders and wide lapels — the zoot suit silhouette that defined 1940s youth culture. Wool blend, bold cut. Size L. One jacket only.' },
+      { decade: '1940s', gender: 'men', category: 'clothing', type: 'Suit', id: 'WRV-M05', size: '38R', condition: 'Very Good',
+        name: '1940s Wool Suit with Wide-Leg Trousers',
+        price: '$195.00',
+        image: c('Suit_MET_76.5.1a-b_front_CP4.jpg'),
+        imageCredit: 'Wool suit, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Two-piece wool suit with high-waisted wide-leg trousers, pleated front, and suspenders buttons. Pre-rationing generous cut. Chest 38. One complete suit.' },
+
+      /* —— 1950s —— */
+      { decade: '1950s', gender: 'women', category: 'clothing', type: 'Skirt', id: 'WRV010', size: '26" Waist', condition: 'Excellent',
+        name: '1950s Sequin Circle Skirt',
+        price: '$135.00',
+        image: c('Tan_Skirt_with_Black_Trim_and_Silver_Sequins_Worn_by_Bonnie_Blake_-_DPLA_-_6daf73866e067ac691d71cb264189720_(page_1).jpg'),
+        imageCredit: 'Sequin circle skirt, DPLA / museum collection — Wikimedia Commons',
+        description: 'Tan felt circle skirt with black trim and silver sequin embellishment. Full 360° sweep for the dance floor. 26-inch waist. One unique skirt — crinolines sold separately.' },
+      { decade: '1950s', gender: 'women', category: 'clothing', type: 'Dress', id: 'WRV011', size: 'S', condition: 'Very Good',
+        name: '1950s Cotton Day Dress',
+        price: '$175.00',
+        image: c('Dress_MET_64.115.2a-b_front_CP4.jpg'),
+        imageCredit: 'Cotton day dress, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Fitted bodice day dress in printed cotton with full skirt and cap sleeves. Classic 1950s housewife-to-hostess versatility. Size S. One dress available.' },
+      { decade: '1950s', gender: 'women', category: 'clothing', type: 'Ensemble', id: 'WRV013', size: 'M', condition: 'Excellent',
+        name: '1950s Cashmere Twinset',
+        price: '$155.00',
+        image: c('Afternoon_ensemble_MET_39.377a-b_threequarter_front_CP4.jpg'),
+        imageCredit: 'Afternoon ensemble, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Matching cardigan and shell set in fine wool knit with mother-of-pearl buttons. The quintessential 1950s ladylike pairing. Size M. One twinset — both pieces included.' },
+      { decade: '1950s', gender: 'women', category: 'clothing', type: 'Gloves', id: 'WRV014', size: '7', condition: 'Very Good',
+        name: '1950s Ivory Satin Opera Gloves',
+        price: '$45.00',
+        image: c('Wedding_gloves_MET_69.13.5a-b_CP4.jpg'),
+        imageCredit: 'Satin opera gloves, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Elbow-length ivory satin evening gloves with ruched wrist detail. The finishing touch for any formal 1950s ensemble. Size 7. One pair only.' },
+      { decade: '1950s', gender: 'men', category: 'clothing', type: 'Jacket', id: 'WRV-M06', size: 'L', condition: 'Good',
+        name: '1950s Leather Motorcycle Jacket',
+        price: '$265.00',
+        image: c('Rocker%27s_Jacket_displayed_at_Hastings_Museum.jpg'),
+        imageCredit: 'Rocker\'s leather jacket, Hastings Museum — Wikimedia Commons',
+        description: 'Black leather motorcycle jacket with asymmetric zip, snap-down lapels, and zippered cuffs. The greaser uniform of 1950s rebel culture. Size L. One jacket — beautifully broken in.' },
+      { decade: '1950s', gender: 'men', category: 'clothing', type: 'Jacket', id: 'WRV-M07', size: 'M', condition: 'Excellent',
+        name: '1950s Tailored Wool Sport Jacket',
+        price: '$145.00',
+        image: c('Jacket_MET_21.233_front_CP4.jpg'),
+        imageCredit: 'Sport jacket, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Ivy League-style wool sport jacket with two-button front, notch lapels, and patch pockets. 1950s campus and country club staple. Size M. One unique jacket.' },
+
+      /* —— 1960s —— */
+      { decade: '1960s', gender: 'women', category: 'clothing', type: 'Dress', id: 'WRV015', size: 'S', condition: 'Excellent',
+        name: '1960s Mod Mini Dress',
+        price: '$195.00',
+        image: c('Mini-jurk,_objectnr_KA_19676.jpg'),
+        imageCredit: 'Mini dress, museum collection — Wikimedia Commons',
+        description: 'Geometric print shift dress with hem four inches above the knee. Mod princess seaming, invisible back zip. Mary Quant era Swinging Sixties style. Size S. One dress.' },
+      { decade: '1960s', gender: 'women', category: 'clothing', type: 'Dress', id: 'WRV015b', size: 'M', condition: 'Very Good',
+        name: '1960s Sleeveless Mini Dress',
+        price: '$175.00',
+        image: c('Oranjezwartewitte_mouwloze_mini-jurk,_objectnr_88038.JPG'),
+        imageCredit: 'Sleeveless mini dress, museum collection — Wikimedia Commons',
+        description: 'Bold orange, black, and white color-block mini dress. Sleeveless A-line cut, knee-high hem. Carnaby Street mod aesthetic. Size M. Unique single listing.' },
+      { decade: '1960s', gender: 'women', category: 'clothing', type: 'Boots', id: 'WRV016', size: '8', condition: 'Excellent',
+        name: '1960s White Vinyl Go-Go Boots',
+        price: '$145.00',
+        image: c('Evening_boots_MET_54.61.73a-b_view1_CP4.jpg'),
+        imageCredit: 'Evening boots, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Shiny white vinyl mid-calf boots with low block heel and front zipper. Stored in original tissue. US size 8. One pair — defining 1960s mod footwear.' },
+      { decade: '1960s', gender: 'women', category: 'clothing', type: 'Jacket', id: 'WRV017', size: 'M', condition: 'Very Good',
+        name: '1960s Houndstooth Wool Blazer',
+        price: '$185.00',
+        image: c('Jacket_MET_23.228_front_CP4.jpg'),
+        imageCredit: 'Houndstooth blazer, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Black-and-white houndstooth wool blazer with notched lapels, three-button front, and fitted waist seaming. Mod office dressing circa 1965. Size M. One blazer.' },
+      { decade: '1960s', gender: 'women', category: 'clothing', type: 'Hat', id: 'WRV020', size: 'One Size', condition: 'Excellent',
+        name: '1960s Wide-Brim Straw Hat',
+        price: '$85.00',
+        image: c('Hat_MET_CP655_front_CP4.jpg'),
+        imageCredit: 'Wide-brim hat, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Grosgrain-trimmed straw hat with structured wide brim and bow accent — Jackie O-inspired 1960s elegance. Adjustable inner band. One hat available.' },
+      { decade: '1960s', gender: 'men', category: 'clothing', type: 'Jacket', id: 'WRV018', size: 'M', condition: 'Very Good',
+        name: '1960s Nehru Collar Jacket',
+        price: '$125.00',
+        image: c('Jacket_MET_23.225_front_CP4.jpg'),
+        imageCredit: 'Nehru collar jacket, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Band-collar jacket with four-button closure and contrast piping — Beatles-era Eastern influence on 1960s menswear. Size M. One unique piece.' },
+      { decade: '1960s', gender: 'men', category: 'clothing', type: 'Suit', id: 'WRV-M08', size: '40R', condition: 'Excellent',
+        name: '1960s Slim Mod Suit',
+        price: '$225.00',
+        image: c('Suit_MET_70.80.1a-c_front_CP4.jpg'),
+        imageCredit: 'Mod suit, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Slim-cut two-button suit in dark wool with narrow lapels and tapered trousers. Carnaby Street silhouette. Chest 40. One complete suit.' },
+
+      /* —— 1970s —— */
+      { decade: '1970s', gender: 'women', category: 'clothing', type: 'Ensemble', id: 'WRV021', size: 'M', condition: 'Very Good',
+        name: '1970s Bell-Bottom Pant Ensemble',
+        price: '$195.00',
+        image: c('Ensemble_MET_66.146.2a-f_front_CP4.jpg'),
+        imageCredit: 'Bell-bottom ensemble, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Matching top and dramatic flared trousers in period print. High-rise waist, wide bell opening. Peak 1970s silhouette. Size M. One complete ensemble.' },
+      { decade: '1970s', gender: 'women', category: 'clothing', type: 'Jacket', id: 'WRV022', size: 'S', condition: 'Good',
+        name: '1970s Suede Fringe Jacket',
+        price: '$295.00',
+        image: c('Jacket_MET_21.434.287_front_CP4.jpg'),
+        imageCredit: 'Fringe jacket, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Suede jacket with fringe detailing along yoke and sleeves. Snap-button front, chest pockets, fully lined. Boho-cowboy California look. Size S. One jacket.' },
+      { decade: '1970s', gender: 'women', category: 'clothing', type: 'Dress', id: 'WRV023', size: 'M', condition: 'Excellent',
+        name: '1970s Wrap Dress in Graphic Print',
+        price: '$225.00',
+        image: c('Evening_dress_MET_80.102.3a-b_front_CP4.jpg'),
+        imageCredit: 'Wrap dress, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Wrap dress in bold abstract print on jersey knit. Diane von Fürstenberg-inspired silhouette with long sleeves and self-belt. Size M. One unique dress.' },
+      { decade: '1970s', gender: 'women', category: 'clothing', type: 'Dress', id: 'WRV027', size: 'L', condition: 'Very Good',
+        name: '1970s Bohemian Maxi Dress',
+        price: '$165.00',
+        image: c('Evening_dress_MET_65.239.7a-d_front_CP4.jpg'),
+        imageCredit: 'Maxi dress, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Floor-grazing maxi in earth-tone floral on gauze cotton. Cap sleeves, smocked bodice, tiered skirt with eyelet trim. Size L. One dress available.' },
+      { decade: '1970s', gender: 'men', category: 'clothing', type: 'Jacket', id: 'WRV-M09', size: 'L', condition: 'Good',
+        name: '1970s Wide-Collar Leisure Jacket',
+        price: '$115.00',
+        image: c('Jacket_MET_23.226_front_CP4.jpg'),
+        imageCredit: 'Leisure jacket, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Polyester leisure jacket with exaggerated pointed collar and single chest pocket. Earth-tone palette, pearlized buttons. Peak 1970s casual. Size L. One jacket.' },
+      { decade: '1970s', gender: 'men', category: 'clothing', type: 'Suit', id: 'WRV-M10', size: '42R', condition: 'Very Good',
+        name: '1970s Flared-Leg Suit',
+        price: '$185.00',
+        image: c('Suit_MET_68.91a-b_front_CP4.jpg'),
+        imageCredit: 'Flared-leg suit, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Two-piece suit with wide lapels and flared trousers in period wool blend. Disco-to-boardroom 1970s versatility. Chest 42. One complete suit.' },
+
+      /* —— Women · Lingerie —— */
+      { decade: '1920s', gender: 'women', category: 'lingerie', type: 'Corset', id: 'WRV-L01', size: '28"', condition: 'Very Good',
+        name: '1920s Satin Longline Corset',
+        price: '$125.00',
+        image: c('Corset_MET_50.105.31_front_CP4.jpg'),
+        imageCredit: 'Longline corset, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Satin longline corset with front busk closure and elasticized hip panels — the foundation garment of the Jazz Age silhouette. Boning channels, ribbon lacing at back. 28-inch waist. One unique piece.' },
+      { decade: '1920s', gender: 'women', category: 'lingerie', type: 'Corset', id: 'WRV-L02', size: '26"', condition: 'Good',
+        name: '1920s Brocade Corset with Garters',
+        price: '$145.00',
+        image: c('Corset_MET_31.704.9_CP4.jpg'),
+        imageCredit: 'Brocade corset with garters, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Brocade corset with six attached garter straps and metal clasps. Defines the straight, boyish 1920s figure. Original boning intact. 26-inch waist. One-of-a-kind.' },
+      { decade: '1920s', gender: 'women', category: 'lingerie', type: 'Chemise', id: 'WRV-L03', size: 'S', condition: 'Excellent',
+        name: '1920s Silk Step-In Chemise',
+        price: '$85.00',
+        image: c('Chemise_MET_40.925_CP4.jpg'),
+        imageCredit: 'Silk chemise, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Bias-cut silk chemise with lace-trimmed neckline and hem. Worn beneath flapper dresses or as intimate loungewear. Size S. Single unique garment.' },
+      { decade: '1930s', gender: 'women', category: 'lingerie', type: 'Corselette', id: 'WRV-L04', size: 'M', condition: 'Very Good',
+        name: '1930s Satin Corselette',
+        price: '$110.00',
+        image: c('Corset_MET_50.105.32.1_CP4.jpg'),
+        imageCredit: 'Satin corselette, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Hollywood-era satin corselette with partial boning and back hooks. Smooths the natural waist while allowing bias-cut gowns to drape. Size M. One piece only.' },
+      { decade: '1930s', gender: 'women', category: 'lingerie', type: 'Slip', id: 'WRV-L05', size: 'M', condition: 'Excellent',
+        name: '1930s Bias-Cut Satin Slip',
+        price: '$95.00',
+        image: c('Chemise_MET_65.273.1_front_CP4.jpg'),
+        imageCredit: 'Bias-cut slip, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Floor-length bias-cut satin slip with adjustable straps and lace bodice inset. The essential underlayer of 1930s evening glamour. Size M. Unique listing.' },
+      { decade: '1940s', gender: 'women', category: 'lingerie', type: 'Brassiere', id: 'WRV-L06', size: '34B', condition: 'Very Good',
+        name: '1940s Rayon Bra & Tap-Pants Set',
+        price: '$75.00',
+        image: c('Lingerie_MET_37.317a-d_CP4.jpg'),
+        imageCredit: 'Rayon lingerie set, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Matching rayon bra and tap-pants set in peach — wartime utility lingerie with minimal hardware and soft structure. Size 34B. Complete set, one only.' },
+      { decade: '1940s', gender: 'women', category: 'lingerie', type: 'Tap Pants', id: 'WRV-L07', size: 'M', condition: 'Good',
+        name: '1940s Cotton Tap Pants',
+        price: '$45.00',
+        image: c('Drawers_MET_44.160.15_CP4.jpg'),
+        imageCredit: 'Cotton tap pants, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'High-waisted cotton tap pants with lace leg trim and side-button closure. Standard 1940s everyday undergarment. Size M. One pair available.' },
+      { decade: '1950s', gender: 'women', category: 'lingerie', type: 'Brassiere', id: 'WRV-L08', size: '36C', condition: 'Excellent',
+        name: '1950s Bullet Bra',
+        price: '$65.00',
+        image: c('Corset_MET_50.105.42_CP4.jpg'),
+        imageCredit: 'Structured brassiere, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Cone-shaped structured bra with spiral stitching — the iconic 1950s silhouette popularized by Sweater Girl culture. Original label. Size 36C. One bra only.' },
+      { decade: '1950s', gender: 'women', category: 'lingerie', type: 'Girdle', id: 'WRV-L09', size: '30"', condition: 'Very Good',
+        name: '1950s Open-Girdle with Garters',
+        price: '$85.00',
+        image: c('Corset_MET_50.105.37_front_CP4.jpg'),
+        imageCredit: 'Open-girdle with garters, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Open-bottom girdle with four attached garter straps and back-lace adjustment. Shapes the waist and hips under circle skirts and wiggle dresses. 30-inch waist. One piece.' },
+      { decade: '1960s', gender: 'women', category: 'lingerie', type: 'Brassiere', id: 'WRV-L10', size: '34B', condition: 'Excellent',
+        name: '1960s Lace Underwire Bra',
+        price: '$55.00',
+        image: c('Lingerie_MET_37.317d_detail_CP4.jpg'),
+        imageCredit: 'Lace brassiere, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Delicate nylon lace bra with underwire support and back hook closure. Transitional 1960s lingerie bridging structured 1950s and natural 1970s styles. Size 34B. One only.' },
+      { decade: '1960s', gender: 'women', category: 'lingerie', type: 'Half Slip', id: 'WRV-L11', size: 'S', condition: 'Very Good',
+        name: '1960s Nylon Half Slip',
+        price: '$40.00',
+        image: c('Petticoat_MET_24.564_CP4.jpg'),
+        imageCredit: 'Nylon half slip, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Knee-length nylon half slip with lace hem and elastic waistband. Worn under mod mini dresses for modesty and line. Size S. Single unique slip.' },
+      { decade: '1970s', gender: 'women', category: 'lingerie', type: 'Brassiere', id: 'WRV-L12', size: '36B', condition: 'Good',
+        name: '1970s Soft-Cup Bralette',
+        price: '$35.00',
+        image: c('Lingerie_MET_37.317a-b_detail_CP4.jpg'),
+        imageCredit: 'Soft-cup bralette, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Unstructured soft-cup bralette in natural cotton jersey — the braless-movement influence on 1970s lingerie design. No underwire, pull-on style. Size 36B. One piece.' },
+      { decade: '1970s', gender: 'women', category: 'lingerie', type: 'Briefs', id: 'WRV-L13', size: 'M', condition: 'Very Good',
+        name: '1970s Cotton Bikini Briefs',
+        price: '$28.00',
+        image: c('Chemise_MET_44.160.13_CP4.jpg'),
+        imageCredit: 'Cotton briefs, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Low-rise cotton bikini briefs with elastic waist and leg openings. Everyday 1970s underwear in original condition. Size M. One pair — unique listing.' },
+
+      /* —— Men · Military —— */
+      { decade: '1940s', gender: 'men', category: 'military', type: 'Uniform', id: 'WRV-MIL01', size: '40R', condition: 'Good',
+        name: '1940s WWII U.S. Army Airborne Uniform',
+        price: '$385.00',
+        image: c('WWII_U.S._Army_Airborne_Uniforms_(10469844394).jpg'),
+        imageCredit: 'U.S. Army Airborne uniform display — Wikimedia Commons',
+        description: 'Complete WWII-era U.S. Army Airborne uniform with wool shirt, trousers, and service cap. Paratrooper insignia, original buttons. Chest 40. One complete uniform set — museum-grade.' },
+      { decade: '1940s', gender: 'men', category: 'military', type: 'Battledress', id: 'WRV-MIL02', size: '38R', condition: 'Very Good',
+        name: '1940s British Battledress Blouse',
+        price: '$225.00',
+        image: c('Norwegian_Army_Uniform_WW2_Liberation_1940s-50s_British_battledress_Web_ammo_pouches_Beret_Haakon_VII_cap_badge_Anklets_Boots_Mannequin_Norsk_H%C3%A6ren_britisk_Allers_1945_etc_F%C3%A6rder_milit%C3%A6rhistoriske_museum_Tor%C3%A5s_fort_Tj%C3%B8me_Norway.jpg'),
+        imageCredit: 'British battledress, Færder Military Museum — Wikimedia Commons',
+        description: 'WWII British battledress blouse in wool serge with original insignia and webbing. Standard Allied field uniform of the liberation era. Chest 38. One blouse available.' },
+      { decade: '1940s', gender: 'men', category: 'military', type: 'Overcoat', id: 'WRV-MIL03', size: '42L', condition: 'Good',
+        name: '1940s U.S. Military Wool Overcoat',
+        price: '$195.00',
+        image: c('Military_coat_MET_30.1141_front_CP4.jpg'),
+        imageCredit: 'Military overcoat, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Heavy wool military overcoat with double-breasted front, epaulettes, and full lining. Standard-issue officer\'s greatcoat of the WWII era. Chest 42, long. One coat.' },
+      { decade: '1950s', gender: 'men', category: 'military', type: 'Dress Uniform', id: 'WRV-MIL04', size: '40R', condition: 'Excellent',
+        name: '1950s U.S. Army Dress Uniform',
+        price: '$275.00',
+        image: c('Uniform_MET_57.146.1a-f_CP4.jpg'),
+        imageCredit: 'Army dress uniform, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Formal U.S. Army dress uniform with wool jacket, trousers, and service ribbons. Korean War-era construction. Chest 40. One complete dress uniform set.' },
+      { decade: '1950s', gender: 'men', category: 'military', type: 'Field Jacket', id: 'WRV-MIL05', size: 'M', condition: 'Very Good',
+        name: '1950s Military Field Jacket',
+        price: '$165.00',
+        image: c('Uniform_coat_MET_57.146.4a-b_CP4.jpg'),
+        imageCredit: 'Military field coat, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Olive drab field jacket with four-pocket front, button closure, and drawstring waist. Cold War-era service wear. Size M. One jacket — unique listing.' },
+      { decade: '1960s', gender: 'men', category: 'military', type: 'Service Dress', id: 'WRV-MIL06', size: '40R', condition: 'Good',
+        name: '1960s Military Service Dress Coat',
+        price: '$185.00',
+        image: c('Military_ensemble_MET_22.1832a-b_22.1833_22.1834a-b_front_CP4.jpg'),
+        imageCredit: 'Military service ensemble, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Formal military service dress coat with standing collar, brass buttons, and bullion insignia. Vietnam-era officer\'s parade uniform. Chest 40. One coat available.' },
+      { decade: '1960s', gender: 'men', category: 'military', type: 'Fatigues', id: 'WRV-MIL07', size: 'M', condition: 'Fair',
+        name: '1960s Vietnam-Era OG-107 Fatigue Shirt',
+        price: '$95.00',
+        image: c('Military_ensemble_MET_22.1832a-b_detail_CP4.jpg'),
+        imageCredit: 'Military fatigue shirt detail, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Olive green cotton sateen fatigue shirt with chest pockets and button front. Standard Vietnam-era enlisted man's field wear. Size M. One shirt — shows authentic service wear.' },
+      { decade: '1970s', gender: 'men', category: 'military', type: 'Jungle Jacket', id: 'WRV-MIL08', size: 'L', condition: 'Good',
+        name: '1970s Tropical Combat Jacket',
+        price: '$145.00',
+        image: c('Coat_MET_64.75_front_CP4.jpg'),
+        imageCredit: 'Military field coat, Metropolitan Museum of Art — Wikimedia Commons',
+        description: 'Lightweight tropical combat jacket with epaulettes and vented back — late Vietnam War and post-war service issue. Size L. One jacket only.' }
+    ];
+
+    var sections = [
+      {
+        id: 'women-lingerie',
+        title: 'Women · Vintage Lingerie',
+        subtitle: 'Bras, corsets, girdles, tap pants, chemises, and garters — 1920s through 1970s.',
+        match: function (p) { return p.gender === 'women' && p.category === 'lingerie'; }
+      },
+      {
+        id: 'women-clothing',
+        title: 'Women · Clothing',
+        subtitle: 'Dresses, coats, skirts, and separates by decade.',
+        match: function (p) { return p.gender === 'women' && p.category === 'clothing'; }
+      },
+      {
+        id: 'men-military',
+        title: 'Men · Military Attire',
+        subtitle: 'Service uniforms, battledress, field jackets, and dress coats — WWII through Vietnam era.',
+        match: function (p) { return p.gender === 'men' && p.category === 'military'; }
+      },
+      {
+        id: 'men-clothing',
+        title: 'Men · Clothing',
+        subtitle: 'Suits, jackets, and everyday menswear by decade.',
+        match: function (p) { return p.gender === 'men' && p.category === 'clothing'; }
+      }
+    ];
+
+    document.getElementById('stats').innerHTML =
+      '<span>' + products.length + ' unique listings</span>' +
+      '<span>Women · Lingerie &amp; Clothing</span>' +
+      '<span>Men · Military &amp; Clothing</span>';
+
+    /* Verify every image is unique */
+    var imgs = products.map(function (p) { return p.image; });
+    var dupes = imgs.filter(function (v, i) { return imgs.indexOf(v) !== i; });
+    if (dupes.length) console.error('Duplicate images detected:', dupes);
+
+    function listingHtml(p) {
+      var genderLabel = p.gender === 'women' ? 'Women' : 'Men';
+      var genderClass = p.gender === 'women' ? 'badge-women' : 'badge-men';
+      var catBadge = '';
+      if (p.category === 'lingerie') {
+        catBadge = '<span class="badge badge-lingerie">Lingerie</span>';
+      } else if (p.category === 'military') {
+        catBadge = '<span class="badge badge-military">Military</span>';
+      }
+      return '<article class="listing" data-gender="' + p.gender + '" data-category="' + p.category + '">' +
+        '<div class="img-wrap"><img src="' + p.image + '" alt="' + p.name + '" loading="lazy"></div>' +
+        '<div class="body">' +
+        '<div class="badges">' +
+        '<span class="badge badge-unique">1 of 1</span>' +
+        '<span class="badge badge-decade">' + p.decade + '</span>' +
+        '<span class="badge ' + genderClass + '">' + genderLabel + '</span>' +
+        catBadge +
+        '<span class="badge badge-type">' + p.type + '</span>' +
+        '</div>' +
+        '<h3>' + p.name + '</h3>' +
+        '<div class="meta-row"><span>Size <strong>' + p.size + '</strong></span>' +
+        '<span>Condition <strong>' + p.condition + '</strong></span></div>' +
+        '<div class="price">' + p.price + '</div>' +
+        '<p class="desc">' + p.description + '</p>' +
+        '<p class="source">' + p.imageCredit + '</p>' +
+        '</div></article>';
+    }
+
+    function matchesFilter(p, filter) {
+      if (filter === 'all') return true;
+      if (filter === 'women') return p.gender === 'women';
+      if (filter === 'men') return p.gender === 'men';
+      if (filter === 'lingerie') return p.category === 'lingerie';
+      if (filter === 'military') return p.category === 'military';
+      return true;
+    }
+
+    var html = '';
+    sections.forEach(function (sec) {
+      var items = products.filter(sec.match);
+      if (!items.length) return;
+      html += '<section class="category-section" id="' + sec.id + '">' +
+        '<div class="category-header"><h2>' + sec.title + '</h2><p>' + sec.subtitle + '</p></div>' +
+        '<div class="product-grid">' + items.map(listingHtml).join('') + '</div></section>';
+    });
+    document.getElementById('catalog').innerHTML = html;
+
+    document.querySelector('.filters').addEventListener('click', function (e) {
+      var btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var filter = btn.dataset.filter;
+      document.querySelectorAll('.listing').forEach(function (card) {
+        var id = card.closest('.category-section').id;
+        var productGender = card.dataset.gender;
+        var productCategory = card.dataset.category;
+        var show = matchesFilter({ gender: productGender, category: productCategory }, filter);
+        card.classList.toggle('hidden', !show);
+      });
+      document.querySelectorAll('.category-section').forEach(function (sec) {
+        var visible = sec.querySelectorAll('.listing:not(.hidden)').length > 0;
+        sec.style.display = visible ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

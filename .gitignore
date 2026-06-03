@@ -18,6 +18,7 @@
 *.tfstate*
 *.tfvars
 *~
+.claude
 bin/
 build/
 Dockerfile.pip
@@ -26,3 +27,4 @@ obj/
 pkg/
 release/wi-kubernetes-manifests.yaml
 vendor/
+tmp

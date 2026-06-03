@@ -30,7 +30,7 @@ body {
 /* Header */
 
 header {
-  background-color: #853B5C;
+  background-color: #1E4D2B;
   color: white;
 }
 
@@ -68,7 +68,7 @@ header .cart-size-circle {
   font-size: 11px;
   border-radius: 4px 4px 0 4px;
   color: white;
-  background-color: #853B5C;
+  background-color: #1E4D2B;
 }
 
 header .navbar {
@@ -190,13 +190,17 @@ header .h-control :-moz-placeholder {
 
 header .navbar.sub-navbar {
   height: 60px;
-  background-color: white;
+  background-color: #F8F4E8;
   font-size: 15px;
   color: #b4b2bb;
   padding-top: 0;
   padding-bottom: 0;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
-  z-index: 1; /* Need this to see the box-shadow on the home page. */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 header .navbar.sub-navbar > .container {
@@ -266,13 +270,13 @@ header .navbar.sub-navbar .controls a img {
 
 .search-input:focus {
   background: white;
-  border-color: #853B5C;
+  border-color: #1E4D2B;
 }
 
 .search-btn {
   height: 38px;
   border: none;
-  background: #853B5C;
+  background: #1E4D2B;
   color: white;
   padding: 0 16px;
   border-radius: 0 8px 8px 0;
@@ -315,16 +319,16 @@ header .navbar.sub-navbar .controls a img {
 }
 
 .category-chip:hover {
-  background: #853B5C;
+  background: #1E4D2B;
   color: white;
-  border-color: #853B5C;
+  border-color: #1E4D2B;
   text-decoration: none;
 }
 
 .category-chip.active {
-  background: #853B5C;
+  background: #1E4D2B;
   color: white;
-  border-color: #853B5C;
+  border-color: #1E4D2B;
 }
 
 /* Footer */
@@ -336,7 +340,7 @@ footer.py-5 {
 
 footer .footer-top {
   padding: 60px 0px;
-  background-color: #570D2E;
+  background-color: #122D18;
   color: white;
 }
 
@@ -375,7 +379,7 @@ footer .footer-top .footer-social div {
 
 main {
   flex: 1 0 auto;
-  background-color: #F9F9F9;
+  background-color: #F8F4E8;
 }
 
 @media (min-width: 992px) {
@@ -412,6 +416,8 @@ main {
   margin-top: 56px;
   font-size: 36px;
   font-weight: normal;
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.02em;
 }
 
 .hot-products-row {
@@ -431,7 +437,7 @@ main {
   height: 280px;
   object-fit: cover;
   object-position: center top;
-  border-radius: 20% 0 20% 20%;
+  border-radius: 6px;
   display: block;
 }
 
@@ -455,12 +461,12 @@ main {
   width: 100%;
   top: 0;
   left: 0;
-  border-radius: 20% 0 20% 20%;
+  border-radius: 6px;
   background-color: transparent;
 }
 
 .hot-product-card:hover .hot-product-card-img-overlay {
-  background-color: rgba(71, 0, 29, 0.2);
+  background-color: rgba(30, 77, 43, 0.15);
 }
 
 /*
@@ -470,16 +476,56 @@ similar to that of the hot-products-row.
 .home-desktop-footer-row {
   padding-left: 9%;
   padding-right: 9%;
-  background-color: #570D2E;
+  background-color: #122D18;
   width: 100%;
   margin: 0;
+}
+
+/* Gender sections on homepage */
+
+.gender-section {
+  margin-bottom: 16px;
+}
+
+.gender-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 48px 10% 0;
+}
+
+.gender-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #1C1C1C;
+  margin: 0;
+}
+
+.gender-view-all {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1E4D2B;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.gender-view-all:hover {
+  text-decoration: underline;
+  color: #1E4D2B;
+}
+
+.gender-section + .gender-section {
+  border-top: 1px solid #D4C9A8;
+  padding-top: 8px;
 }
 
 /* Ad */
 
 .ad {
   position: relative;
-  background-color: #FF9A9B;
+  background-color: #E8D5AA;
   font-size: 24px;
   text-align: center;
 }
@@ -503,7 +549,7 @@ similar to that of the hot-products-row.
   margin-top: 56px;
   margin-bottom: 112px;
   max-width: 1200px;
-  background-color: #F9F9F9;
+  background-color: #F8F4E8;
 }
 
 .h-product > .row {
@@ -512,7 +558,7 @@ similar to that of the hot-products-row.
 
 .h-product .product-image {
   width: 100%;
-  border-radius: 20% 20% 0 20%;
+  border-radius: 6px;
 }
 
 .h-product .product-price {
@@ -526,10 +572,12 @@ similar to that of the hot-products-row.
 .h-product .product-info h2 {
   margin-bottom: 16px;
   margin-top: 16px;
-  font-size: 56px;
+  font-size: 48px;
   line-height: 1.14;
   font-weight: normal;
-  color: #111111;
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.02em;
+  color: #1C1C1C;
 }
 
 .h-product .product-packaging {
@@ -672,7 +720,7 @@ similar to that of the hot-products-row.
 /* Recommendation */
 
 .recommendations {
-  background: #F9F9F9;
+  background: #F8F4E8;
   padding-bottom: 55px;
 }
 
@@ -702,7 +750,7 @@ similar to that of the hot-products-row.
 .recommendations img {
   height: 100%;
   width: 100%;
-  border-radius: 20% 0 20% 20%;
+  border-radius: 6px;
 }
 
 select {
@@ -719,7 +767,7 @@ the rules below could be extracted.
 
 .cymbal-button-primary, .cymbal-button-secondary {
   display: inline-block;
-  border: solid 1px #CE0631;
+  border: solid 1px #B8860B;
   padding: 8px 16px;
   outline: none;
   font-size: 14px;
@@ -732,15 +780,15 @@ the rules below could be extracted.
 }
 
 .cymbal-button-primary {
-  background-color: #CE0631;
+  background-color: #B8860B;
   color: white;
 }
 
 .cymbal-button-primary:active,
 .cymbal-button-primary:focus,
 .cymbal-button-primary:hover {
-  border: solid 1px #7b031d;
-  background-color: #7b031d;
+  border: solid 1px #8B6508;
+  background-color: #8B6508;
   box-shadow: 0px 2px 2px 0px rgb(0 0 0 / 30%);
 }
 
@@ -750,14 +798,14 @@ the rules below could be extracted.
 
 .cymbal-button-secondary {
   background: none;
-  color: #CE0631;
+  color: #B8860B;
 }
 
 .cymbal-button-secondary:active,
 .cymbal-button-secondary:focus,
 .cymbal-button-secondary:hover {
-  color: #7b031d;
-  border: solid 1px #7b031d;
+  color: #8B6508;
+  border: solid 1px #8B6508;
 }
 
 .cymbal-button-secondary:active {
@@ -806,7 +854,7 @@ the rules below could be extracted.
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 21px;
   font-weight: 700;
-  color: #853B5C;
+  color: #1E4D2B;
   letter-spacing: 0.5px;
   white-space: nowrap;
 }

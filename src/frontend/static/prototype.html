@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wolf Reyet Vintage — Palette Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .viewport {
+      --panel-count: 6;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .panel {
+      width: calc(100vw / var(--panel-count));
+      flex-shrink: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding-bottom: 72px;
+      background: var(--bg);
+      color: var(--text);
+      transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .viewport[class*="expanded-"] .panel { width: 0; opacity: 0; overflow: hidden; }
+    .viewport.expanded-1 .v1,
+    .viewport.expanded-2 .v2,
+    .viewport.expanded-3 .v3,
+    .viewport.expanded-4 .v4,
+    .viewport.expanded-5 .v5,
+    .viewport.expanded-6 .v6 { width: 100vw; opacity: 1; overflow-y: auto; }
+
+    /* —— Apple-style thin nav —— */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wordmark {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--header-bg);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .wordmark em {
+      font-style: italic;
+      font-weight: 400;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      margin-left: 4px;
+    }
+
+    .nav-bag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--header-bg);
+      text-decoration: none;
+      opacity: 0.85;
+    }
+
+    .nav-bag:hover { opacity: 1; }
+
+    /* —— Hero label (Apple headline rhythm) —— */
+    .hero {
+      padding: 28px 20px 20px;
+      text-align: center;
+    }
+
+    .hero .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .hero .era-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .hero .palette-note {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 400;
+      color: color-mix(in srgb, var(--text) 55%, transparent);
+    }
+
+    .swatches {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+    }
+
+    .preferred-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--header-bg);
+      background: color-mix(in srgb, var(--header-bg) 10%, var(--bg));
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* —— Collection section —— */
+    .collection {
+      padding: 0 16px 32px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-align: center;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 14px;
+    }
+
+    .product-card {
+      text-align: center;
+    }
+
+    .product-card .img-wrap {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .product-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .product-card .name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 3px;
+      padding: 0 2px;
+    }
+
+    .product-card .price {
+      font-size: 12px;
+      font-weight: 500;
+      color: color-mix(in srgb, var(--text) 60%, transparent);
+    }
+
+    .product-card .cta {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .product-card .cta:hover { text-decoration: underline; }
+
+    /* —— Minimal footer —— */
+    .site-footer {
+      padding: 20px 16px 28px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .site-footer p {
+      font-size: 11px;
+      color: color-mix(in srgb, var(--text) 45%, transparent);
+      line-height: 1.6;
+    }
+
+    .site-footer .variant-id-footer {
+      font-weight: 600;
+      color: color-mix(in srgb, var(--text) 65%, transparent);
+    }
+
+    /* —— Control bar —— */
+    .control-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: rgba(29, 29, 31, 0.92);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      color: #f5f5f7;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      z-index: 10;
+      scrollbar-width: none;
+    }
+
+    .control-bar::-webkit-scrollbar { display: none; }
+
+    .control-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      min-width: min-content;
+      margin: 0 auto;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      white-space: nowrap;
+      padding: 0 8px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .control-group:last-child { border-right: none; }
+
+    .control-group .label {
+      font-weight: 500;
+      color: rgba(245, 245, 247, 0.72);
+    }
+
+    .control-group .label strong {
+      color: #f5f5f7;
+      font-weight: 600;
+    }
+
+    .control-group .label .star {
+      color: #ffd60a;
+      margin-left: 2px;
+    }
+
+    .control-bar button {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border: none;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f5f5f7;
+      cursor: pointer;
+    }
+
+    .control-bar button:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .control-bar button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport" id="viewport"></div>
+
+  <div class="control-bar">
+    <div class="control-inner" id="controls"></div>
+  </div>
+
+  <script>
+    var products = [
+      { img: 'baseball-cap.jpg', name: '1960s Jackie O Wide-Brim Hat', price: '$85.00' },
+      { img: 'beanie.jpg', name: '1950s Cashmere Twinset Cardigan', price: '$155.00' },
+      { img: 'belt.jpg', name: '1970s Macramé Woven Belt', price: '$35.00' },
+      { img: 'crossbody-bag.jpg', name: '1920s Art Deco Beaded Evening Bag', price: '$165.00' },
+      { img: 'candle-holder.jpg', name: '1960s Brass Taper Candleholder Pair', price: '$48.00' },
+      { img: 'cutting-board.jpg', name: '1950s Maple Bread Board', price: '$62.00' }
+    ];
+
+    var variants = [
+      {
+        id: 1, era: '1940s–50s', theme: 'Department Store',
+        palette: 'Ivory / Forest Green / Gold', preferred: true,
+        bg: '#F8F4E8', header: '#1E4D2B', accent: '#B8860B',
+        text: '#1C1C1C', border: '#D4C9A8'
+      },
+      {
+        id: 2, era: '1960s', theme: 'Mod Boutique',
+        palette: 'Off-white / Burnt Sienna / Navy', preferred: true,
+        bg: '#F9F8F6', header: '#1B2A4A', accent: '#C25327',
+        text: '#1A1A2E', border: '#D8D5CE'
+      },
+      {
+        id: 3, era: '1970s', theme: 'Folk & Craft Revival',
+        palette: 'Warm white / Tobacco Brown / Rust', preferred: false,
+        bg: '#FAF5EE', header: '#4A2C1A', accent: '#C4522A',
+        text: '#2C1810', border: '#D9C9B0'
+      },
+      {
+        id: 4, era: '1920s', theme: 'Jazz Age Art Deco',
+        palette: 'Champagne / Jet Black / Gilded Gold', preferred: false,
+        bg: '#F5F0E8', header: '#1A1A1A', accent: '#C5A028',
+        text: '#1A1A1A', border: '#E0D5C0'
+      },
+      {
+        id: 5, era: '1930s', theme: 'Hollywood Glamour',
+        palette: 'Screen Ivory / Burgundy / Brass', preferred: false,
+        bg: '#FAF7F0', header: '#6B1D36', accent: '#B8956B',
+        text: '#2D1F24', border: '#E8DFD0'
+      },
+      {
+        id: 6, era: '1980s', theme: 'Power Preppy',
+        palette: 'Cool Gray / Slate Navy / Dusty Rose', preferred: false,
+        bg: '#F4F4F2', header: '#2C3E50', accent: '#C75B7A',
+        text: '#2A2A2A', border: '#DDDDDA'
+      }
+    ];
+
+    function productCardsHtml() {
+      return products.map(function (p) {
+        return '<article class="product-card">' +
+          '<div class="img-wrap"><img src="/static/img/products/' + p.img + '" alt="' + p.name + '"></div>' +
+          '<div class="name">' + p.name + '</div>' +
+          '<div class="price">From ' + p.price + '</div>' +
+          '<a class="cta" href="#">Shop now</a>' +
+          '</article>';
+      }).join('');
+    }
+
+    function panelHtml(v) {
+      var preferred = v.preferred
+        ? '<span class="preferred-tag">Shortlisted</span>'
+        : '';
+
+      return '<section class="panel v' + v.id + '" style="' +
+        '--bg:' + v.bg + ';--header-bg:' + v.header + ';--accent:' + v.accent + ';' +
+        '--text:' + v.text + ';--border:' + v.border + '">' +
+        '<header class="nav"><div class="nav-inner">' +
+        '<span class="wordmark">Wolf Reyet <em>Vintage</em></span>' +
+        '<a class="nav-bag" href="#">Bag</a>' +
+        '</div></header>' +
+        '<div class="hero">' +
+        '<p class="eyebrow">Variant ' + v.id + ' · ' + v.era + '</p>' +
+        '<h2 class="era-title">' + v.theme + '</h2>' +
+        '<p class="palette-note">' + v.palette + '</p>' +
+        '<div class="swatches">' +
+        '<span class="swatch" style="background:' + v.bg + '" title="Background"></span>' +
+        '<span class="swatch" style="background:' + v.header + '" title="Primary"></span>' +
+        '<span class="swatch" style="background:' + v.accent + '" title="Accent"></span>' +
+        '</div>' + preferred +
+        '</div>' +
+        '<section class="collection">' +
+        '<h3 class="section-title">Curated Finds</h3>' +
+        '<div class="product-grid">' + productCardsHtml() + '</div>' +
+        '</section>' +
+        '<footer class="site-footer">' +
+        '<p><span class="variant-id-footer">Variant ' + v.id + '</span> — ' + v.era + '<br>' +
+        'Wolf Reyet Vintage · Palette prototype</p>' +
+        '</footer></section>';
+    }
+
+    function controlsHtml() {
+      return variants.map(function (v) {
+        var star = v.preferred ? '<span class="star">★</span>' : '';
+        return '<div class="control-group" data-variant="' + v.id + '">' +
+          '<span class="label"><strong>V' + v.id + '</strong> ' + v.era + star + '</span>' +
+          '<button type="button" data-action="expand">Expand</button>' +
+          '<button type="button" data-action="collapse" disabled>Collapse</button>' +
+          '</div>';
+      }).join('');
+    }
+
+    document.getElementById('viewport').innerHTML = variants.map(panelHtml).join('');
+    document.getElementById('controls').innerHTML = controlsHtml();
+
+    var viewport = document.getElementById('viewport');
+    var groups = document.querySelectorAll('.control-group');
+
+    function setExpanded(n) {
+      viewport.className = n ? 'viewport expanded-' + n : 'viewport';
+      groups.forEach(function (g) {
+        var v = g.dataset.variant;
+        g.querySelector('[data-action="expand"]').disabled = v === n;
+        g.querySelector('[data-action="collapse"]').disabled = v !== n;
+      });
+    }
+
+    document.querySelector('.control-bar').addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      var group = btn.closest('.control-group');
+      setExpanded(btn.dataset.action === 'expand' ? group.dataset.variant : null);
+    });
+  </script>
+</body>
+</html>
