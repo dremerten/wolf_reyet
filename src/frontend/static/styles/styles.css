@@ -872,3 +872,126 @@ the rules below could be extracted.
   text-decoration: none;
   color: #6e2f4d;
 }
+
+/* ——— Sold Out state ——— */
+
+.hot-product-card.is-sold-out {
+  opacity: 0.65;
+}
+
+.sold-out-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 6px;
+  background: rgba(248, 244, 232, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.sold-out-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 6px;
+  background: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 0.5px),
+    rgba(80, 70, 55, 0.65) 50%,
+    transparent calc(50% + 0.5px)
+  );
+}
+
+.sold-out-overlay span {
+  position: relative;
+  z-index: 3;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3a3028;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: rgba(248, 244, 232, 0.92);
+  padding: 4px 14px;
+  border: 1px solid #C8B89A;
+}
+
+/* ——— Low stock badge ——— */
+
+.low-stock-badge {
+  color: #c00;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 5px;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+/* ——— Product page sold-out ——— */
+
+.product-img-wrap {
+  position: relative;
+}
+
+.product-img-sold-out .product-image {
+  opacity: 0.65;
+}
+
+.product-soldout-slash {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 6px;
+  background: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 0.5px),
+    rgba(80, 70, 55, 0.6) 50%,
+    transparent calc(50% + 0.5px)
+  );
+  pointer-events: none;
+}
+
+.product-soldout-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #3a3028;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: rgba(248, 244, 232, 0.92);
+  padding: 8px 24px;
+  border: 1px solid #C8B89A;
+}
+
+.product-sold-out-label {
+  font-size: 15px;
+  color: #666;
+  font-style: italic;
+  margin-bottom: 8px;
+  margin-top: 8px;
+}
+
+.product-sold-out-btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #999;
+  border-color: #999;
+}
+
+.product-sold-out-btn[disabled]:hover {
+  background-color: #999;
+  border-color: #999;
+  box-shadow: none;
+}
+
+.product-low-stock-label {
+  color: #c00;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  margin-top: 4px;
+}

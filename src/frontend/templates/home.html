@@ -40,14 +40,16 @@
           {{ end }}
 
           {{ range $.products }}
-          <div class="col-md-4 hot-product-card">
+          <div class="col-md-4 hot-product-card{{ if eq .Stock 0 }} is-sold-out{{ end }}">
             <a href="{{ $.baseUrl }}/product/{{.Item.Id}}">
               <img loading="lazy" src="{{ productImageURL $.baseUrl .Item.Picture }}">
               <div class="hot-product-card-img-overlay"></div>
+              {{ if eq .Stock 0 }}<div class="sold-out-overlay"><span>Sold Out</span></div>{{ end }}
             </a>
             <div>
               <div class="hot-product-card-name">{{ .Item.Name }}</div>
               <div class="hot-product-card-price">{{ renderMoney .Price }}</div>
+              {{ if eq .Stock 1 }}<div class="low-stock-badge">Only 1 left &mdash; buy now, won&rsquo;t last</div>{{ end }}
             </div>
           </div>
           {{ end }}
@@ -60,18 +62,20 @@
         <div class="gender-section">
           <div class="gender-section-header">
             <h2 class="gender-heading">Women</h2>
-            <a href="{{ $.baseUrl }}/category/women" class="gender-view-all">View all →</a>
+            <a href="{{ $.baseUrl }}/category/women" class="gender-view-all">View all &rarr;</a>
           </div>
           <div class="row hot-products-row px-xl-6">
             {{ range $.women_products }}
-            <div class="col-md-4 hot-product-card">
+            <div class="col-md-4 hot-product-card{{ if eq .Stock 0 }} is-sold-out{{ end }}">
               <a href="{{ $.baseUrl }}/product/{{.Item.Id}}">
                 <img loading="lazy" src="{{ productImageURL $.baseUrl .Item.Picture }}">
                 <div class="hot-product-card-img-overlay"></div>
+                {{ if eq .Stock 0 }}<div class="sold-out-overlay"><span>Sold Out</span></div>{{ end }}
               </a>
               <div>
                 <div class="hot-product-card-name">{{ .Item.Name }}</div>
                 <div class="hot-product-card-price">{{ renderMoney .Price }}</div>
+                {{ if eq .Stock 1 }}<div class="low-stock-badge">Only 1 left &mdash; buy now, won&rsquo;t last</div>{{ end }}
               </div>
             </div>
             {{ end }}
@@ -83,18 +87,20 @@
         <div class="gender-section">
           <div class="gender-section-header">
             <h2 class="gender-heading">Men</h2>
-            <a href="{{ $.baseUrl }}/category/men" class="gender-view-all">View all →</a>
+            <a href="{{ $.baseUrl }}/category/men" class="gender-view-all">View all &rarr;</a>
           </div>
           <div class="row hot-products-row px-xl-6">
             {{ range $.men_products }}
-            <div class="col-md-4 hot-product-card">
+            <div class="col-md-4 hot-product-card{{ if eq .Stock 0 }} is-sold-out{{ end }}">
               <a href="{{ $.baseUrl }}/product/{{.Item.Id}}">
                 <img loading="lazy" src="{{ productImageURL $.baseUrl .Item.Picture }}">
                 <div class="hot-product-card-img-overlay"></div>
+                {{ if eq .Stock 0 }}<div class="sold-out-overlay"><span>Sold Out</span></div>{{ end }}
               </a>
               <div>
                 <div class="hot-product-card-name">{{ .Item.Name }}</div>
                 <div class="hot-product-card-price">{{ renderMoney .Price }}</div>
+                {{ if eq .Stock 1 }}<div class="low-stock-badge">Only 1 left &mdash; buy now, won&rsquo;t last</div>{{ end }}
               </div>
             </div>
             {{ end }}

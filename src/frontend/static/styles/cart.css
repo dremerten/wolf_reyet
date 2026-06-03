@@ -168,3 +168,24 @@
 .cart-summary-empty-cart-button {
     margin-right: 10px;
 }
+
+/* Checkout field validation */
+
+.checkout-field:focus {
+    outline: none;
+    border-bottom-color: #1E4D2B;
+}
+
+.checkout-field.field-invalid {
+    border-bottom: 2px solid #c00;
+    box-shadow: 0 1px 0 0 #c00;
+}
+
+.checkout-field.field-valid {
+    border-bottom: 2px solid #1E4D2B;
+}
+
+.cymbal-form-field input::placeholder {
+    color: #bbb;
+    font-style: italic;
+}

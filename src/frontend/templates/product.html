@@ -10,7 +10,13 @@
   <div class="h-product container">
     <div class="row">
       <div class="col-md-6">
-        <img class="product-image" alt="{{ $.product.Item.Name }}" src="{{ productImageURL $.baseUrl $.product.Item.Picture }}" />
+        <div class="product-img-wrap{{ if eq $.stock 0 }} product-img-sold-out{{ end }}">
+          <img class="product-image" alt="{{ $.product.Item.Name }}" src="{{ productImageURL $.baseUrl $.product.Item.Picture }}" />
+          {{ if eq $.stock 0 }}
+          <div class="product-soldout-slash"></div>
+          <div class="product-soldout-badge">Sold Out</div>
+          {{ end }}
+        </div>
       </div>
       <div class="product-info col-md-5">
         <div class="product-wrapper">
@@ -19,6 +25,11 @@
           <p class="product-price">{{ renderMoney $.product.Price }}</p>
           <p>{{ $.product.Item.Description }}</p>
 
+          {{ if eq $.stock 0 }}
+          <p class="product-sold-out-label">This item has been sold.</p>
+          <button type="button" class="cymbal-button-primary product-sold-out-btn" disabled>Sold Out</button>
+          {{ else }}
+          {{ if eq $.stock 1 }}<p class="product-low-stock-label">Only 1 left &mdash; buy now, won&rsquo;t last</p>{{ end }}
           <form method="POST" action="{{ $.baseUrl }}/cart">
             <input type="hidden" name="product_id" value="{{$.product.Item.Id}}" />
             {{ if $.has_shoe_sizes }}
@@ -58,6 +69,7 @@
             </div>
             <button type="submit" class="cymbal-button-primary">Add To Cart</button>
           </form>
+          {{ end }}
         </div>
       </div>
     </div>

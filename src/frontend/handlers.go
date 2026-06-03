@@ -72,6 +72,12 @@ var (
 
 var validEnvs = []string{"local", "gcp", "azure", "aws", "onprem", "alibaba"}
 
+type productView struct {
+	Item  *pb.Product
+	Price *pb.Money
+	Stock int
+}
+
 func hasCategory(cats []string, cat string) bool {
 	for _, c := range cats {
 		if strings.EqualFold(c, cat) {
@@ -100,10 +106,6 @@ func (fe *frontendServer) homeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	type productView struct {
-		Item  *pb.Product
-		Price *pb.Money
-	}
 	ps := make([]productView, len(products))
 	for i, p := range products {
 		price, err := fe.convertCurrency(r.Context(), p.GetPriceUsd(), currentCurrency(r))
@@ -111,7 +113,7 @@ func (fe *frontendServer) homeHandler(w http.ResponseWriter, r *http.Request) {
 			renderHTTPError(log, r, w, errors.Wrapf(err, "failed to do currency conversion for product %s", p.GetId()), http.StatusInternalServerError)
 			return
 		}
-		ps[i] = productView{p, price}
+		ps[i] = productView{p, price, getStock(p.GetId())}
 	}
 	var womenPs, menPs []productView
 	for _, pv := range ps {
@@ -183,10 +185,6 @@ func (fe *frontendServer) searchHandler(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	type productView struct {
-		Item  *pb.Product
-		Price *pb.Money
-	}
 	ps := make([]productView, len(results))
 	for i, p := range results {
 		price, err := fe.convertCurrency(r.Context(), p.GetPriceUsd(), currentCurrency(r))
@@ -194,7 +192,7 @@ func (fe *frontendServer) searchHandler(w http.ResponseWriter, r *http.Request) 
 			renderHTTPError(log, r, w, errors.Wrapf(err, "failed to do currency conversion for product %s", p.GetId()), http.StatusInternalServerError)
 			return
 		}
-		ps[i] = productView{p, price}
+		ps[i] = productView{p, price, getStock(p.GetId())}
 	}
 
 	if err := templates.ExecuteTemplate(w, "home", injectCommonTemplateData(r, map[string]interface{}{
@@ -235,11 +233,6 @@ func (fe *frontendServer) categoryHandler(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	type productView struct {
-		Item  *pb.Product
-		Price *pb.Money
-	}
-
 	var filtered []*pb.Product
 	for _, p := range allProducts {
 		for _, c := range p.GetCategories() {
@@ -257,7 +250,7 @@ func (fe *frontendServer) categoryHandler(w http.ResponseWriter, r *http.Request
 			renderHTTPError(log, r, w, errors.Wrapf(err, "failed to do currency conversion for product %s", p.GetId()), http.StatusInternalServerError)
 			return
 		}
-		ps[i] = productView{p, price}
+		ps[i] = productView{p, price, getStock(p.GetId())}
 	}
 
 	uniqueCats := extractCategories(allProducts)
@@ -276,12 +269,14 @@ func (fe *frontendServer) categoryHandler(w http.ResponseWriter, r *http.Request
 	}
 }
 
+var skipCategoryChips = map[string]bool{"women": true, "men": true}
+
 func extractCategories(products []*pb.Product) []string {
 	seen := make(map[string]bool)
 	var out []string
 	for _, p := range products {
 		for _, c := range p.GetCategories() {
-			if !seen[c] {
+			if !seen[c] && !skipCategoryChips[c] {
 				seen[c] = true
 				out = append(out, c)
 			}
@@ -386,6 +381,7 @@ func (fe *frontendServer) productHandler(w http.ResponseWriter, r *http.Request)
 		"packagingInfo":   packagingInfo,
 		"has_sizes":       hasSizes,
 		"has_shoe_sizes":  hasShoeSize,
+		"stock":           getStock(p.GetId()),
 	})); err != nil {
 		log.Println(err)
 	}
@@ -416,6 +412,11 @@ func (fe *frontendServer) addToCartHandler(w http.ResponseWriter, r *http.Reques
 	_, err := fe.getProduct(r.Context(), payload.ProductID)
 	if err != nil {
 		renderHTTPError(log, r, w, errors.Wrap(err, "could not retrieve product"), http.StatusInternalServerError)
+		return
+	}
+
+	if getStock(payload.ProductID) <= 0 {
+		renderHTTPError(log, r, w, errors.New("this item is sold out"), http.StatusBadRequest)
 		return
 	}
 
@@ -560,6 +561,10 @@ func (fe *frontendServer) viewCartHandler(w http.ResponseWriter, r *http.Request
 	}
 	totalPrice = money.Must(money.Sum(totalPrice, *shippingCost))
 	year := time.Now().Year()
+	expYears := make([]int, 0, 2048-year+1)
+	for y := year; y <= 2048; y++ {
+		expYears = append(expYears, y)
+	}
 
 	if err := templates.ExecuteTemplate(w, "cart", injectCommonTemplateData(r, map[string]interface{}{
 		"currencies":       currencies,
@@ -569,7 +574,7 @@ func (fe *frontendServer) viewCartHandler(w http.ResponseWriter, r *http.Request
 		"show_currency":    true,
 		"total_cost":       totalPrice,
 		"items":            items,
-		"expiration_years": []int{year, year + 1, year + 2, year + 3, year + 4},
+		"expiration_years": expYears,
 	})); err != nil {
 		log.Println(err)
 	}
@@ -631,6 +636,11 @@ func (fe *frontendServer) placeOrderHandler(w http.ResponseWriter, r *http.Reque
 		return
 	}
 	log.WithField("order", order.GetOrder().GetOrderId()).Info("order placed")
+
+	for _, item := range order.GetOrder().GetItems() {
+		realID, _ := splitProductID(item.GetItem().GetProductId())
+		decrementStock(realID, int(item.GetItem().GetQuantity()))
+	}
 
 	order.GetOrder().GetItems()
 	recommendations, _ := fe.getRecommendations(r.Context(), sessionID(r), nil)

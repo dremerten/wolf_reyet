@@ -46,7 +46,7 @@ type PlaceOrderPayload struct {
 	City          string `validate:"required,max=128"`
 	State         string `validate:"required,max=128"`
 	Country       string `validate:"required,max=128"`
-	CcNumber      string `validate:"required,credit_card"`
+	CcNumber      string `validate:"required,len=16"`
 	CcMonth       int64  `validate:"required,gte=1,lte=12"`
 	CcYear        int64  `validate:"required"`
 	CcCVV         int64  `validate:"required"`

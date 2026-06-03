@@ -103,6 +103,7 @@ func main() {
 	log.Out = os.Stdout
 
 	svc := new(frontendServer)
+	loadInventory()
 
 	otel.SetTextMapPropagator(
 		propagation.NewCompositeTextMapPropagator(

@@ -1,0 +1,85 @@
+{
+  "image_fixes": {
+    "WRV003": "NOT_FOUND",
+    "WRV008": "NOT_FOUND",
+    "WRV009": "NOT_FOUND",
+    "WRV012": "NOT_FOUND",
+    "WRV018": "NOT_FOUND",
+    "WRV025": "NOT_FOUND",
+    "WRV026": "NOT_FOUND"
+  },
+  "new_products": [
+    {
+      "id": "WRV071",
+      "name": "1920s Art Deco Silk Chemise with Lace Trim",
+      "description": "A whisper-light silk chemise from the Jazz Age, cut on the bias with a drop-shoulder neckline and delicate handmade lace at the hem and décolletage. The chemise replaced the corset as the foundational garment of the 1920s, signaling the era's liberation from Victorian constriction. An intimate wearable relic of the Roaring Twenties, in remarkable condition for its age.",
+      "picture": "NOT_FOUND",
+      "priceUsd": { "currencyCode": "USD", "units": 145, "nanos": 0 },
+      "categories": ["women", "lingerie", "1920s"]
+    },
+    {
+      "id": "WRV072",
+      "name": "1930s Bias-Cut Ivory Satin Slip",
+      "description": "Floor-length ivory satin slip in the Hollywood Glamour tradition — bias-cut to skim the body with a liquid, second-skin drape that defined 1930s femininity on and off the silver screen. Adjustable spaghetti straps, lace-trimmed hem, and a deep back cowl. This is the garment that made Jean Harlow and Carole Lombard luminous. Dry clean only.",
+      "picture": "NOT_FOUND",
+      "priceUsd": { "currencyCode": "USD", "units": 185, "nanos": 0 },
+      "categories": ["women", "lingerie", "1930s"]
+    },
+    {
+      "id": "WRV073",
+      "name": "1940s Wartime Rayon Satin Teddy",
+      "description": "A step-in rayon satin teddy from the WWII utility era — wartime fabric restrictions made rayon the standard for lingerie as silk was diverted to parachutes and military use. Snap-closure gusset, lace trim at the bust, and a surprisingly luxurious satin finish given its wartime origins. A fascinating artifact of homefront fashion pragmatism. Hand wash cold.",
+      "picture": "NOT_FOUND",
+      "priceUsd": { "currencyCode": "USD", "units": 95, "nanos": 0 },
+      "categories": ["women", "lingerie", "1940s"]
+    },
+    {
+      "id": "WRV074",
+      "name": "1940s Long-Line Boned Cotton Brassiere",
+      "description": "A structured long-line brassiere in cotton with vertical boning channels — the pre-New Look foundation garment engineered to create a smooth, high-waisted torso before Christian Dior's 1947 silhouette revolution changed everything. Hook-and-eye back closure, adjustable straps, and substantial boning that made the 1940s hourglass possible. A genuine piece of undergarment history.",
+      "picture": "NOT_FOUND",
+      "priceUsd": { "currencyCode": "USD", "units": 75, "nanos": 0 },
+      "categories": ["women", "lingerie", "1940s"]
+    },
+    {
+      "id": "WRV075",
+      "name": "1950s Bullet Bra with Concentric Stitching",
+      "description": "The iconic 1950s bullet — or torpedo — bra with stitched concentric circles that create the dramatically pointed, conical silhouette synonymous with post-war femininity and the sweater-girl aesthetic. Cotton or nylon construction with fully-fashioned cups and adjustable straps. This is the undergarment that shaped Marilyn Monroe's era. A conversation piece and genuine rarity.",
+      "picture": "NOT_FOUND",
+      "priceUsd": { "currencyCode": "USD", "units": 85, "nanos": 0 },
+      "categories": ["women", "lingerie", "1950s"]
+    },
+    {
+      "id": "WRV076",
+      "name": "1950s Full-Length Nylon Slip with Lace Hem",
+      "description": "A full-length nylon slip worn under the New Look's voluminous full skirts — the essential underpinning of 1950s dressing that gave those skirts their proper silhouette and rustle. Lace-trimmed hem, adjustable straps, and a static-resistant finish. Mid-century nylon slips are increasingly hard to find in good condition; this one has survived beautifully.",
+      "picture": "NOT_FOUND",
+      "priceUsd": { "currencyCode": "USD", "units": 65, "nanos": 0 },
+      "categories": ["women", "lingerie", "1950s"]
+    },
+    {
+      "id": "WRV077",
+      "name": "1950s Cotton Garter Belt with Suspender Tabs",
+      "description": "A practical and elegant 1950s garter belt in cotton with four rubber-tipped suspender tabs designed to hold nylon stockings in place — before pantyhose made it obsolete in the late 1960s. Hook-and-eye back closure with boned front panels for a smooth silhouette. Complete with original rubber suspender hardware in working condition.",
+      "picture": "NOT_FOUND",
+      "priceUsd": { "currencyCode": "USD", "units": 55, "nanos": 0 },
+      "categories": ["women", "lingerie", "1950s"]
+    },
+    {
+      "id": "WRV078",
+      "name": "1960s Baby Doll Nightgown in Sheer Nylon Chiffon",
+      "description": "A quintessential Swinging Sixties baby doll nightgown in sheer nylon chiffon with lace trim — the short, empire-waisted silhouette that replaced the floor-length peignoir and perfectly reflected the decade's youthful energy. Adjustable spaghetti straps, lace-trimmed empire seam and hem, and an optional matching brief. The baby doll style was a cultural revolution in sleepwear.",
+      "picture": "NOT_FOUND",
+      "priceUsd": { "currencyCode": "USD", "units": 75, "nanos": 0 },
+      "categories": ["women", "lingerie", "1960s"]
+    },
+    {
+      "id": "WRV079",
+      "name": "1970s Sheer Nylon Negligee Set (Gown + Robe)",
+      "description": "A complete 1970s boudoir peignoir set — floor-length sheer nylon gown with matching open-front robe — in the tradition of disco-era glamour that brought Hollywood fantasy into the bedroom. Lace trim at cuffs and hem, self-tie robe sash, and a fluid silhouette that channels the opulence of Studio 54. Both pieces retain their original condition and that distinctive 1970s synthetic shimmer.",
+      "picture": "NOT_FOUND",
+      "priceUsd": { "currencyCode": "USD", "units": 85, "nanos": 0 },
+      "categories": ["women", "lingerie", "1970s"]
+    }
+  ]
+}
