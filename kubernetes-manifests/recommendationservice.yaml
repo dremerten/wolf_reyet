@@ -47,10 +47,12 @@ spec:
         ports:
         - containerPort: 8080
         readinessProbe:
+          initialDelaySeconds: 20
           periodSeconds: 5
           grpc:
             port: 8080
         livenessProbe:
+          initialDelaySeconds: 20
           periodSeconds: 5
           grpc:
             port: 8080
@@ -63,10 +65,10 @@ spec:
           value: "1"
         resources:
           requests:
-            cpu: 100m
+            cpu: 75m
             memory: 220Mi
           limits:
-            cpu: 200m
+            cpu: 150m
             memory: 450Mi
 ---
 apiVersion: v1

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: wolf-reyet-vintage-quota
+  namespace: wolf-reyet-vintage
+spec:
+  hard:
+    requests.cpu: "1500m"
+    limits.cpu: "4000m"
+    requests.memory: 6Gi
+    limits.memory: 14Gi
+    pods: "30"

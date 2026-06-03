@@ -3,442 +3,916 @@
     {
       "id": "WRV001",
       "name": "1925 Tirocchi Black Sequin & Bead Evening Dress",
-      "description": "An extraordinary piece from A. & L. Tirocchi's 1925 atelier. This genuine flapper evening dress features intricate hand-sewn glass beading and rhinestone detail on black silk. Drop-waist silhouette with fringe hem falls just below the knee. Original label intact. A museum-quality collector's piece. Only 2 available — sizes XS and S.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1925_A.%26_L._Tirocchi_black_sequin_and_bead_dress_with_rhinestone_detail_01.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 285, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1920s"]
+      "description": "An extraordinary piece from A. & L. Tirocchi's 1925 atelier. This genuine flapper evening dress features intricate hand-sewn glass beading and rhinestone detail on black silk. Drop-waist silhouette with fringe hem falls just below the knee. Original label intact. A museum-quality collector's piece. Only 2 available \u2014 sizes XS and S.",
+      "picture": "/static/img/products/WRV001.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 285,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1920s"
+      ]
     },
     {
       "id": "WRV002",
       "name": "Art Deco Wool Cloche Hat, c.1923",
       "description": "Authentic 1920s cloche hat by Paul Poiret, c.1923. Deep burgundy wool felt with grosgrain ribbon trim and hand-applied Art Deco brooch accent. The cloche silhouette was the defining headwear of the Jazz Age. Metropolitan Museum of Art Costume Institute provenance. One size fits most.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Cloche_MET_67.110.26_CP3.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 95, "nanos": 0 },
-      "categories": ["women", "accessories", "hats", "1920s"]
+      "picture": "/static/img/products/WRV002.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 95,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "accessories",
+        "hats",
+        "1920s"
+      ]
     },
     {
       "id": "WRV003",
       "name": "c.1925 Art Deco Enamel & Gilt 'Perruches' Collar Necklace",
-      "description": "A stunning Art Deco collar necklace featuring hand-enamelled parakeet motifs in vivid greens and gilt metalwork — the height of 1920s Parisian jewellery fantasy. The 'Perruches' (parakeets) motif was enormously fashionable in the Jazz Age, inspired by the Orientalist craze sweeping fashion and decorative arts. Metropolitan Museum of Art Costume Institute provenance. A wearable museum piece.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/%22Perruches%22_(Parakeets)_Necklace_MET_DP273133.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 125, "nanos": 0 },
-      "categories": ["women", "accessories", "jewelry", "1920s"]
+      "description": "A stunning Art Deco collar necklace featuring hand-enamelled parakeet motifs in vivid greens and gilt metalwork \u2014 the height of 1920s Parisian jewellery fantasy. The 'Perruches' (parakeets) motif was enormously fashionable in the Jazz Age, inspired by the Orientalist craze sweeping fashion and decorative arts. Metropolitan Museum of Art Costume Institute provenance. A wearable museum piece.",
+      "picture": "/static/img/products/WRV003.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 125,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "accessories",
+        "jewelry",
+        "1920s"
+      ]
     },
     {
       "id": "WRV004",
       "name": "1925 Art Deco Metal Mesh Evening Bag",
-      "description": "Exquisite 1925 Art Deco minaudière in fine metal mesh by Whiting & Davis Company, Metropolitan Museum of Art collection. Geometric goldtone frame with push-clasp closure and original chain strap. Interior moiré lining. A museum-quality piece for formal evenings. Only 2 available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Evening_bag_MET_1994.150.1a_CP2.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 165, "nanos": 0 },
-      "categories": ["women", "accessories", "bags", "1920s"]
+      "description": "Exquisite 1925 Art Deco minaudi\u00e8re in fine metal mesh by Whiting & Davis Company, Metropolitan Museum of Art collection. Geometric goldtone frame with push-clasp closure and original chain strap. Interior moir\u00e9 lining. A museum-quality piece for formal evenings. Only 2 available.",
+      "picture": "/static/img/products/WRV004.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 165,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "accessories",
+        "bags",
+        "1920s"
+      ]
     },
     {
       "id": "WRV005",
       "name": "1930 Rosemonde French Silk Evening Dress",
-      "description": "Stunning Hollywood Glamour-era evening dress by Rosemonde, Paris, 1930. Jet and glass bead-embroidered silk in the bias-cut silhouette that defined 1930s French couture. Cowl neckline, spaghetti straps, open back. RISD Museum of Art provenance. Only 2 available — sizes S and M.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1930_Rosemonde_evening_dress,_French.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 245, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1930s"]
+      "description": "Stunning Hollywood Glamour-era evening dress by Rosemonde, Paris, 1930. Jet and glass bead-embroidered silk in the bias-cut silhouette that defined 1930s French couture. Cowl neckline, spaghetti straps, open back. RISD Museum of Art provenance. Only 2 available \u2014 sizes S and M.",
+      "picture": "/static/img/products/WRV005.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 245,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1930s"
+      ]
     },
     {
       "id": "WRV006",
       "name": "1949 Norman Norell Red Silk Full-Skirt Dress",
-      "description": "Classic 1949 Norman Norell red silk dress with dramatically cartridge-pleated full skirt — the Seventh Avenue designer who brought Parisian polish to American fashion. RISD Museum of Art collection. Fitted bodice, full-length invisible zip. Available in sizes XS, S, and M — only 3 dresses total.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1949_Norman_Norell_red_silk_dress_with_cartridge_pleated_skirt_01.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 225, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1940s"]
+      "description": "Classic 1949 Norman Norell red silk dress with dramatically cartridge-pleated full skirt \u2014 the Seventh Avenue designer who brought Parisian polish to American fashion. RISD Museum of Art collection. Fitted bodice, full-length invisible zip. Available in sizes XS, S, and M \u2014 only 3 dresses total.",
+      "picture": "/static/img/products/WRV006.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 225,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1940s"
+      ]
     },
     {
       "id": "WRV007",
       "name": "1940s High-Rise Gabardine Wide-Leg Trousers",
-      "description": "Genuine 1940s wide-leg trousers in camel-tan wool gabardine. High-rise waistband with side zip, four front pleats, and a wide-leg cut — the workwear staple of women who entered the workforce during WWII. 3 pairs available in 26, 28, and 30-inch waist.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Ensemble_MET_2003.594.1e_F.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 165, "nanos": 0 },
-      "categories": ["women", "clothing", "1940s"]
+      "description": "Genuine 1940s wide-leg trousers in camel-tan wool gabardine. High-rise waistband with side zip, four front pleats, and a wide-leg cut \u2014 the workwear staple of women who entered the workforce during WWII. 3 pairs available in 26, 28, and 30-inch waist.",
+      "picture": "/static/img/products/WRV007.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 165,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "1940s"
+      ]
     },
     {
       "id": "WRV008",
       "name": "1940s Printed Silk Head Scarf",
-      "description": "A wartime-era printed silk scarf from the Metropolitan Museum of Art Costume Institute — worn as a headband, neckerchief, or tied over a chignon. Classic 1940s print design in the tradition of Liberty of London. 35×35 inches. Museum provenance. A versatile and collectible piece from the golden era of printed silk.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Scarf_MET_1991.187.8_F.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 55, "nanos": 0 },
-      "categories": ["women", "accessories", "1940s"]
+      "description": "A wartime-era printed silk scarf from the Metropolitan Museum of Art Costume Institute \u2014 worn as a headband, neckerchief, or tied over a chignon. Classic 1940s print design in the tradition of Liberty of London. 35\u00d735 inches. Museum provenance. A versatile and collectible piece from the golden era of printed silk.",
+      "picture": "/static/img/products/WRV008.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 55,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "accessories",
+        "1940s"
+      ]
     },
     {
       "id": "WRV009",
       "name": "1940s Tooled Leather Satchel by N. Raddi",
-      "description": "Heavy-gauge tan tooled leather satchel with intricate hand-tooled floral decoration by artisan N. Raddi — late 1930s to early 1940s construction. Original brass hardware and buckle closure, roomy main compartment. Patina-rich leather shows gorgeous natural aging. Exceptional artisan quality from the era. Only 2 available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Tooled_leather_handbag_by_N._Raddi,_late_1930s-early_1940s_01.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 195, "nanos": 0 },
-      "categories": ["women", "accessories", "bags", "1940s"]
+      "description": "Heavy-gauge tan tooled leather satchel with intricate hand-tooled floral decoration by artisan N. Raddi \u2014 late 1930s to early 1940s construction. Original brass hardware and buckle closure, roomy main compartment. Patina-rich leather shows gorgeous natural aging. Exceptional artisan quality from the era. Only 2 available.",
+      "picture": "/static/img/products/WRV009.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 195,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "accessories",
+        "bags",
+        "1940s"
+      ]
     },
     {
       "id": "WRV010",
       "name": "1955 Simonetta Silk Cocktail Dress",
-      "description": "Vivid 1955 cocktail dress by Simonetta — the Roman couturière who led Italian fashion onto the international stage. Silk compound-weave construction with full mid-calf skirt and structured bodice. RISD Museum of Art provenance. Available in S and M. Only 2 remaining.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1955_Simonetta_cocktail_dress_1.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 135, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1950s"]
+      "description": "Vivid 1955 cocktail dress by Simonetta \u2014 the Roman couturi\u00e8re who led Italian fashion onto the international stage. Silk compound-weave construction with full mid-calf skirt and structured bodice. RISD Museum of Art provenance. Available in S and M. Only 2 remaining.",
+      "picture": "/static/img/products/WRV010.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 135,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1950s"
+      ]
     },
     {
       "id": "WRV011",
       "name": "c.1950 Claire McCardell Striped Cotton Day Dress",
-      "description": "Blue-and-white striped cotton day dress in the Claire McCardell tradition — the American designer who made sportswear synonymous with practicality and democratic style. Halter bodice, full mid-calf skirt, invisible back zipper. RISD Museum of Art provenance. Only 2 left — sizes S and M.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Claire_McCardell_day_dress,_blue_and_white_striped_cotton,_early_1950s_01.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 175, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1950s"]
+      "description": "Blue-and-white striped cotton day dress in the Claire McCardell tradition \u2014 the American designer who made sportswear synonymous with practicality and democratic style. Halter bodice, full mid-calf skirt, invisible back zipper. RISD Museum of Art provenance. Only 2 left \u2014 sizes S and M.",
+      "picture": "/static/img/products/WRV011.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 175,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1950s"
+      ]
     },
     {
       "id": "WRV012",
       "name": "1950s Cat-Eye Rhinestone Sunglasses",
       "description": "Jet-black cat-eye frames studded with Aurora Borealis rhinestones at the upswept corners. Original 1950s French frames with period-correct dark lenses. Fits most face shapes. 6 pairs available. A true statement accessory.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1950sGlasses.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 65, "nanos": 0 },
-      "categories": ["women", "accessories", "1950s"]
+      "picture": "/static/img/products/WRV012.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 65,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "accessories",
+        "1950s"
+      ]
     },
     {
       "id": "WRV013",
       "name": "1950s Lambswool Twinset Cardigan",
-      "description": "Pale grey-green 100% lambswool twinset — a sleeveless shell and matching short-sleeve crew-neck jumper. The quintessential ladylike pairing of the 1950s. Both pieces feature mother-of-pearl buttons and hand-finished edges. MoMu Antwerp provenance. Sizes S, M, and L. 4 sets available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Grijsgroen_lamswollen_truitje_met_korte_mouwen_en_ronde_hals,_van_twinset,_objectnr_24230-1.JPG",
-      "priceUsd": { "currencyCode": "USD", "units": 155, "nanos": 0 },
-      "categories": ["women", "clothing", "tops", "1950s"]
+      "description": "Pale grey-green 100% lambswool twinset \u2014 a sleeveless shell and matching short-sleeve crew-neck jumper. The quintessential ladylike pairing of the 1950s. Both pieces feature mother-of-pearl buttons and hand-finished edges. MoMu Antwerp provenance. Sizes S, M, and L. 4 sets available.",
+      "picture": "/static/img/products/WRV013.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 155,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "tops",
+        "1950s"
+      ]
     },
     {
       "id": "WRV014",
       "name": "c.1950 Natural Fiber Beaded Evening Gloves",
-      "description": "Elbow-length natural fiber evening gloves with hand-applied glass bead detail at the wrist — authenticated circa 1950 from the Musée de la mode, Montreal. The finishing touch for any formal 1950s ensemble. Hand wash only. 4 pairs available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Gloves,_designer_unknown,_c._1950,_natural_fiber,_glass_beads_-_Mus%C3%A9e_de_la_mode_-_Montreal,_Canada_-_DSC07274.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 45, "nanos": 0 },
-      "categories": ["women", "accessories", "1950s"]
+      "description": "Elbow-length natural fiber evening gloves with hand-applied glass bead detail at the wrist \u2014 authenticated circa 1950 from the Mus\u00e9e de la mode, Montreal. The finishing touch for any formal 1950s ensemble. Hand wash only. 4 pairs available.",
+      "picture": "/static/img/products/WRV014.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 45,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "accessories",
+        "1950s"
+      ]
     },
     {
       "id": "WRV015",
       "name": "1968 Emanuel Ungaro Mod Printed Wool Minidress",
-      "description": "Authentic 1968 Emanuel Ungaro mod minidress in printed wool — the Italian-born Parisian designer who brought geometric precision and bold colour to the height of the minidress era. Princess seaming creates a sleek A-line silhouette. RISD Museum of Art provenance. Sizes XS and S.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1968_minidress_by_Emanuel_Ungaro_01.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 195, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1960s"]
+      "description": "Authentic 1968 Emanuel Ungaro mod minidress in printed wool \u2014 the Italian-born Parisian designer who brought geometric precision and bold colour to the height of the minidress era. Princess seaming creates a sleek A-line silhouette. RISD Museum of Art provenance. Sizes XS and S.",
+      "picture": "/static/img/products/WRV015.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 195,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1960s"
+      ]
     },
     {
       "id": "WRV016",
-      "name": "1967 Courrèges-Style White Open-Toe Go-Go Boots",
-      "description": "1967 white leather open-toe go-go boots inspired by André Courrèges — the French designer whose Space Age aesthetic launched the boot as a fashion phenomenon. Nordiska Museet, Stockholm collection. Block heel, front zipper. Select US shoe size: XS=6, S=7, M=8. Limited — 1–2 pairs per size.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/St%C3%B6vel_med_%C3%B6ppet_t%C3%A5parti_fr%C3%A5n_1967_-_Nordiska_Museet_-_NMA.0027945.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 145, "nanos": 0 },
-      "categories": ["women", "footwear", "1960s"]
+      "name": "1967 Courr\u00e8ges-Style White Open-Toe Go-Go Boots",
+      "description": "1967 white leather open-toe go-go boots inspired by Andr\u00e9 Courr\u00e8ges \u2014 the French designer whose Space Age aesthetic launched the boot as a fashion phenomenon. Nordiska Museet, Stockholm collection. Block heel, front zipper. Select US shoe size: XS=6, S=7, M=8. Limited \u2014 1\u20132 pairs per size.",
+      "picture": "/static/img/products/WRV016.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 145,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "footwear",
+        "1960s"
+      ]
     },
     {
       "id": "WRV017",
       "name": "1960s Mary Quant Jersey Minidress",
-      "description": "Authentic Mary Quant minidress in green, purple, and white jersey — the designer who invented the miniskirt and defined Swinging London. Mod princess seaming, hem sits four inches above the knee. Invisible back zip. 3 available in sizes XS, S, and M.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1960s_Mary_Quant_minidress,_green,_purple_and_white_jersey.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 185, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1960s"]
+      "description": "Authentic Mary Quant minidress in green, purple, and white jersey \u2014 the designer who invented the miniskirt and defined Swinging London. Mod princess seaming, hem sits four inches above the knee. Invisible back zip. 3 available in sizes XS, S, and M.",
+      "picture": "/static/img/products/WRV017.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 185,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1960s"
+      ]
     },
     {
       "id": "WRV018",
       "name": "1960s Indian Kurta & Nehru Vest Set",
-      "description": "Authentic 1960s Indian kurta and Nehru-collar vest set — the traditional Indian ensemble that swept Western fashion when The Beatles embraced Indian culture. Fine cotton kurta with mandarin collar and side-seam pockets paired with a fitted Nehru vest. The Look that made Carnaby Street cosmopolitan. Sizes S and M. 2 sets available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Kurta_churidar_nehru_vest.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 95, "nanos": 0 },
-      "categories": ["men", "clothing", "tops", "1960s"]
+      "description": "Authentic 1960s Indian kurta and Nehru-collar vest set \u2014 the traditional Indian ensemble that swept Western fashion when The Beatles embraced Indian culture. Fine cotton kurta with mandarin collar and side-seam pockets paired with a fitted Nehru vest. The Look that made Carnaby Street cosmopolitan. Sizes S and M. 2 sets available.",
+      "picture": "/static/img/products/WRV018.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 95,
+        "nanos": 0
+      },
+      "categories": [
+        "men",
+        "clothing",
+        "tops",
+        "1960s"
+      ]
     },
     {
       "id": "WRV019",
       "name": "1960s Pucci Printed Silk Jersey Dress",
-      "description": "Rich jewel-toned printed silk jersey dress in the Emilio Pucci tradition — swirling burgundy, teal, and gold on lightweight jersey. Long sleeves, semi-fitted body. Dry-clean recommended. Inspired by the psychedelic Carnaby Street aesthetic. Sizes S–XL. 5 available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1960s_Pucci_dress,_printed_silk_jersey_01.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 125, "nanos": 0 },
-      "categories": ["women", "clothing", "tops", "1960s"]
+      "description": "Rich jewel-toned printed silk jersey dress in the Emilio Pucci tradition \u2014 swirling burgundy, teal, and gold on lightweight jersey. Long sleeves, semi-fitted body. Dry-clean recommended. Inspired by the psychedelic Carnaby Street aesthetic. Sizes S\u2013XL. 5 available.",
+      "picture": "/static/img/products/WRV019.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 125,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "tops",
+        "1960s"
+      ]
     },
     {
       "id": "WRV020",
       "name": "1965 Mondrian Dress by Yves Saint Laurent",
-      "description": "Yves Saint Laurent's 1965 Mondrian dress — one of the defining garments of the 20th century. Geometric colour-block construction in white wool with bold primary borders referencing Piet Mondrian's grid paintings. Musée national d'art moderne, Paris provenance. The ultimate 1960s collectible. One size fits S/M.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1965_Mondrian_dress_by_Yves_Saint_Laurent_et_Pier_Mondrian_(Mus%C3%A9e_national_d%27art_moderne,_Paris).jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 485, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1960s"]
+      "description": "Yves Saint Laurent's 1965 Mondrian dress \u2014 one of the defining garments of the 20th century. Geometric colour-block construction in white wool with bold primary borders referencing Piet Mondrian's grid paintings. Mus\u00e9e national d'art moderne, Paris provenance. The ultimate 1960s collectible. One size fits S/M.",
+      "picture": "/static/img/products/WRV020.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 485,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1960s"
+      ]
     },
     {
       "id": "WRV021",
       "name": "1970s Dark Brown Wide-Leg Flared Trousers",
-      "description": "Tailored dark brown fabric trousers with dramatic wide-flaring legs — the definitive 1970s silhouette. High-rise waistband with belt loops, side zip. 'Cargelli' label, MoMu Antwerp collection. The wider the flare, the cooler the look. Sizes XS–XL (waist 25–32 inches). 8 pairs available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Lange_broek_van_dikke_donkerbruine_stof,_getailleerd_met_wijd_uitlopende_pijpen,%22Cargelli%22,_objectnr_61924.JPG",
-      "priceUsd": { "currencyCode": "USD", "units": 135, "nanos": 0 },
-      "categories": ["women", "clothing", "1970s"]
+      "description": "Tailored dark brown fabric trousers with dramatic wide-flaring legs \u2014 the definitive 1970s silhouette. High-rise waistband with belt loops, side zip. 'Cargelli' label, MoMu Antwerp collection. The wider the flare, the cooler the look. Sizes XS\u2013XL (waist 25\u201332 inches). 8 pairs available.",
+      "picture": "/static/img/products/WRV021.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 135,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "1970s"
+      ]
     },
     {
       "id": "WRV022",
       "name": "1967 Bonnie Cashin Brown Suede Tunic",
-      "description": "1967 Bonnie Cashin tunic in rich brown suede and blue leather — the American designer who pioneered the concept of layering and the use of industrial hardware in fashion. RISD Museum of Art provenance. The ultimate California boho-chic piece. Size S/M.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1967_Bonnie_Cashin_tunic_dress,_brown_suede_and_blue_leather_1.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 295, "nanos": 0 },
-      "categories": ["women", "clothing", "1960s"]
+      "description": "1967 Bonnie Cashin tunic in rich brown suede and blue leather \u2014 the American designer who pioneered the concept of layering and the use of industrial hardware in fashion. RISD Museum of Art provenance. The ultimate California boho-chic piece. Size S/M.",
+      "picture": "/static/img/products/WRV022.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 295,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "1960s"
+      ]
     },
     {
       "id": "WRV023",
-      "name": "1970s Diane von Fürstenberg Wrap Dress",
-      "description": "Authentic Diane von Fürstenberg wrap dress — the garment that launched a thousand careers and made DVF a household name. LACMA 'Journey of a Dress' exhibition provenance. Jersey knit in bold abstract print. The wrap silhouette flatters every figure. Long sleeves, deep V-neck, self-belt. Sizes S–XL. 5 available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Diane_von_F%C3%BCrstenberg_wrap_dress_display_at_LACMA_01.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 225, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1970s"]
+      "name": "1970s Diane von F\u00fcrstenberg Wrap Dress",
+      "description": "Authentic Diane von F\u00fcrstenberg wrap dress \u2014 the garment that launched a thousand careers and made DVF a household name. LACMA 'Journey of a Dress' exhibition provenance. Jersey knit in bold abstract print. The wrap silhouette flatters every figure. Long sleeves, deep V-neck, self-belt. Sizes S\u2013XL. 5 available.",
+      "picture": "/static/img/products/WRV023.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 225,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1970s"
+      ]
     },
     {
       "id": "WRV024",
       "name": "1970s Halston Evening Ensemble",
-      "description": "Halston cashmere evening ensemble, c.1973 — the designer who defined 1970s American luxury and dressed the Studio 54 crowd. Museum at FIT, New York collection. Signature minimalist construction in purple cashmere. A showstopper in every decade. Only 2 available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Halston_evening_ensemble.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 325, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1970s"]
+      "description": "Halston cashmere evening ensemble, c.1973 \u2014 the designer who defined 1970s American luxury and dressed the Studio 54 crowd. Museum at FIT, New York collection. Signature minimalist construction in purple cashmere. A showstopper in every decade. Only 2 available.",
+      "picture": "/static/img/products/WRV024.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 325,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1970s"
+      ]
     },
     {
       "id": "WRV025",
       "name": "1970s Platform Wedge Shoes",
-      "description": "Classic 1970s platform shoes with elevated sole — towering footwear was the signature of 1970s fashion and these are in outstanding vintage condition. The silhouette that defined the decade from Studio 54 to every high street. Select US shoe size: XS=6, S=7, M=8, L=9, XL=10. Limited — 1–2 pairs per size.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Platform_shoe.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 125, "nanos": 0 },
-      "categories": ["women", "footwear", "1970s"]
+      "description": "Classic 1970s platform shoes with elevated sole \u2014 towering footwear was the signature of 1970s fashion and these are in outstanding vintage condition. The silhouette that defined the decade from Studio 54 to every high street. Select US shoe size: XS=6, S=7, M=8, L=9, XL=10. Limited \u2014 1\u20132 pairs per size.",
+      "picture": "/static/img/products/WRV025.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 125,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "footwear",
+        "1970s"
+      ]
     },
     {
       "id": "WRV026",
-      "name": "1970s Macramé Woven Wall & Wearable Piece",
-      "description": "Hand-knotted natural cotton macramé with wooden ring details — a genuine artifact of the 1970s folk-art revival that swept homes and fashion simultaneously. Wear as a statement belt, wall hanging, or decorative sash. Adjustable length from 28–42 inches. The ultimate bohemian accessory of the decade. 10 available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Macrame.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 35, "nanos": 0 },
-      "categories": ["women", "accessories", "1970s"]
+      "name": "1970s Macram\u00e9 Woven Wall & Wearable Piece",
+      "description": "Hand-knotted natural cotton macram\u00e9 with wooden ring details \u2014 a genuine artifact of the 1970s folk-art revival that swept homes and fashion simultaneously. Wear as a statement belt, wall hanging, or decorative sash. Adjustable length from 28\u201342 inches. The ultimate bohemian accessory of the decade. 10 available.",
+      "picture": "/static/img/products/WRV026.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 35,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "accessories",
+        "1970s"
+      ]
     },
     {
       "id": "WRV027",
-      "name": "1975 Madame Grès Pleated Silk Evening Gown",
-      "description": "1975 robe du soir by Madame Grès — the sculptor-couturière renowned for her Grecian column pleating in silk jersey. Palais Galliera, Paris exhibition provenance. Floor-grazing silhouette in ivory and champagne. Dry clean only. Sizes S and M. Only 2 available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1975_Robe_du_soir_de_Gr%C3%A8s_(Palais_Galliera,_Paris).jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 395, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1970s"]
+      "name": "1975 Madame Gr\u00e8s Pleated Silk Evening Gown",
+      "description": "1975 robe du soir by Madame Gr\u00e8s \u2014 the sculptor-couturi\u00e8re renowned for her Grecian column pleating in silk jersey. Palais Galliera, Paris exhibition provenance. Floor-grazing silhouette in ivory and champagne. Dry clean only. Sizes S and M. Only 2 available.",
+      "picture": "/static/img/products/WRV027.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 395,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1970s"
+      ]
     },
     {
       "id": "WRV028",
       "name": "1968 Bonnie Cashin Houndstooth Wool & Leather Coat",
       "description": "1968 Bonnie Cashin coat in black and white houndstooth wool with black leather trim and her signature toggle-closure hardware. RISD Museum of Art provenance. Cashin's American sportswear ethos produced some of the most wearable and collectible coats of the era. Sizes S and M.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1968_Bonnie_Cashin_coat,_black_and_white_houndstooth_weave_wool_and_black_leather_1.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 295, "nanos": 0 },
-      "categories": ["women", "clothing", "1960s"]
+      "picture": "/static/img/products/WRV028.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 295,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "1960s"
+      ]
     },
     {
       "id": "WRV029",
       "name": "WWII US Army M-1941 Field Jacket",
-      "description": "Authentic US Army M-1941 field jacket — the standard-issue combat jacket adopted before the M-1943. Four large front patch pockets, button front, bi-swing back for mobility. Original OD (olive drab) wool-blend construction as worn by American soldiers from North Africa to the Pacific. National Liberation Museum 1944–1945 collection. Sizes S–XL. 3 available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Coat,_U.S._Cold_Weather_Field_Jacket,_82nd_Airborne_emblem.JPG",
-      "priceUsd": { "currencyCode": "USD", "units": 285, "nanos": 0 },
-      "categories": ["men", "clothing", "military", "1940s"]
+      "description": "Authentic US Army M-1941 field jacket \u2014 the standard-issue combat jacket adopted before the M-1943. Four large front patch pockets, button front, bi-swing back for mobility. Original OD (olive drab) wool-blend construction as worn by American soldiers from North Africa to the Pacific. National Liberation Museum 1944\u20131945 collection. Sizes S\u2013XL. 3 available.",
+      "picture": "/static/img/products/WRV029.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 285,
+        "nanos": 0
+      },
+      "categories": [
+        "men",
+        "clothing",
+        "military",
+        "1940s"
+      ]
     },
     {
       "id": "WRV030",
       "name": "WWII US Army Air Corps A-2 Leather Flight Jacket",
       "description": "Genuine WWII-era A-2 leather flight jacket, Army Air Corps, owned by Lt. Col. W.C. Dale. Brown horsehide leather with knitted cuffs and waistband, map-pocket detail, and copper zipper hardware. Oregon Air and Space Museum provenance. The most sought-after American military jacket of the 20th century. Only 2 available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/A-2_leather_flight_jacket,_Army_Air_Corps,_World_War_II,_owned_by_Lt._Col._W._C._Dale_-_Oregon_Air_and_Space_Museum_-_Eugene,_Oregon_-_DSC09892.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 425, "nanos": 0 },
-      "categories": ["men", "clothing", "military", "1940s"]
+      "picture": "/static/img/products/WRV030.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 425,
+        "nanos": 0
+      },
+      "categories": [
+        "men",
+        "clothing",
+        "military",
+        "1940s"
+      ]
     },
     {
       "id": "WRV031",
       "name": "1940 Pattern British Battle Dress Blouse",
-      "description": "1940 Pattern British Army battle dress blouse — the 'BD' uniform that equipped Allied forces from Dunkirk to VE Day. Rough serge wool construction, two breast pockets, epaulettes. A foundational piece of WWII military fashion that influenced post-war menswear for decades. Only 3 available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1940_Pattern_Battle_Dress_Blouse.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 245, "nanos": 0 },
-      "categories": ["men", "clothing", "military", "1940s"]
+      "description": "1940 Pattern British Army battle dress blouse \u2014 the 'BD' uniform that equipped Allied forces from Dunkirk to VE Day. Rough serge wool construction, two breast pockets, epaulettes. A foundational piece of WWII military fashion that influenced post-war menswear for decades. Only 3 available.",
+      "picture": "/static/img/products/WRV031.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 245,
+        "nanos": 0
+      },
+      "categories": [
+        "men",
+        "clothing",
+        "military",
+        "1940s"
+      ]
     },
     {
       "id": "WRV032",
       "name": "WWII RAF Leather Flying Jacket",
-      "description": "WWII Royal Air Force lambskin leather flying jacket as worn by RAF aircrew — the predecessor to every bomber jacket in fashion history. RAF Museum Cosford, Shropshire collection. Sheepskin lining, brass zipper, epaulette straps. A historically significant and wearable piece of British aviation heritage. Only 2 available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/RAF_Museum_Cosford_-_DSC08289_(crop).jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 385, "nanos": 0 },
-      "categories": ["men", "clothing", "military", "1940s"]
+      "description": "WWII Royal Air Force lambskin leather flying jacket as worn by RAF aircrew \u2014 the predecessor to every bomber jacket in fashion history. RAF Museum Cosford, Shropshire collection. Sheepskin lining, brass zipper, epaulette straps. A historically significant and wearable piece of British aviation heritage. Only 2 available.",
+      "picture": "/static/img/products/WRV032.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 385,
+        "nanos": 0
+      },
+      "categories": [
+        "men",
+        "clothing",
+        "military",
+        "1940s"
+      ]
     },
     {
       "id": "WRV033",
       "name": "1959 Kilgour French & Stanbury Savile Row Suit",
-      "description": "1959 two-piece suit by Kilgour, French and Stanbury Ltd. — one of the great Savile Row tailoring houses that dressed prime ministers, actors, and statesmen. Glen Urquhart check basketweave wool. Natural-shoulder construction with slightly suppressed waist. RISD Museum of Art provenance. Sizes 38R and 40R. 2 suits available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1959_suit,_Kilgour,_French_and_Stanbury_Ltd._Glen_Uruqhart_check,_basketweave_wool_01.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 345, "nanos": 0 },
-      "categories": ["men", "clothing", "1950s"]
+      "description": "1959 two-piece suit by Kilgour, French and Stanbury Ltd. \u2014 one of the great Savile Row tailoring houses that dressed prime ministers, actors, and statesmen. Glen Urquhart check basketweave wool. Natural-shoulder construction with slightly suppressed waist. RISD Museum of Art provenance. Sizes 38R and 40R. 2 suits available.",
+      "picture": "/static/img/products/WRV033.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 345,
+        "nanos": 0
+      },
+      "categories": [
+        "men",
+        "clothing",
+        "1950s"
+      ]
     },
     {
       "id": "WRV034",
       "name": "1968 F.L. Dunne Three-Piece Wool Twill Suit",
-      "description": "1968 three-piece suit by F.L. Dunne & Co., New York and Boston, in smooth wool twill. Slim two-button jacket with narrow lapels, matching waistcoat, and flat-front trousers — the sharp American look of late 1960s business dressing. RISD Museum of Art provenance. Sizes 38R and 40R.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1968_three_piece_suit_by_F.L._Dunne_%26_Co,_New_York_and_Boston,_wool_twill_01.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 295, "nanos": 0 },
-      "categories": ["men", "clothing", "1960s"]
+      "description": "1968 three-piece suit by F.L. Dunne & Co., New York and Boston, in smooth wool twill. Slim two-button jacket with narrow lapels, matching waistcoat, and flat-front trousers \u2014 the sharp American look of late 1960s business dressing. RISD Museum of Art provenance. Sizes 38R and 40R.",
+      "picture": "/static/img/products/WRV034.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 295,
+        "nanos": 0
+      },
+      "categories": [
+        "men",
+        "clothing",
+        "1960s"
+      ]
     },
     {
       "id": "WRV035",
       "name": "1965 Marimekko Cotton Shift Dress by Annika Rimala",
-      "description": "Bold 1965 Marimekko shift dress designed by Annika Rimala — the Finnish design house that made geometric prints and bright colour an international phenomenon. Straight silhouette with short sleeves. Jackie Kennedy famously wore Marimekko during the 1960 presidential campaign, launching the brand internationally. Sizes S and M.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1965_Marimekko_dress_designed_by_Annika_Rimala_01.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 225, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1960s"]
+      "description": "Bold 1965 Marimekko shift dress designed by Annika Rimala \u2014 the Finnish design house that made geometric prints and bright colour an international phenomenon. Straight silhouette with short sleeves. Jackie Kennedy famously wore Marimekko during the 1960 presidential campaign, launching the brand internationally. Sizes S and M.",
+      "picture": "/static/img/products/WRV035.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 225,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1960s"
+      ]
     },
     {
       "id": "WRV036",
       "name": "1960s Strapless Yellow Chiffon Evening Gown",
-      "description": "1960s strapless evening gown in yellow chiffon by George Stavropoulos — an American couturier whose draped work embodied the elegance of 1960s formal dressing. Multiple layers of chiffon over silk, ruched bodice, full skirt. A true investment piece. Sizes S and M.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1960s_strapless_evening_gown_in_yellow_chiffon_by_George_Stavropoulos,_USA.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 395, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1960s"]
+      "description": "1960s strapless evening gown in yellow chiffon by George Stavropoulos \u2014 an American couturier whose draped work embodied the elegance of 1960s formal dressing. Multiple layers of chiffon over silk, ruched bodice, full skirt. A true investment piece. Sizes S and M.",
+      "picture": "/static/img/products/WRV036.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 395,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1960s"
+      ]
     },
     {
       "id": "WRV037",
       "name": "1970s Givenchy Orange Printed Silk Chiffon Dress",
-      "description": "Hubert de Givenchy cocktail dress in orange printed silk chiffon, 1970s — the couturier who dressed Audrey Hepburn and defined Parisian elegance for three decades. Fluttering silk chiffon overlay with gathered bodice and tiered hem. Dry clean only. Size S/M.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1970s_Givenchy_cocktail_dress,_orange_printed_silk_chiffon_01.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 345, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1970s"]
+      "description": "Hubert de Givenchy cocktail dress in orange printed silk chiffon, 1970s \u2014 the couturier who dressed Audrey Hepburn and defined Parisian elegance for three decades. Fluttering silk chiffon overlay with gathered bodice and tiered hem. Dry clean only. Size S/M.",
+      "picture": "/static/img/products/WRV037.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 345,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1970s"
+      ]
     },
     {
       "id": "WRV038",
       "name": "1970s Nina Ricci Silk Organza Evening Dress",
-      "description": "1970s Nina Ricci evening dress in silk organza — the house synonymous with French femininity and romantic dressing. Ruched bodice with full organza skirt in ivory and champagne. Original label intact. Dry clean only. Size S.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1970s_Nina_Ricci_silk_organza_dress.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 285, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1970s"]
+      "description": "1970s Nina Ricci evening dress in silk organza \u2014 the house synonymous with French femininity and romantic dressing. Ruched bodice with full organza skirt in ivory and champagne. Original label intact. Dry clean only. Size S.",
+      "picture": "/static/img/products/WRV038.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 285,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1970s"
+      ]
     },
     {
       "id": "WRV039",
-      "name": "1973 Karl Lagerfeld for Chloé Printed Crêpe Dress",
-      "description": "1973 Karl Lagerfeld for Chloé dress in printed silk crêpe — the early work of the designer who would go on to define both Chanel and Fendi. Bold abstract pattern on fine crêpe, wrap silhouette, self-belt. Sizes S–L. 5 available.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1973_Karl_Lagerfeld_for_Chlo%C3%A9_dress,_printed_silk_cr%C3%AApe.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 265, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1970s"]
+      "name": "1973 Karl Lagerfeld for Chlo\u00e9 Printed Cr\u00eape Dress",
+      "description": "1973 Karl Lagerfeld for Chlo\u00e9 dress in printed silk cr\u00eape \u2014 the early work of the designer who would go on to define both Chanel and Fendi. Bold abstract pattern on fine cr\u00eape, wrap silhouette, self-belt. Sizes S\u2013L. 5 available.",
+      "picture": "/static/img/products/WRV039.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 265,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1970s"
+      ]
     },
     {
       "id": "WRV040",
       "name": "1975 Yves Saint Laurent Evening Dress",
-      "description": "Gold silk evening dress by Yves Saint Laurent, 1975 — the couturier who revolutionised fashion by putting women in trouser suits and making luxury feel modern. Wide-leg cut with halter neckline and deep plunging back. Only 2 available in sizes S and M. A showstopper in every decade.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1975_Yves_Saint_Laurent_evening_dress.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 325, "nanos": 0 },
-      "categories": ["women", "clothing", "dresses", "1970s"]
+      "description": "Gold silk evening dress by Yves Saint Laurent, 1975 \u2014 the couturier who revolutionised fashion by putting women in trouser suits and making luxury feel modern. Wide-leg cut with halter neckline and deep plunging back. Only 2 available in sizes S and M. A showstopper in every decade.",
+      "picture": "/static/img/products/WRV040.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 325,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "clothing",
+        "dresses",
+        "1970s"
+      ]
     },
     {
       "id": "WRV042",
       "name": "US Army Wool Service Coat, c.1926",
-      "description": "Regulation US Army wool service coat from the quiet inter-war years, cut in the four-button 'olive drab' pattern that carried the Army from Pershing's era through the eve of World War II. Heavy-weight government-contract wool in OD shade 33, with bronze eagle buttons, matching belt, and sewn-in shoulder loops for rank insignia. Extremely clean examples from this period are scarce — most saw hard peacetime garrison wear.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Andersoncoat.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 165, "nanos": 0 },
-      "categories": ["men", "military", "clothing", "1920s"]
+      "description": "Regulation US Army wool service coat from the quiet inter-war years, cut in the four-button 'olive drab' pattern that carried the Army from Pershing's era through the eve of World War II. Heavy-weight government-contract wool in OD shade 33, with bronze eagle buttons, matching belt, and sewn-in shoulder loops for rank insignia. Extremely clean examples from this period are scarce \u2014 most saw hard peacetime garrison wear.",
+      "picture": "/static/img/products/WRV042.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 165,
+        "nanos": 0
+      },
+      "categories": [
+        "men",
+        "military",
+        "clothing",
+        "1920s"
+      ]
     },
     {
       "id": "WRV045",
       "name": "US Army Eisenhower 'Ike' Jacket, 1944",
-      "description": "The iconic waist-length combat jacket officially designated the M-1944 and nicknamed the 'Ike jacket' after General Dwight D. Eisenhower, who championed its adoption. Cut from OD wool serge, it replaced the long service coat for field wear — shorter, lighter, and far more practical for mechanized and airborne operations. Ribbed cuffs, waistband, and collar give it the distinctly modern silhouette that made it a peacetime fashion statement long after V-J Day.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Eisenhower_jacket_88122.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 245, "nanos": 0 },
-      "categories": ["men", "military", "clothing", "1940s"]
+      "description": "The iconic waist-length combat jacket officially designated the M-1944 and nicknamed the 'Ike jacket' after General Dwight D. Eisenhower, who championed its adoption. Cut from OD wool serge, it replaced the long service coat for field wear \u2014 shorter, lighter, and far more practical for mechanized and airborne operations. Ribbed cuffs, waistband, and collar give it the distinctly modern silhouette that made it a peacetime fashion statement long after V-J Day.",
+      "picture": "/static/img/products/WRV045.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 245,
+        "nanos": 0
+      },
+      "categories": [
+        "men",
+        "military",
+        "clothing",
+        "1940s"
+      ]
     },
     {
       "id": "WRV046",
       "name": "US Navy Wool Pea Coat, c.1942",
       "description": "Wartime-contract US Navy enlisted pea coat in heavy 32-oz melton wool, the double-breasted cold-weather standard for American sailors from the North Atlantic convoy routes to the Aleutians. Ten anchor-embossed brass buttons, broad lapels, and deep watch pockets make this one of the most enduring military silhouettes ever designed. WWII-dated examples have thicker, tighter-woven wool than post-war civilian reproductions and carry genuine contractor stamps inside the lining.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/US_Navy_p_coat_wiki.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 225, "nanos": 0 },
-      "categories": ["men", "military", "clothing", "1940s"]
+      "picture": "/static/img/products/WRV046.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 225,
+        "nanos": 0
+      },
+      "categories": [
+        "men",
+        "military",
+        "clothing",
+        "1940s"
+      ]
     },
     {
       "id": "WRV047",
       "name": "US Army M-1943 Field Jacket",
       "description": "The groundbreaking M-1943 four-pocket field jacket in Olive Drab shade 7, the US Army's first attempt at a unified layered cold-weather system. Wind-resistant sateen cotton shell with button-in liner compatibility, bi-swing back, and slash pockets on the chest and hips gave American GIs in the ETO and Pacific a versatile combat garment. Far rarer than the later M-51 and M-65 descendants, surviving examples with clear quartermaster stamps command serious collector interest.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/M1943_Field_Jacket.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 265, "nanos": 0 },
-      "categories": ["men", "military", "clothing", "1940s"]
+      "picture": "/static/img/products/WRV047.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 265,
+        "nanos": 0
+      },
+      "categories": [
+        "men",
+        "military",
+        "clothing",
+        "1940s"
+      ]
     },
     {
       "id": "WRV048",
       "name": "US Army HBT Herringbone Twill Fatigue Shirt, 1943",
-      "description": "US Army herringbone twill (HBT) fatigue shirt, dated 1943, in the distinctive sage-green diagonal-weave cotton that clothed American soldiers from basic training to the front lines. Three-button placket, two chest pockets, and a simple banded collar — the working uniform of the American GI. HBT is a remarkably durable weave and well-preserved WWII examples retain excellent color and construction; original contractor and size stamps are typically still legible in the left chest pocket.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/M1941_Jacket.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 145, "nanos": 0 },
-      "categories": ["men", "military", "clothing", "1940s"]
+      "description": "US Army herringbone twill (HBT) fatigue shirt, dated 1943, in the distinctive sage-green diagonal-weave cotton that clothed American soldiers from basic training to the front lines. Three-button placket, two chest pockets, and a simple banded collar \u2014 the working uniform of the American GI. HBT is a remarkably durable weave and well-preserved WWII examples retain excellent color and construction; original contractor and size stamps are typically still legible in the left chest pocket.",
+      "picture": "/static/img/products/WRV048.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 145,
+        "nanos": 0
+      },
+      "categories": [
+        "men",
+        "military",
+        "clothing",
+        "1940s"
+      ]
     },
     {
       "id": "WRV055",
       "name": "British SAS Denison Smock, c.1944",
       "description": "Rare British Denison smock in the distinctive brushstroke camouflage pattern, issued to SAS, paratroopers, and special operations forces from approximately 1941. Cut from a brushstroke-printed cotton twill with a zip front, two large bellows pockets, and an elasticated waist, the Denison was the camouflage garment for British elite forces when most Allied uniforms remained plain OD. Original WWII-dated Denison smocks are among the rarest and most valuable British militaria.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/1959_Pattern_Denison_Parachute_Smock_-_Front_and_Rear_(modified_image).jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 295, "nanos": 0 },
-      "categories": ["men", "military", "clothing", "1940s"]
+      "picture": "/static/img/products/WRV055.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 295,
+        "nanos": 0
+      },
+      "categories": [
+        "men",
+        "military",
+        "clothing",
+        "1940s"
+      ]
     },
     {
       "id": "WRV071",
       "name": "1920s Art Deco Silk Chemise with Lace Trim",
-      "description": "A whisper-light silk chemise from the Jazz Age, cut on the bias with a drop-shoulder neckline and delicate handmade lace at the hem and décolletage. The chemise replaced the corset as the foundational garment of the 1920s, signaling the era's liberation from Victorian constriction. An intimate wearable relic of the Roaring Twenties, in remarkable condition for its age.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Slip_by_House_of_Worth_1916.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 145, "nanos": 0 },
-      "categories": ["women", "lingerie", "1920s"]
+      "description": "A whisper-light silk chemise from the Jazz Age, cut on the bias with a drop-shoulder neckline and delicate handmade lace at the hem and d\u00e9colletage. The chemise replaced the corset as the foundational garment of the 1920s, signaling the era's liberation from Victorian constriction. An intimate wearable relic of the Roaring Twenties, in remarkable condition for its age.",
+      "picture": "/static/img/products/WRV071.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 145,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "lingerie",
+        "1920s"
+      ]
     },
     {
       "id": "WRV072",
       "name": "1930s Bias-Cut Satin Slip",
-      "description": "Floor-length bias-cut slip in the Hollywood Glamour tradition — the essential underpinning of 1930s dressing that could transition from intimate wear to evening loungewear. Adjustable straps, lace-trimmed hem, and a fluid drape that made the 1930s feminine silhouette possible. The slip is to 1930s fashion what the corset was to the Victorian era — foundational and transformative.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Softflaredslip.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 185, "nanos": 0 },
-      "categories": ["women", "lingerie", "1930s"]
+      "description": "Floor-length bias-cut slip in the Hollywood Glamour tradition \u2014 the essential underpinning of 1930s dressing that could transition from intimate wear to evening loungewear. Adjustable straps, lace-trimmed hem, and a fluid drape that made the 1930s feminine silhouette possible. The slip is to 1930s fashion what the corset was to the Victorian era \u2014 foundational and transformative.",
+      "picture": "/static/img/products/WRV072.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 185,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "lingerie",
+        "1930s"
+      ]
     },
     {
       "id": "WRV073",
       "name": "1940s Wartime Rayon Satin Teddy",
-      "description": "A step-in rayon satin teddy from the WWII utility era — wartime fabric restrictions made rayon the standard for lingerie as silk was diverted to parachutes and military use. Snap-closure gusset, lace trim at the bust, and a surprisingly luxurious satin finish given its wartime origins. A fascinating artifact of homefront fashion pragmatism. Hand wash cold.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Bra2.png",
-      "priceUsd": { "currencyCode": "USD", "units": 95, "nanos": 0 },
-      "categories": ["women", "lingerie", "1940s"]
+      "description": "A step-in rayon satin teddy from the WWII utility era \u2014 wartime fabric restrictions made rayon the standard for lingerie as silk was diverted to parachutes and military use. Snap-closure gusset, lace trim at the bust, and a surprisingly luxurious satin finish given its wartime origins. A fascinating artifact of homefront fashion pragmatism. Hand wash cold.",
+      "picture": "/static/img/products/WRV073.png",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 95,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "lingerie",
+        "1940s"
+      ]
     },
     {
       "id": "WRV074",
       "name": "1940s Long-Line Boned Brassiere",
-      "description": "A structured long-line brassiere from the Metropolitan Museum of Art Costume Institute — the pre-New Look foundation garment engineered to create a smooth, high-waisted torso before Christian Dior's 1947 silhouette revolution changed everything. Hook-and-eye back closure, adjustable straps, and substantial boning that made the 1940s hourglass possible. A genuine piece of undergarment history.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Brassiere_MET_1999.216.7_F.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 75, "nanos": 0 },
-      "categories": ["women", "lingerie", "1940s"]
+      "description": "A structured long-line brassiere from the Metropolitan Museum of Art Costume Institute \u2014 the pre-New Look foundation garment engineered to create a smooth, high-waisted torso before Christian Dior's 1947 silhouette revolution changed everything. Hook-and-eye back closure, adjustable straps, and substantial boning that made the 1940s hourglass possible. A genuine piece of undergarment history.",
+      "picture": "/static/img/products/WRV074.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 75,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "lingerie",
+        "1940s"
+      ]
     },
     {
       "id": "WRV075",
       "name": "1950s Bullet Bra with Concentric Stitching",
-      "description": "The iconic 1950s bullet — or torpedo — bra with stitched concentric circles that create the dramatically pointed, conical silhouette synonymous with post-war femininity and the sweater-girl aesthetic. Cotton or nylon construction with fully-fashioned cups and adjustable straps. This is the undergarment that shaped Marilyn Monroe's era. A conversation piece and genuine rarity.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Bra.png",
-      "priceUsd": { "currencyCode": "USD", "units": 85, "nanos": 0 },
-      "categories": ["women", "lingerie", "1950s"]
+      "description": "The iconic 1950s bullet \u2014 or torpedo \u2014 bra with stitched concentric circles that create the dramatically pointed, conical silhouette synonymous with post-war femininity and the sweater-girl aesthetic. Cotton or nylon construction with fully-fashioned cups and adjustable straps. This is the undergarment that shaped Marilyn Monroe's era. A conversation piece and genuine rarity.",
+      "picture": "/static/img/products/WRV075.png",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 85,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "lingerie",
+        "1950s"
+      ]
     },
     {
       "id": "WRV076",
       "name": "1950s Full-Length Nylon Slip with Lace Hem",
-      "description": "A full-length nylon slip worn under the New Look's voluminous full skirts — the essential underpinning of 1950s dressing that gave those skirts their proper silhouette and rustle. Lace-trimmed hem, adjustable straps, and a static-resistant finish. Mid-century nylon slips are increasingly hard to find in good condition; this one has survived beautifully.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/VF_Black_Full_Slip.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 65, "nanos": 0 },
-      "categories": ["women", "lingerie", "1950s"]
+      "description": "A full-length nylon slip worn under the New Look's voluminous full skirts \u2014 the essential underpinning of 1950s dressing that gave those skirts their proper silhouette and rustle. Lace-trimmed hem, adjustable straps, and a static-resistant finish. Mid-century nylon slips are increasingly hard to find in good condition; this one has survived beautifully.",
+      "picture": "/static/img/products/WRV076.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 65,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "lingerie",
+        "1950s"
+      ]
     },
     {
       "id": "WRV077",
       "name": "1950s Cotton Garter Belt with Suspender Tabs",
-      "description": "A practical and elegant 1950s garter belt in cotton with four rubber-tipped suspender tabs designed to hold nylon stockings in place — before pantyhose made it obsolete in the late 1960s. Hook-and-eye back closure with boned front panels for a smooth silhouette. Complete with original rubber suspender hardware in working condition.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Garter_belt_(drawing).jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 55, "nanos": 0 },
-      "categories": ["women", "lingerie", "1950s"]
+      "description": "A practical and elegant 1950s garter belt in cotton with four rubber-tipped suspender tabs designed to hold nylon stockings in place \u2014 before pantyhose made it obsolete in the late 1960s. Hook-and-eye back closure with boned front panels for a smooth silhouette. Complete with original rubber suspender hardware in working condition.",
+      "picture": "/static/img/products/WRV077.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 55,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "lingerie",
+        "1950s"
+      ]
     },
     {
       "id": "WRV078",
-      "name": "1975 Wonderbra — The Original Strapless Support",
-      "description": "An authentic c.1975 Wonderbra — the revolutionary strapless underwire bra that changed lingerie design forever. The Wonderbra's patented multi-part cup construction and angled underwire created a silhouette that made the backless and strapless fashions of the 1970s possible. This is the genuine article from the era when the Wonderbra became a cultural phenomenon. A rare and collectible piece of lingerie history.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Circa_1975_Wonderbra.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 85, "nanos": 0 },
-      "categories": ["women", "lingerie", "1970s"]
+      "name": "1975 Wonderbra \u2014 The Original Strapless Support",
+      "description": "An authentic c.1975 Wonderbra \u2014 the revolutionary strapless underwire bra that changed lingerie design forever. The Wonderbra's patented multi-part cup construction and angled underwire created a silhouette that made the backless and strapless fashions of the 1970s possible. This is the genuine article from the era when the Wonderbra became a cultural phenomenon. A rare and collectible piece of lingerie history.",
+      "picture": "/static/img/products/WRV078.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 85,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "lingerie",
+        "1970s"
+      ]
     },
     {
       "id": "WRV079",
       "name": "1970s Sheer Nylon Negligee on Mannequin",
-      "description": "A floor-length 1970s sheer nylon negligee in the boudoir glamour tradition — disco-era luxury that brought Hollywood fantasy into the bedroom. Lace trim at the neckline and hem, self-tie sash, and a fluid silhouette that channels the opulence of Studio 54. The negligee retains its original condition and that distinctive 1970s synthetic shimmer.",
-      "picture": "https://commons.wikimedia.org/wiki/Special:FilePath/Negligee.jpg",
-      "priceUsd": { "currencyCode": "USD", "units": 85, "nanos": 0 },
-      "categories": ["women", "lingerie", "1970s"]
+      "description": "A floor-length 1970s sheer nylon negligee in the boudoir glamour tradition \u2014 disco-era luxury that brought Hollywood fantasy into the bedroom. Lace trim at the neckline and hem, self-tie sash, and a fluid silhouette that channels the opulence of Studio 54. The negligee retains its original condition and that distinctive 1970s synthetic shimmer.",
+      "picture": "/static/img/products/WRV079.jpg",
+      "priceUsd": {
+        "currencyCode": "USD",
+        "units": 85,
+        "nanos": 0
+      },
+      "categories": [
+        "women",
+        "lingerie",
+        "1970s"
+      ]
     }
   ]
 }

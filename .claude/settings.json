@@ -6,7 +6,8 @@
       "Bash(find /home/andre/projects/maydaylabs/webapp/k8s -type f -name \"*.yaml\" -o -name \"*.yml\" -o -name \"*.json\" 2>/dev/null | head -20)",
       "Read(//home/andre/projects/maydaylabs/webapp/k8s/**)",
       "Bash(find /home/andre/projects/maydaylabs -maxdepth 2 -type f \\\\\\( -name \".env*\" -o -name \"*.env\" \\\\\\) 2>/dev/null)",
-      "Read(//home/andre/projects/maydaylabs/**)"
+      "Read(//home/andre/projects/maydaylabs/**)",
+      "Bash(kubectl --context=staging -n wolf-reyet-vintage get pods,svc,httproute)"
     ]
   }
 }

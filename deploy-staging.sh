@@ -1,10 +1,18 @@
 #!/usr/bin/env bash
-# Build all images and deploy to staging.
+# Build all images and deploy wolf-reyet-vintage to staging.
 # Run from the repo root: ./deploy-staging.sh [TAG]
 # TAG defaults to "latest" if omitted.
+#
+# Prerequisites:
+#   - ~/.kube/full-config contains the "staging" context
+#   - docker login (images pushed to DockerHub: docker.io/dremer10/*)
+#   - cert-manager installed on staging cluster
+#   - nginx-gateway-fabric installed with global-gateway in nginx-gateway namespace
+#   - acme-http listener (port 80) already present on global-gateway
+#   - DNS A record for APP_DOMAIN pointing to staging cluster ingress IP
 set -euo pipefail
 
-# Load config and secrets from the root .env.staging file
+# Load config from .env.staging
 if [[ ! -f ".env.staging" ]]; then
   echo "ERROR: .env.staging not found. Copy .env.staging.example and fill in values."
   exit 1
@@ -14,13 +22,13 @@ set -a && source .env.staging && set +a
 TAG="${1:-latest}"
 
 KUBECONFIG="${HOME}/.kube/full-config"
-export KUBECONFIG REGISTRY NAMESPACE TAG
+export KUBECONFIG REGISTRY NAMESPACE TAG APP_DOMAIN EMAIL
 
 # Pin every kubectl call to the staging context
 kubectl() { command kubectl --context="$KUBE_CONTEXT" "$@"; }
 
 # ── sanity checks ─────────────────────────────────────────────────────────────
-if ! command kubectl config get-contexts -o name | grep -qx "$KUBE_CONTEXT"; then
+if ! command kubectl --kubeconfig="$KUBECONFIG" config get-contexts -o name | grep -qx "$KUBE_CONTEXT"; then
   echo "ERROR: kube context '$KUBE_CONTEXT' not found in $KUBECONFIG"
   exit 1
 fi
@@ -28,8 +36,9 @@ echo "✓ kubectl context: $KUBE_CONTEXT"
 echo "✓ namespace:       $NAMESPACE"
 echo "✓ image tag:       $TAG"
 echo "✓ registry:        $REGISTRY"
+echo "✓ domain:          $APP_DOMAIN"
 
-# ── check registry for existing images (skip build if all found for non-latest tags) ──
+# ── check registry for existing images (skip build if all present for non-latest tags) ──
 SERVICES=(
   emailservice productcatalogservice recommendationservice shoppingassistantservice
   shippingservice checkoutservice paymentservice currencyservice
@@ -51,10 +60,48 @@ if [[ "$TAG" != "latest" ]]; then
     fi
   done
   if $ALL_EXIST; then
-    echo "All images found — skipping build, deploying existing tag."
+    echo "All images found — skipping build."
     SKIP_BUILD=true
   fi
 fi
+
+# ── namespace ─────────────────────────────────────────────────────────────────
+echo ""
+echo "── Namespace ────────────────────────────────────────────────────────────"
+kubectl apply -f k8s/namespace.yaml
+
+# ── gateway listener (idempotent) ─────────────────────────────────────────────
+echo ""
+echo "── Gateway listener ─────────────────────────────────────────────────────"
+if ! kubectl get gateway global-gateway -n nginx-gateway \
+    -o jsonpath='{.spec.listeners[*].name}' | grep -qw "wrv-staging"; then
+  kubectl patch gateway global-gateway -n nginx-gateway --type=json -p="[{
+    \"op\": \"add\",
+    \"path\": \"/spec/listeners/-\",
+    \"value\": {
+      \"name\": \"wrv-staging\",
+      \"hostname\": \"${APP_DOMAIN}\",
+      \"port\": 443,
+      \"protocol\": \"HTTPS\",
+      \"tls\": {
+        \"mode\": \"Terminate\",
+        \"certificateRefs\": [{\"name\": \"wrv-staging-tls\", \"kind\": \"Secret\"}]
+      },
+      \"allowedRoutes\": {\"namespaces\": {\"from\": \"All\"}}
+    }
+  }]"
+  echo "  ✓ listener wrv-staging added"
+else
+  echo "  ✓ listener wrv-staging already present"
+fi
+
+# ── TLS certificate ───────────────────────────────────────────────────────────
+echo ""
+echo "── TLS certificate ──────────────────────────────────────────────────────"
+envsubst < k8s/clusterissuer.yaml | kubectl apply -f -
+envsubst < k8s/certificate.yaml  | kubectl apply -f -
+echo "  ✓ ClusterIssuer letsencrypt-wrv applied"
+echo "  ✓ Certificate wrv-staging-cert applied (cert-manager will issue shortly)"
 
 # ── build & push (skaffold) ───────────────────────────────────────────────────
 echo ""
@@ -68,20 +115,29 @@ if $SKIP_BUILD; then
 else
   echo "── Building and deploying (skaffold run) ────────────────────────────────"
   skaffold run \
+    --module=app \
     --default-repo="$REGISTRY" \
     --kube-context="$KUBE_CONTEXT" \
     --namespace="$NAMESPACE" \
     --tag="$TAG"
 fi
 
+# ── HTTPRoutes ────────────────────────────────────────────────────────────────
+echo ""
+echo "── HTTPRoutes ───────────────────────────────────────────────────────────"
+envsubst < k8s/ingress.yaml | kubectl apply -f - -n "$NAMESPACE"
+echo "  ✓ HTTPRoutes applied"
+
 # ── smoke test ────────────────────────────────────────────────────────────────
 echo ""
 echo "── Smoke test ───────────────────────────────────────────────────────────"
-if curl -sf --max-time 10 "${APP_URL}/" -o /dev/null; then
+echo "  (waiting 10s for TLS cert to propagate...)"
+sleep 10
+if curl -sf --max-time 15 "${APP_URL}/" -o /dev/null; then
   echo "  ✓ ${APP_URL}/ responded OK"
 else
-  echo "  ✗ smoke test failed — ${APP_URL}/ did not respond"
-  exit 1
+  echo "  ✗ ${APP_URL}/ did not respond — TLS cert may still be issuing (check: kubectl get certificate -n nginx-gateway)"
+  echo "  Run: kubectl --context=$KUBE_CONTEXT get certificate wrv-staging-cert -n nginx-gateway"
 fi
 
 echo ""

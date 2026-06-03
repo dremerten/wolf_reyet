@@ -1,0 +1,15 @@
+# TLS certificate for wolf-reyet-vintage.
+# Must live in nginx-gateway namespace so the gateway can reference the secret directly
+# without needing a cross-namespace ReferenceGrant.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ${LISTENER_NAME}-cert
+  namespace: nginx-gateway
+spec:
+  secretName: ${LISTENER_NAME}-tls
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-wrv
+  dnsNames:
+  - ${APP_DOMAIN}
