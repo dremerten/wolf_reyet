@@ -1,19 +1,3 @@
-/**
- * Copyright 2020 Google LLC
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 .cart-sections {
     padding-bottom: 120px;
     padding-top: 56px;
@@ -39,7 +23,7 @@
 }
 
 .empty-cart-section a {
-    display: inline-block; /* So margin-top works. */
+    display: inline-block;
     margin-top: 32px;
 }
 
@@ -48,78 +32,72 @@
     text-decoration: none;
 }
 
-/*  Cart Summary Section */
+/* Cart Item Card — replaces old absolute-positioned row layout */
 
-.cart-summary-empty-cart-button {
-    margin-right: 10px;
-}
-
-.cart-summary-item-row,
-.cart-summary-shipping-row,
-.cart-summary-total-row {
-    padding-bottom: 24px;
-    padding-top: 24px;
+.cart-item-card {
+    display: flex;
+    gap: 16px;
+    padding: 20px 0;
     border-top: solid 1px rgba(154, 160, 166, 0.5);
 }
 
-.cart-summary-item-row img {
+.cart-item-img-wrap {
+    flex: 0 0 110px;
+}
+
+.cart-item-img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
     border-radius: 20% 0 20% 20%;
 }
 
-.cart-summary-item-row-item-id-row {
+.cart-item-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cart-item-name a {
+    font-size: 17px;
+    color: #111;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.cart-item-name a:hover {
+    color: #853B5C;
+    text-decoration: underline;
+}
+
+.cart-item-meta {
     font-size: 12px;
     color: #5C6063;
 }
 
 .cart-item-size {
-    margin-left: 8px;
     font-weight: 600;
     color: #555;
 }
 
-.cart-summary-item-row h4 {
-    font-size: 18px;
-    font-weight: normal;
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
 }
 
-/* Stick item quantity and cost to the bottom (for wider screens). */
-@media (min-width: 768px) {
-    .cart-summary-item-row .row:last-child {
-        position: absolute;
-        bottom: 0px;
-        width: 100%;
-    }
+.cart-qty-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
 }
 
-/* Item cost (price). */
-.cart-summary-item-row .row:last-child strong {
-    font-weight: 500;
-}
-
-.cart-summary-total-row {
-    font-size: 28px;
-}
-
-/* Cart Checkout Form */
-
-.cart-checkout-form h3 {
-    margin-bottom: 0;
-}
-
-.payment-method-heading {
-    margin-top: 36px;
-}
-
-/* "Place Order" button */
-.cart-checkout-form .cymbal-button-primary {
-    margin-top: 36px;
-}
-
-/* Cart quantity buttons */
 .cart-qty-btn {
     min-width: 32px;
     min-height: 32px;
-    padding: 2px 8px;
+    padding: 2px 10px;
     font-size: 16px;
     line-height: 1;
     border-radius: 4px;
@@ -132,7 +110,15 @@
     font-size: 16px;
     font-weight: 500;
     vertical-align: middle;
-    line-height: 32px;
+}
+
+.cart-item-price {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.cart-item-remove-wrap {
+    margin-top: 4px;
 }
 
 .cart-remove-btn {
@@ -143,17 +129,42 @@
     padding: 0;
     font-size: 13px;
     text-decoration: underline;
+    font-family: 'DM Sans', sans-serif;
 }
 
 .cart-remove-btn:hover {
     color: #800;
 }
 
-/* Fix absolute positioning for the new row layout */
-@media (min-width: 768px) {
-    .cart-summary-item-row .row:nth-last-child(2) {
-        position: absolute;
-        bottom: 24px;
-        width: 100%;
-    }
+/* Totals rows */
+
+.cart-totals-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-top: solid 1px rgba(154, 160, 166, 0.5);
+    font-size: 16px;
+}
+
+.cart-total-row {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+/* Cart Checkout Form */
+
+.cart-checkout-form h3 {
+    margin-bottom: 0;
+}
+
+.payment-method-heading {
+    margin-top: 36px;
+}
+
+.cart-checkout-form .cymbal-button-primary {
+    margin-top: 36px;
+}
+
+.cart-summary-empty-cart-button {
+    margin-right: 10px;
 }

@@ -1,4 +1,4 @@
-# Integrate Online Boutique with AlloyDB
+# Integrate Wolf Reyet Vintage with AlloyDB
 
 By default the `cartservice` stores its data in an in-cluster Redis database. 
 Using a fully managed database service outside your GKE cluster (such as [AlloyDB](https://cloud.google.com/alloydb)) could bring more resiliency and more security.
@@ -54,7 +54,7 @@ gcloud compute addresses create ${ALLOYDB_SERVICE_NAME} \
     --global \
     --purpose=VPC_PEERING \
     --prefix-length=16 \
-    --description="Online Boutique Private Services" \
+    --description="Wolf Reyet Vintage Private Services" \
     --network=${ALLOYDB_NETWORK}
 
 gcloud services vpc-peerings connect \
@@ -110,9 +110,9 @@ gcloud iam service-accounts add-iam-policy-binding ${ALLOYDB_USER_GSA_ID} \
     --role roles/iam.workloadIdentityUser
 ```
 
-## Deploy Online Boutique connected to an AlloyDB database
+## Deploy Wolf Reyet Vintage connected to an AlloyDB database
 
-To automate the deployment of Online Boutique integrated with AlloyDB you can leverage the following variation with [Kustomize](../..).
+To automate the deployment of Wolf Reyet Vintage integrated with AlloyDB you can leverage the following variation with [Kustomize](../..).
 
 From the `kustomize/` folder at the root level of this repository, execute these commands:
 ```bash

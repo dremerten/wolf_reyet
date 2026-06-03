@@ -1,4 +1,4 @@
-# Integrate Online Boutique with Memorystore (Redis)
+# Integrate Wolf Reyet Vintage with Memorystore (Redis)
 
 By default the `cartservice` app is serializing the data in an in-cluster Redis database. Using a database outside your GKE cluster could bring more resiliency and more security with a managed service like Google Cloud Memorystore (Redis).
 
@@ -28,9 +28,9 @@ gcloud redis instances create redis-cart \
 
 _Note: You can also find in this repository the Terraform script to provision the Memorystore (Redis) instance alongside the GKE cluster, more information [here](/terraform)._
 
-## Deploy Online Boutique connected to a Memorystore (Redis) instance
+## Deploy Wolf Reyet Vintage connected to a Memorystore (Redis) instance
 
-To automate the deployment of Online Boutique integrated with Memorystore (Redis) you can leverage the following variation with [Kustomize](../..).
+To automate the deployment of Wolf Reyet Vintage integrated with Memorystore (Redis) you can leverage the following variation with [Kustomize](../..).
 
 From the `kustomize/` folder at the root level of this repository, execute this command:
 

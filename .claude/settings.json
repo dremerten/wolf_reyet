@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(kubectl get *)",
+      "Bash(curl -s \"http://shop.local:30903/\")"
+    ]
+  }
+}

@@ -1,19 +1,3 @@
-<!--
- Copyright 2020 Google LLC
-
- Licensed under the Apache License, Version 2.0 (the "License");
- you may not use this file except in compliance with the License.
- You may obtain a copy of the License at
-
-      http://www.apache.org/licenses/LICENSE-2.0
-
- Unless required by applicable law or agreed to in writing, software
- distributed under the License is distributed on an "AS IS" BASIS,
- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- See the License for the specific language governing permissions and
- limitations under the License.
--->
-
 {{ define "cart" }}
     {{ template "header" . }}
 
@@ -27,9 +11,9 @@
 
         {{ if eq (len $.items) 0 }}
         <section class="empty-cart-section">
-            <h3>Your shopping cart is empty!</h3>
-            <p>Items you add to your shopping cart will appear here.</p>
-            <a class="cymbal-button-primary" href="{{ $.baseUrl }}/" role="button">Continue Shopping</a>
+            <h3>Your cart is empty</h3>
+            <p>Add vintage pieces to your cart and they'll appear here.</p>
+            <a class="cymbal-button-primary" href="{{ $.baseUrl }}/" role="button">Browse Vintage</a>
         </section>
         {{ else }}
         <section class="container">
@@ -54,30 +38,26 @@
                     </div>
 
                     {{ range $.items }}
-                    <div class="row cart-summary-item-row">
-                        <div class="col-md-4 pl-md-0">
+                    <div class="cart-item-card">
+                        <div class="cart-item-img-wrap">
                             <a href="{{ $.baseUrl }}/product/{{.Item.Id}}">
-                                <img class="img-fluid" alt="" src="{{ $.baseUrl }}{{.Item.Picture}}" />
+                                <img class="cart-item-img" alt="{{ .Item.Name }}" src="{{ productImageURL $.baseUrl .Item.Picture }}" />
                             </a>
                         </div>
-                        <div class="col-md-8 pr-md-0">
-                            <div class="row">
-                                <div class="col">
-                                    <h4>{{ .Item.Name }}</h4>
-                                </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">
+                                <a href="{{ $.baseUrl }}/product/{{.Item.Id}}">{{ .Item.Name }}</a>
                             </div>
-                            <div class="row cart-summary-item-row-item-id-row">
-                                <div class="col">
-                                    SKU #{{ .Item.Id }}
-                                    {{ if .Size }}<span class="cart-item-size">Size: {{ .Size }}</span>{{ end }}
-                                </div>
+                            <div class="cart-item-meta">
+                                SKU #{{ .Item.Id }}
+                                {{ if .Size }}<span class="cart-item-size">· Size: {{ .Size }}</span>{{ end }}
                             </div>
-                            <div class="row align-items-center">
-                                <div class="col-auto">
+                            <div class="cart-item-controls">
+                                <div class="cart-qty-wrap">
                                     <form method="POST" action="{{ $.baseUrl }}/cart/update" style="display:inline">
                                         <input type="hidden" name="product_id" value="{{ .Item.Id }}{{ if .Size }}:{{ .Size }}{{ end }}">
                                         <input type="hidden" name="quantity" value="{{ sub .Quantity 1 }}">
-                                        <button class="cymbal-button-secondary cart-qty-btn" type="submit" {{ if le .Quantity 1 }}disabled{{ end }}>-</button>
+                                        <button class="cymbal-button-secondary cart-qty-btn" type="submit" {{ if le .Quantity 1 }}disabled{{ end }}>−</button>
                                     </form>
                                     <span class="cart-qty-display">{{ .Quantity }}</span>
                                     <form method="POST" action="{{ $.baseUrl }}/cart/update" style="display:inline">
@@ -86,32 +66,27 @@
                                         <button class="cymbal-button-secondary cart-qty-btn" type="submit">+</button>
                                     </form>
                                 </div>
-                                <div class="col pr-md-0 text-right">
-                                    <strong>
-                                        {{ renderMoney .Price }}
-                                    </strong>
+                                <div class="cart-item-price">
+                                    <strong>{{ renderMoney .Price }}</strong>
                                 </div>
                             </div>
-                            <div class="row mt-1">
-                                <div class="col">
-                                    <form method="POST" action="{{ $.baseUrl }}/cart/remove" style="display:inline">
-                                        <input type="hidden" name="product_id" value="{{ .Item.Id }}{{ if .Size }}:{{ .Size }}{{ end }}">
-                                        <button class="cymbal-button-text cart-remove-btn" type="submit">Remove</button>
-                                    </form>
-                                </div>
+                            <div class="cart-item-remove-wrap">
+                                <form method="POST" action="{{ $.baseUrl }}/cart/remove" style="display:inline">
+                                    <input type="hidden" name="product_id" value="{{ .Item.Id }}{{ if .Size }}:{{ .Size }}{{ end }}">
+                                    <button class="cart-remove-btn" type="submit">Remove</button>
+                                </form>
                             </div>
                         </div>
                     </div>
                     {{ end }}
 
-                    <div class="row cart-summary-shipping-row">
-                        <div class="col pl-md-0">Shipping</div>
-                        <div class="col pr-md-0 text-right">{{ renderMoney .shipping_cost }}</div>
+                    <div class="cart-totals-row cart-shipping-row">
+                        <span>Shipping</span>
+                        <span>{{ renderMoney .shipping_cost }}</span>
                     </div>
-
-                    <div class="row cart-summary-total-row">
-                        <div class="col pl-md-0">Total</div>
-                        <div class="col pr-md-0 text-right">{{ renderMoney .total_cost }}</div>
+                    <div class="cart-totals-row cart-total-row">
+                        <span>Total</span>
+                        <span>{{ renderMoney .total_cost }}</span>
                     </div>
 
                 </div>
@@ -204,21 +179,21 @@
                                     <option value="9">September</option>
                                     <option value="10">October</option>
                                     <option value="11">November</option>
-                                    <option value="12">January</option>
+                                    <option value="12">December</option>
                                 </select>
                                 <img src="{{ $.baseUrl }}/static/icons/Hipster_DownArrow.svg" alt="" class="cymbal-dropdown-chevron">
                             </div>
                             <div class="col-md-4 cymbal-form-field">
-                                    <label for="credit_card_expiration_year">Year</label>
-                                    <select name="credit_card_expiration_year" id="credit_card_expiration_year">
-                                    {{ range $i, $y := $.expiration_years}}<option value="{{$y}}"
-                                        {{if eq $i 1 -}}
-                                            selected="selected"
-                                        {{- end}}
-                                    >{{$y}}</option>{{end}}
-                                    </select>
-                                    <img src="{{ $.baseUrl }}/static/icons/Hipster_DownArrow.svg" alt="" class="cymbal-dropdown-chevron">
-                                </div>
+                                <label for="credit_card_expiration_year">Year</label>
+                                <select name="credit_card_expiration_year" id="credit_card_expiration_year">
+                                {{ range $i, $y := $.expiration_years}}<option value="{{$y}}"
+                                    {{if eq $i 1 -}}
+                                        selected="selected"
+                                    {{- end}}
+                                >{{$y}}</option>{{end}}
+                                </select>
+                                <img src="{{ $.baseUrl }}/static/icons/Hipster_DownArrow.svg" alt="" class="cymbal-dropdown-chevron">
+                            </div>
                             <div class="col-md-3 cymbal-form-field">
                                 <label for="credit_card_cvv">CVV</label>
                                 <input type="password" id="credit_card_cvv"
@@ -240,7 +215,7 @@
 
             </div>
         </section>
-        {{ end }} <!-- end if $.items -->
+        {{ end }}
 
     </main>
 

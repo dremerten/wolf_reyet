@@ -138,7 +138,7 @@ Cloud Service Mesh (CSM) provides a service mesh experience that includes a full
    # Install istio 1.17 or above
    istioctl install --set profile=minimal -y
 
-   # Enable sidecar injection for Kubernetes namespace(s) where microservices-demo is deployed
+   # Enable sidecar injection for Kubernetes namespace(s) where wolf-reyet-vintage is deployed
    kubectl label namespace default istio-injection=enabled
 
    # Make sure the istiod injection webhook port 15017 is accessible via GKE master nodes
@@ -154,7 +154,7 @@ Cloud Service Mesh (CSM) provides a service mesh experience that includes a full
     --allow tcp:10250,tcp:443,tcp:15017
    ```
 
-# Deploy Online Boutique with the Istio component
+# Deploy Wolf Reyet Vintage with the Istio component
 
 Once the service mesh and namespace injection are configured, you can then deploy the Istio manifests using Kustomize. You should also include the [service-accounts component](../service-accounts) if you plan on using AuthorizationPolicies.
 
@@ -283,7 +283,7 @@ Once the service mesh and namespace injection are configured, you can then deplo
    http://$INGRESS_HOST
    ```
 
-# Additional service mesh demos using Online Boutique 
+# Additional service mesh demos using Wolf Reyet Vintage 
 
 - [Canary deployment](https://github.com/GoogleCloudPlatform/istio-samples/tree/master/istio-canary-gke)
 - [Security (mTLS, JWT, Authorization)](https://github.com/GoogleCloudPlatform/istio-samples/tree/master/security-intro)

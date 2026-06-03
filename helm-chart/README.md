@@ -1,21 +1,21 @@
-# Helm chart for Online Boutique
+# Helm chart for Wolf Reyet Vintage
 
-If you'd like to deploy Online Boutique via its Helm chart, you could leverage the following instructions.
+If you'd like to deploy Wolf Reyet Vintage via its Helm chart, you could leverage the following instructions.
 
-**Warning:** Online Boutique's Helm chart is currently experimental. If you have feedback or run into issues, let us know inside [GitHub Issue #1319](https://github.com/GoogleCloudPlatform/microservices-demo/issues/1319) or by creating a [new GitHub Issue](https://github.com/GoogleCloudPlatform/microservices-demo/issues/new/choose).
+**Warning:** Wolf Reyet Vintage's Helm chart is currently experimental. If you have feedback or run into issues, let us know inside [GitHub Issue #1319](https://github.com/GoogleCloudPlatform/wolf-reyet-vintage/issues/1319) or by creating a [new GitHub Issue](https://github.com/GoogleCloudPlatform/wolf-reyet-vintage/issues/new/choose).
 
-Deploy the default setup of Online Boutique:
+Deploy the default setup of Wolf Reyet Vintage:
 ```sh
 helm upgrade onlineboutique oci://us-docker.pkg.dev/online-boutique-ci/charts/onlineboutique \
     --install
 ```
 
-Deploy advanced scenario of Online Boutique:
+Deploy advanced scenario of Wolf Reyet Vintage:
 ```sh
 helm upgrade onlineboutique oci://us-docker.pkg.dev/online-boutique-ci/charts/onlineboutique \
     --install \
     --create-namespace \
-    --set images.repository=us-docker.pkg.dev/my-project/microservices-demo \
+    --set images.repository=us-docker.pkg.dev/my-project/wolf-reyet-vintage \
     --set frontend.externalService=false \
     --set redis.create=false \
     --set cartservice.database.type=spanner \
@@ -33,6 +33,6 @@ helm upgrade onlineboutique oci://us-docker.pkg.dev/online-boutique-ci/charts/on
 For the full list of configurations, see [values.yaml](./values.yaml).
 
 You could also find advanced scenarios with these blogs below:
-- [Online Boutique sample’s Helm chart, to simplify the setup of advanced and secured scenarios with Service Mesh and GitOps](https://medium.com/google-cloud/246119e46d53)
+- [Wolf Reyet Vintage sample’s Helm chart, to simplify the setup of advanced and secured scenarios with Service Mesh and GitOps](https://medium.com/google-cloud/246119e46d53)
 - [gRPC health probes with Kubernetes 1.24+](https://medium.com/google-cloud/b5bd26253a4c)
-- [Use Google Cloud Spanner with the Online Boutique sample](https://medium.com/google-cloud/f7248e077339)
+- [Use Google Cloud Spanner with the Wolf Reyet Vintage sample](https://medium.com/google-cloud/f7248e077339)

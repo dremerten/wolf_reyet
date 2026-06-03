@@ -1,6 +1,6 @@
 # Exclude the loadgenerator
 
-By default, when you deploy Online Boutique, its [loadgenerator](/src/loadgenerator/) will also be deployed.
+By default, when you deploy Wolf Reyet Vintage, its [loadgenerator](/src/loadgenerator/) will also be deployed.
 
 You can use this Kustomize component to exclude the loadgenerator.
 
@@ -25,6 +25,6 @@ components:
 - components/without-loadgenerator
 ```
 
-You can then deploy Online Boutique and this component to your cluster using `kubectl apply -k .`. If you just want to render the YAML manifest (without deploying to your cluster), run `kubectl kustomize .`.
+You can then deploy Wolf Reyet Vintage and this component to your cluster using `kubectl apply -k .`. If you just want to render the YAML manifest (without deploying to your cluster), run `kubectl kustomize .`.
 
-Learn more about Online Boutique's kustomize components at [/kustomize](/kustomize#readme).
+Learn more about Wolf Reyet Vintage's kustomize components at [/kustomize](/kustomize#readme).

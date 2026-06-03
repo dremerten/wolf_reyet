@@ -1,6 +1,6 @@
-# Releasing Online Boutique
+# Releasing Wolf Reyet Vintage
 
-This document walks through the process of creating a new release of Online Boutique.
+This document walks through the process of creating a new release of Wolf Reyet Vintage.
 
 ## Prerequisites for tagging a release
 
@@ -27,7 +27,7 @@ Run the `make-release.sh` script found inside the `docs/releasing/` directory:
 ```sh
 # assuming you are inside the root path of the bank-of-anthos repository
 export TAG=vX.Y.Z # This is the new version (e.g. `v0.3.5`)
-export REPO_PREFIX=us-central1-docker.pkg.dev/google-samples/microservices-demo # This is the Docker repository for tagged images
+export REPO_PREFIX=us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage # This is the Docker repository for tagged images
 export PROJECT_ID=google-samples # This is the Google Cloud project for the release CI
 ./docs/releasing/make-release.sh
 ```
@@ -37,11 +37,11 @@ This script does the following:
 2. Uses `make-release-artifacts.sh` to regenerates (and update the image $TAGS) YAML file at `./release/kubernetes-manifests.yaml` and `./kustomize/base/`.
 3. Runs `git tag` and pushes a new branch (e.g., `release/v0.3.5`) with the changes to `./release/kubernetes-manifests.yaml`.
 
-You can then browse the [Container Registry repository](https://pantheon.corp.google.com/gcr/images/google-samples/global/microservices-demo?project=google-samples) to make sure a Docker image was created for each microservice (with the new version tag).
+You can then browse the [Container Registry repository](https://pantheon.corp.google.com/gcr/images/google-samples/global/wolf-reyet-vintage?project=google-samples) to make sure a Docker image was created for each microservice (with the new version tag).
 
 ## Create the PR
 
-Now that the release branch has been created, you can find it in the [list of branches](https://github.com/GoogleCloudPlatform/microservices-demo/branches) and create a pull request targeting `main` (the default branch).
+Now that the release branch has been created, you can find it in the [list of branches](https://github.com/GoogleCloudPlatform/wolf-reyet-vintage/branches) and create a pull request targeting `main` (the default branch).
 
 This process is going to trigger multiple CI checks as well as stage the release onto a temporary cluster. Once the PR has been approved and all checks are successfully passing, you can then merge the branch. Make sure to include the release draft (see next section) in the pull-request description for reviewers to see.
 
@@ -49,11 +49,11 @@ Once reviewed and you're ready to merge, make sure to not delete the release bra
 
 ## Add notes to the release
 
-Once the PR has been fully merged, you are ready to create a new release for the newly created [tag](https://github.com/GoogleCloudPlatform/microservices-demo/tags).
-- Click the breadcrumbs on the row of the latest tag that was created in the [tags](https://github.com/GoogleCloudPlatform/microservices-demo/tags) page
+Once the PR has been fully merged, you are ready to create a new release for the newly created [tag](https://github.com/GoogleCloudPlatform/wolf-reyet-vintage/tags).
+- Click the breadcrumbs on the row of the latest tag that was created in the [tags](https://github.com/GoogleCloudPlatform/wolf-reyet-vintage/tags) page
 - Select the `Create release` option
 
-The release notes should contain a brief description of the changes since the previous release (like bug fixed and new features). For inspiration, you can look at the list of [releases](https://github.com/GoogleCloudPlatform/microservices-demo/releases).
+The release notes should contain a brief description of the changes since the previous release (like bug fixed and new features). For inspiration, you can look at the list of [releases](https://github.com/GoogleCloudPlatform/wolf-reyet-vintage/releases).
 
 > ***Note:*** No assets need to be uploaded. They are picked up automatically from the tagged revision
 

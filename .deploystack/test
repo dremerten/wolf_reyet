@@ -150,7 +150,7 @@ section_open "Testing Google Kubernetes Engine cluster exists"
     evalTest 'gcloud container clusters describe online-boutique --format="value(name)" --region $REGION' "online-boutique"
 section_close
 
-section_open "Testing Online Boutique's services are running"
+section_open "Testing Wolf Reyet Vintage's services are running"
     evalTest "kubectl get deployment adservice --no-headers -o=name 2> /dev/null"  "deployment.apps/adservice"
     evalTest "kubectl get deployment cartservice --no-headers -o=name 2> /dev/null"  "deployment.apps/cartservice"
     evalTest "kubectl get deployment checkoutservice --no-headers -o=name 2> /dev/null"  "deployment.apps/checkoutservice"
@@ -168,7 +168,7 @@ sleep 120
 
 ENDPOINT=$( kubectl get service frontend-external --no-headers 2> /dev/null | awk '{print $4}')
 
-section_open "Testing Online Boutique's front-end is working"
+section_open "Testing Wolf Reyet Vintage's front-end is working"
     evalTest 'curl -s -o /dev/null -w "%{http_code}" $ENDPOINT' "200"
 section_close
 

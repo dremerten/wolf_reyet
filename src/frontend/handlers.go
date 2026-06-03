@@ -33,9 +33,9 @@ import (
 	"github.com/pkg/errors"
 	"github.com/sirupsen/logrus"
 
-	pb "github.com/GoogleCloudPlatform/microservices-demo/src/frontend/genproto"
-	"github.com/GoogleCloudPlatform/microservices-demo/src/frontend/money"
-	"github.com/GoogleCloudPlatform/microservices-demo/src/frontend/validator"
+	pb "github.com/GoogleCloudPlatform/wolf-reyet-vintage/src/frontend/genproto"
+	"github.com/GoogleCloudPlatform/wolf-reyet-vintage/src/frontend/money"
+	"github.com/GoogleCloudPlatform/wolf-reyet-vintage/src/frontend/validator"
 )
 
 type platformDetails struct {
@@ -45,7 +45,6 @@ type platformDetails struct {
 
 var (
 	frontendMessage  = strings.TrimSpace(os.Getenv("FRONTEND_MESSAGE"))
-	isCymbalBrand    = "true" == strings.ToLower(os.Getenv("CYMBAL_BRANDING"))
 	assistantEnabled = "true" == strings.ToLower(os.Getenv("ENABLE_ASSISTANT"))
 	templates        = template.Must(template.New("").
 				Funcs(template.FuncMap{
@@ -60,9 +59,15 @@ var (
 			"sub": func(a, b int) int {
 				return a - b
 			},
+			"productImageURL": func(baseURL, picture string) string {
+				if strings.HasPrefix(picture, "http://") || strings.HasPrefix(picture, "https://") {
+					return picture
+				}
+				return baseURL + picture
+			},
 		}).ParseGlob("templates/*.html"))
-	plat                        platformDetails
-	sizeCategories              = map[string]bool{"clothing": true, "tops": true, "lingerie": true, "footwear": true}
+	plat           platformDetails
+	sizeCategories = map[string]bool{"clothing": true, "tops": true, "lingerie": true, "footwear": true}
 )
 
 var validEnvs = []string{"local", "gcp", "azure", "aws", "onprem", "alibaba"}
@@ -331,12 +336,14 @@ func (fe *frontendServer) productHandler(w http.ResponseWriter, r *http.Request)
 		Price *pb.Money
 	}{p, price}
 
-	// Check if product needs size selector
 	hasSizes := false
+	hasShoeSize := false
 	for _, cat := range p.GetCategories() {
 		if sizeCategories[cat] {
 			hasSizes = true
-			break
+		}
+		if cat == "footwear" {
+			hasShoeSize = true
 		}
 	}
 
@@ -358,6 +365,7 @@ func (fe *frontendServer) productHandler(w http.ResponseWriter, r *http.Request)
 		"cart_size":       cartSize(cart),
 		"packagingInfo":   packagingInfo,
 		"has_sizes":       hasSizes,
+		"has_shoe_sizes":  hasShoeSize,
 	})); err != nil {
 		log.Println(err)
 	}
@@ -503,7 +511,7 @@ func (fe *frontendServer) viewCartHandler(w http.ResponseWriter, r *http.Request
 
 	type cartItemView struct {
 		Item     *pb.Product
-		Quantity int32
+		Quantity int
 		Price    *pb.Money
 		Size     string
 	}
@@ -525,7 +533,7 @@ func (fe *frontendServer) viewCartHandler(w http.ResponseWriter, r *http.Request
 		multPrice := money.MultiplySlow(*price, uint32(item.GetQuantity()))
 		items[i] = cartItemView{
 			Item:     p,
-			Quantity: item.GetQuantity(),
+			Quantity: int(item.GetQuantity()),
 			Price:    &multPrice,
 			Size:     itemSize}
 		totalPrice = money.Must(money.Sum(totalPrice, multPrice))
@@ -785,7 +793,6 @@ func injectCommonTemplateData(r *http.Request, payload map[string]interface{}) m
 		"user_currency":     currentCurrency(r),
 		"platform_css":      plat.css,
 		"platform_name":     plat.provider,
-		"is_cymbal_brand":   isCymbalBrand,
 		"assistant_enabled": assistantEnabled,
 		"deploymentDetails": deploymentDetailsMap,
 		"frontendMessage":   frontendMessage,

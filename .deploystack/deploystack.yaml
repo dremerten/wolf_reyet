@@ -1,7 +1,7 @@
 # The fields inside this deploystack.yaml file are documented in https://github.com/GoogleCloudPlatform/deploystack.
 
-title: Microservices Demo (Online Boutique)
-name: microservices-demo
+title: Microservices Demo (Wolf Reyet Vintage)
+name: wolf-reyet-vintage
 duration: 5
 collect_project: true
 collect_region: true
@@ -12,4 +12,4 @@ hard_settings:
   memorystore: "false"
   name: online-boutique
   namespace: default
-documentation_link: https://cloud.google.com/shell/docs/cloud-shell-tutorials/deploystack/microservices-demo
+documentation_link: https://cloud.google.com/shell/docs/cloud-shell-tutorials/deploystack/wolf-reyet-vintage

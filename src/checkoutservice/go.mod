@@ -1,4 +1,4 @@
-module github.com/GoogleCloudPlatform/microservices-demo/src/checkoutservice
+module github.com/GoogleCloudPlatform/wolf-reyet-vintage/src/checkoutservice
 
 go 1.25.0
 

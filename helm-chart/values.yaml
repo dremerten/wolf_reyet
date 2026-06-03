@@ -17,7 +17,7 @@
 # Declare variables to be passed into your templates.
 
 images:
-  repository: us-central1-docker.pkg.dev/google-samples/microservices-demo
+  repository: us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage
   # Overrides the image tag whose default is the chart appVersion.
   tag: ""
 
@@ -125,7 +125,7 @@ frontend:
   virtualService:
     create: false
     hosts:
-    - "*"
+      - "*"
     gateway:
       name: asm-ingressgateway
       namespace: asm-ingress
@@ -214,7 +214,7 @@ cartDatabase:
     certificate: ""
 
 # @TODO: This service is not currently available in Helm.
-# https://github.com/GoogleCloudPlatform/microservices-demo/tree/main/kustomize/components/shopping-assistant
+# https://github.com/GoogleCloudPlatform/wolf-reyet-vintage/tree/main/kustomize/components/shopping-assistant
 shoppingAssistantService:
   create: false
   name: shoppingassistantservice

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-NAMESPACE="microservices-demo"
+NAMESPACE="wolf-reyet-vintage"
 USERS="${1:-200}"
 RATE="${2:-200}"
 

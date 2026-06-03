@@ -52,7 +52,7 @@ gcloud compute addresses create ${ALLOYDB_SERVICE_NAME} \
     --global \
     --purpose=VPC_PEERING \
     --prefix-length=16 \
-    --description="Online Boutique Private Services" \
+    --description="Wolf Reyet Vintage Private Services" \
     --network=${ALLOYDB_NETWORK}
 
 gcloud services vpc-peerings connect \

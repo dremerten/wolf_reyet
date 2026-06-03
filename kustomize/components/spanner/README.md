@@ -1,4 +1,4 @@
-# Integrate Online Boutique with Spanner
+# Integrate Wolf Reyet Vintage with Spanner
 
 By default the `cartservice` stores its data in an in-cluster Redis database.
 Using a fully managed database service outside your GKE cluster (such as [Google Cloud Spanner](https://cloud.google.com/spanner)) could bring more resiliency and more security.
@@ -14,7 +14,7 @@ SPANNER_REGION_CONFIG="<your-spanner-region-config-name>" # e.g. "regional-us-ea
 SPANNER_INSTANCE_NAME=onlineboutique
 
 gcloud spanner instances create ${SPANNER_INSTANCE_NAME} \
-    --description="online boutique shopping cart" \
+    --description="Wolf Reyet Vintage shopping cart" \
     --config ${SPANNER_REGION_CONFIG} \
     --instance-type free-instance
 ```
@@ -57,9 +57,9 @@ gcloud iam service-accounts add-iam-policy-binding ${SPANNER_DB_USER_GSA_ID} \
     --role roles/iam.workloadIdentityUser
 ```
 
-## Deploy Online Boutique connected to a Spanner database
+## Deploy Wolf Reyet Vintage connected to a Spanner database
 
-To automate the deployment of Online Boutique integrated with Spanner you can leverage the following variation with [Kustomize](../..).
+To automate the deployment of Wolf Reyet Vintage integrated with Spanner you can leverage the following variation with [Kustomize](../..).
 
 From the `kustomize/` folder at the root level of this repository, execute these commands:
 
@@ -101,4 +101,4 @@ The following environment variables will be used by the `cartservice`, if presen
 
 ## Resources
 
-- [Use Google Cloud Spanner with the Online Boutique sample apps](https://medium.com/google-cloud/f7248e077339)
+- [Use Google Cloud Spanner with the Wolf Reyet Vintage sample apps](https://medium.com/google-cloud/f7248e077339)

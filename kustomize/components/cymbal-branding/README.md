@@ -1,6 +1,6 @@
-# Change the Online Boutique theme to the Cymbal Shops Branding
+# Change the Wolf Reyet Vintage theme to the Cymbal Shops Branding
 
-By default, when you deploy this sample app, the "Online Boutique" branding (logo and wording) will be used.
+By default, when you deploy this sample app, the "Wolf Reyet Vintage" branding (logo and wording) will be used.
 But you may want to use Google Cloud's fictitious company, _Cymbal Shops_, instead.
 
 To use "Cymbal Shops" branding, set the `CYMBAL_BRANDING` environment variable to `"true"` in the the Kubernetes manifest (`.yaml`) for the `frontend` Deployment.
@@ -24,9 +24,9 @@ spec:
             value: "true"
 ```
 
-## Deploy Online Boutique with the Cymbal Shops branding via Kustomize
+## Deploy Wolf Reyet Vintage with the Cymbal Shops branding via Kustomize
 
-To automate the deployment of Online Boutique with the Cymbal Shops branding you can leverage the following variation with [Kustomize](../..).
+To automate the deployment of Wolf Reyet Vintage with the Cymbal Shops branding you can leverage the following variation with [Kustomize](../..).
 
 From the `kustomize/` folder at the root level of this repository, execute this command:
 

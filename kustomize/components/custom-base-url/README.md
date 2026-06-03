@@ -1,6 +1,6 @@
-# Customize the Base URL for Online Boutique
+# Customize the Base URL for Wolf Reyet Vintage
 
-This component allows you to change the base URL for the Online Boutique application. By default, the application uses the root path ("/") as its base URL. This customization sets the base URL to "/online-boutique" and updates the health check paths accordingly.
+This component allows you to change the base URL for the Wolf Reyet Vintage application. By default, the application uses the root path ("/") as its base URL. This customization sets the base URL to "/online-boutique" and updates the health check paths accordingly.
 
 ## What it does
 

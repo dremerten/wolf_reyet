@@ -1,6 +1,6 @@
-# Use Online Boutique with Kustomize
+# Use Wolf Reyet Vintage with Kustomize
 
-This page contains instructions on deploying variations of the [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) sample application using [Kustomize](https://kustomize.io/). Each variations is designed as a [**Kustomize component**](https://github.com/kubernetes-sigs/kustomize/blob/master/examples/components.md), so multiple variations can be composed together in the deployment.
+This page contains instructions on deploying variations of the [Wolf Reyet Vintage](https://github.com/GoogleCloudPlatform/wolf-reyet-vintage) sample application using [Kustomize](https://kustomize.io/). Each variations is designed as a [**Kustomize component**](https://github.com/kubernetes-sigs/kustomize/blob/master/examples/components.md), so multiple variations can be composed together in the deployment.
 
 ## What is Kustomize?
 
@@ -8,11 +8,11 @@ Kustomize is a Kubernetes configuration management tool that allows users to cus
 
 ## Prerequisites
 
-Optionally, [install the `kustomize` binary](https://kubectl.docs.kubernetes.io/installation/) to avoid manually editing a `kustomization.yaml` file. Online Boutique's instructions will often use `kustomize edit` (like `kustomize edit add component components/some-component`), but you can skip these commands and instead add components manually to the [`/kustomize/kustomization.yaml` file](/kustomize/kustomization.yaml).
+Optionally, [install the `kustomize` binary](https://kubectl.docs.kubernetes.io/installation/) to avoid manually editing a `kustomization.yaml` file. Wolf Reyet Vintage's instructions will often use `kustomize edit` (like `kustomize edit add component components/some-component`), but you can skip these commands and instead add components manually to the [`/kustomize/kustomization.yaml` file](/kustomize/kustomization.yaml).
 
-You need to have a Kubernetes cluster where you will deploy the Online Boutique's Kubernetes manifests. To set up a GKE (Google Kubernetes Engine) cluster, you can follow the instruction in the [root `/README.md`](/).
+You need to have a Kubernetes cluster where you will deploy the Wolf Reyet Vintage's Kubernetes manifests. To set up a GKE (Google Kubernetes Engine) cluster, you can follow the instruction in the [root `/README.md`](/).
 
-## Deploy Online Boutique with Kustomize
+## Deploy Wolf Reyet Vintage with Kustomize
 
 1. From the root folder of this repository, navigate to the `kustomize/` directory.
 
@@ -65,23 +65,23 @@ You need to have a Kubernetes cluster where you will deploy the Online Boutique'
 
     Note: you may see `<pending>` while GCP provisions the load balancer. If this happens, wait a few minutes and re-run the command.
 
-## Deploy Online Boutique variations with Kustomize
+## Deploy Wolf Reyet Vintage variations with Kustomize
 
 Here is the list of the variations available as Kustomize components that you could leverage:
 
 - [**Change to the Cymbal Shops Branding**](components/cymbal-branding)
-  - Changes all Online Boutique-related branding to Google Cloud's fictitious company — Cymbal Shops. The code adds/enables an environment variable `CYMBAL_BRANDING` in the `frontend` service.
+  - Changes all Wolf Reyet Vintage-related branding to Google Cloud's fictitious company — Cymbal Shops. The code adds/enables an environment variable `CYMBAL_BRANDING` in the `frontend` service.
 - [**Integrate with Google Cloud Operations**](components/google-cloud-operations)
-  - Enables Monitoring (Stats), Tracing, and Profiler for various services within Online Boutique. The code adds the appropriare environment variables (`ENABLE_STATS`, `ENABLE_TRACING`, `DISABLE_PROFILER`) for each YAML config file.
+  - Enables Monitoring (Stats), Tracing, and Profiler for various services within Wolf Reyet Vintage. The code adds the appropriare environment variables (`ENABLE_STATS`, `ENABLE_TRACING`, `DISABLE_PROFILER`) for each YAML config file.
 - [**Integrate with Memorystore (Redis)**](components/memorystore)
-  - The default Online Boutique deployment uses the in-cluster `redis` database for storing the contents of its shopping cart. The Memorystore deployment variation overrides the default database with its own Memorystore (Redis) database. These changes directly affect `cartservice`.
+  - The default Wolf Reyet Vintage deployment uses the in-cluster `redis` database for storing the contents of its shopping cart. The Memorystore deployment variation overrides the default database with its own Memorystore (Redis) database. These changes directly affect `cartservice`.
 - [**Integrate with Spanner**](components/spanner)
-  - The default Online Boutique deployment uses the in-cluster `redis` database for storing the contents of its shopping cart. The Spanner deployment variation overrides the default database with its own Spanner database. These changes directly affect `cartservice`.
+  - The default Wolf Reyet Vintage deployment uses the in-cluster `redis` database for storing the contents of its shopping cart. The Spanner deployment variation overrides the default database with its own Spanner database. These changes directly affect `cartservice`.
 - [**Integrate with AlloyDB**](components/alloydb)
-  - The default Online Boutique deployment uses the in-cluster `redis` database for storing the contents of its shopping cart. The AlloyDB deployment variation overrides the default database with its own AlloyDB database.
+  - The default Wolf Reyet Vintage deployment uses the in-cluster `redis` database for storing the contents of its shopping cart. The AlloyDB deployment variation overrides the default database with its own AlloyDB database.
 These changes directly affect `cartservice`.
 - [**Secure with Network Policies**](components/network-policies)
-  - Deploy fine granular `NetworkPolicies` for Online Boutique.
+  - Deploy fine granular `NetworkPolicies` for Wolf Reyet Vintage.
 - [**Update the registry name of the container images**](components/container-images-registry)
 - [**Update the image tag of the container images**](components/container-images-tag)
 - [**Add an image tag suffix to the container images**](components/container-images-tag-suffix)
@@ -91,7 +91,7 @@ These changes directly affect `cartservice`.
 
 ### Select variations
 
-To customize Online Boutique with its variations, you need to update the default `kustomize/kustomization.yaml` file. You could do that manually, use `sed`, or use the `kustomize edit` command like illustrated below.
+To customize Wolf Reyet Vintage with its variations, you need to update the default `kustomize/kustomization.yaml` file. You could do that manually, use `sed`, or use the `kustomize edit` command like illustrated below.
 
 #### Use `kustomize edit` to select variations
 
@@ -131,10 +131,10 @@ Kustomize allows you to reference public remote resources so the `kustomization.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- github.com/GoogleCloudPlatform/microservices-demo/kustomize/base
+- github.com/GoogleCloudPlatform/wolf-reyet-vintage/kustomize/base
 components:
-- github.com/GoogleCloudPlatform/microservices-demo/kustomize/components/cymbal-branding
-- github.com/GoogleCloudPlatform/microservices-demo/kustomize/components/google-cloud-operations
+- github.com/GoogleCloudPlatform/wolf-reyet-vintage/kustomize/components/cymbal-branding
+- github.com/GoogleCloudPlatform/wolf-reyet-vintage/kustomize/components/google-cloud-operations
 ```
 
 Learn more about [Kustomize remote targets](https://github.com/kubernetes-sigs/kustomize/blob/master/examples/remoteBuild.md).

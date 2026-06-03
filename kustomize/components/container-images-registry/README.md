@@ -1,10 +1,10 @@
-# Update the container registry of the Online Boutique apps
+# Update the container registry of the Wolf Reyet Vintage apps
 
-By default, Online Boutique's services' container images are pulled from a public container registry (`us-central1-docker.pkg.dev/google-samples/microservices-demo`). One best practice is to have these container images in your own private container registry. The Kustomize variation in this folder can help with using your own private container registry.
+By default, Wolf Reyet Vintage's services' container images are pulled from a public container registry (`us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage`). One best practice is to have these container images in your own private container registry. The Kustomize variation in this folder can help with using your own private container registry.
 
 ## Change the default container registry via Kustomize
 
-To automate the deployment of Online Boutique integrated with your own container registry, you can leverage the following variation with [Kustomize](../..).
+To automate the deployment of Wolf Reyet Vintage integrated with your own container registry, you can leverage the following variation with [Kustomize](../..).
 
 From the `kustomize/` folder at the root level of this repository, execute this command:
 

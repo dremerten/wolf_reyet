@@ -1,6 +1,6 @@
 # Development Guide 
 
-This doc explains how to build and run the Online Boutique source code locally using the `skaffold` command-line tool.  
+This doc explains how to build and run the Wolf Reyet Vintage source code locally using the `skaffold` command-line tool.  
 
 ## Prerequisites
 
@@ -9,8 +9,8 @@ This doc explains how to build and run the Online Boutique source code locally u
 - [skaffold **2.0.2+**](https://skaffold.dev/docs/install/) (latest version recommended), a tool that builds and deploys Docker images in bulk. 
 - Clone the repository.
     ```sh
-    git clone https://github.com/GoogleCloudPlatform/microservices-demo
-    cd microservices-demo/
+    git clone https://github.com/GoogleCloudPlatform/wolf-reyet-vintage
+    cd wolf-reyet-vintage/
     ```
 - A Google Cloud project with Google Container Registry enabled. (for Option 1 - GKE)
 - [Minikube](https://minikube.sigs.k8s.io/docs/start/) (optional for Option 2 - Local Cluster)
@@ -45,7 +45,7 @@ This doc explains how to build and run the Online Boutique source code locally u
     ```
 
     ```sh
-    gcloud artifacts repositories create microservices-demo \
+    gcloud artifacts repositories create wolf-reyet-vintage \
       --repository-format=docker \
       --location=us \
     ```
@@ -57,7 +57,7 @@ This doc explains how to build and run the Online Boutique source code locally u
 3.  In the root of this repository, run:
 
     ```
-    skaffold run --default-repo=us-docker.pkg.dev/PROJECT_ID/microservices-demo
+    skaffold run --default-repo=us-docker.pkg.dev/PROJECT_ID/wolf-reyet-vintage
     ```
     
     Where `PROJECT_ID` is replaced by your Google Cloud project ID.
@@ -73,7 +73,7 @@ This doc explains how to build and run the Online Boutique source code locally u
     Cloud Shell, you can build the images on Google Cloud Build: [Enable the
     Cloud Build
     API](https://console.cloud.google.com/flows/enableapi?apiid=cloudbuild.googleapis.com),
-    then run `skaffold run -p gcb --default-repo=us-docker.pkg.dev/[PROJECT_ID]/microservices-demo` instead.
+    then run `skaffold run -p gcb --default-repo=us-docker.pkg.dev/[PROJECT_ID]/wolf-reyet-vintage` instead.
 
 4.  Find the IP address of your application, then visit the application on your
     browser to confirm installation.
@@ -121,7 +121,7 @@ This doc explains how to build and run the Online Boutique source code locally u
 
 ## Adding a new microservice
 
-In general, the set of core microservices for Online Boutique is fairly complete and unlikely to change in the future, but it can be useful to add an additional optional microservice that can be deployed to complement the core services.
+In general, the set of core microservices for Wolf Reyet Vintage is fairly complete and unlikely to change in the future, but it can be useful to add an additional optional microservice that can be deployed to complement the core services.
 
 See the [Adding a new microservice](adding-new-microservice.md) guide for instructions on how to add a new microservice.
 

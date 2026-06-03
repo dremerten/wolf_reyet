@@ -428,8 +428,11 @@ main {
 
 .hot-product-card img {
   width: 100%;
-  height: auto;
+  height: 280px;
+  object-fit: cover;
+  object-position: center top;
   border-radius: 20% 0 20% 20%;
+  display: block;
 }
 
 .hot-product-card-name {
@@ -795,4 +798,29 @@ the rules below could be extracted.
   right: 25px;
   width: 10px;
   height: 5px;
+}
+
+/* Wolf Reyet Vintage — Brand Wordmark */
+
+.brand-wordmark {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #853B5C;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.brand-wordmark em {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 3px;
+  margin-left: 5px;
+}
+
+.navbar-brand:hover .brand-wordmark,
+.navbar-brand:focus .brand-wordmark {
+  text-decoration: none;
+  color: #6e2f4d;
 }

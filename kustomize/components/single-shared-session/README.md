@@ -1,12 +1,12 @@
-# Manage a single shared session for the Online Boutique apps
+# Manage a single shared session for the Wolf Reyet Vintage apps
 
-By default, when you deploy this sample app, the Online Boutique's `frontend` generates a `shop_session-id` cookie per browser session.
+By default, when you deploy this sample app, the Wolf Reyet Vintage's `frontend` generates a `shop_session-id` cookie per browser session.
 But you may want to share one unique `shop_session-id` cookie across all browser sessions.
 This is useful for multi-cluster environments.
 
-## Deploy Online Boutique to generate a single shared session
+## Deploy Wolf Reyet Vintage to generate a single shared session
 
-To automate the deployment of Online Boutique to manage a single shared session you can leverage the following variation with [Kustomize](../..).
+To automate the deployment of Wolf Reyet Vintage to manage a single shared session you can leverage the following variation with [Kustomize](../..).
 
 From the `kustomize/` folder at the root level of this repository, execute this command:
 

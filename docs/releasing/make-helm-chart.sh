@@ -14,7 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Packages and pushes Online Boutique's Helm chart in public Artifact Registry.
+# Packages and pushes Wolf Reyet Vintage's Helm chart in public Artifact Registry.
 
 set -euo pipefail
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"

@@ -1,4 +1,4 @@
-module github.com/GoogleCloudPlatform/microservices-demo/src/shippingservice
+module github.com/GoogleCloudPlatform/wolf-reyet-vintage/src/shippingservice
 
 go 1.25.0
 

@@ -1,6 +1,6 @@
 # Shopping Assistant with RAG & AlloyDB
 
-This demo adds a new service to Online Boutique called `shoppingassistantservice` which, alongside an Alloy-DB backed products catalog, adds a RAG-featured AI assistant to the frontend experience, helping users suggest products matching their home decor.
+This demo adds a new service to Wolf Reyet Vintage called `shoppingassistantservice` which, alongside an Alloy-DB backed products catalog, adds a RAG-featured AI assistant to the frontend experience, helping users suggest products matching their home decor.
 
 ## Setup instructions
 
@@ -46,10 +46,10 @@ This demo adds a new service to Online Boutique called `shoppingassistantservice
         --location=us-central1
     ```
 
-1. Clone the `microservices-demo` repository locally.
+1. Clone the `wolf-reyet-vintage` repository locally.
     ```sh
-    git clone https://github.com/GoogleCloudPlatform/microservices-demo \
-        && cd microservices-demo/
+    git clone https://github.com/GoogleCloudPlatform/wolf-reyet-vintage \
+        && cd wolf-reyet-vintage/
     ```
 
 1. Run script #1. If it asks about policy bindings, select the option `None`. This may take a few minutes.

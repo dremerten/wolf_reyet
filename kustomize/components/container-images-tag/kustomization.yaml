@@ -15,25 +15,25 @@
 apiVersion: kustomize.config.k8s.io/v1alpha1
 kind: Component
 images:
-- name: us-central1-docker.pkg.dev/google-samples/microservices-demo/adservice
-  newTag: CONTAINER_IMAGES_TAG
-- name: us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice
-  newTag: CONTAINER_IMAGES_TAG
-- name: us-central1-docker.pkg.dev/google-samples/microservices-demo/checkoutservice
-  newTag: CONTAINER_IMAGES_TAG
-- name: us-central1-docker.pkg.dev/google-samples/microservices-demo/currencyservice
-  newTag: CONTAINER_IMAGES_TAG
-- name: us-central1-docker.pkg.dev/google-samples/microservices-demo/emailservice
-  newTag: CONTAINER_IMAGES_TAG
-- name: us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend
-  newTag: CONTAINER_IMAGES_TAG
-- name: us-central1-docker.pkg.dev/google-samples/microservices-demo/loadgenerator
-  newTag: CONTAINER_IMAGES_TAG
-- name: us-central1-docker.pkg.dev/google-samples/microservices-demo/paymentservice
-  newTag: CONTAINER_IMAGES_TAG
-- name: us-central1-docker.pkg.dev/google-samples/microservices-demo/productcatalogservice
-  newTag: CONTAINER_IMAGES_TAG
-- name: us-central1-docker.pkg.dev/google-samples/microservices-demo/recommendationservice
-  newTag: CONTAINER_IMAGES_TAG
-- name: us-central1-docker.pkg.dev/google-samples/microservices-demo/shippingservice
-  newTag: CONTAINER_IMAGES_TAG
+  - name: us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage/adservice
+    newTag: CONTAINER_IMAGES_TAG
+  - name: us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage/cartservice
+    newTag: CONTAINER_IMAGES_TAG
+  - name: us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage/checkoutservice
+    newTag: CONTAINER_IMAGES_TAG
+  - name: us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage/currencyservice
+    newTag: CONTAINER_IMAGES_TAG
+  - name: us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage/emailservice
+    newTag: CONTAINER_IMAGES_TAG
+  - name: us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage/frontend
+    newTag: CONTAINER_IMAGES_TAG
+  - name: us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage/loadgenerator
+    newTag: CONTAINER_IMAGES_TAG
+  - name: us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage/paymentservice
+    newTag: CONTAINER_IMAGES_TAG
+  - name: us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage/productcatalogservice
+    newTag: CONTAINER_IMAGES_TAG
+  - name: us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage/recommendationservice
+    newTag: CONTAINER_IMAGES_TAG
+  - name: us-central1-docker.pkg.dev/google-samples/wolf-reyet-vintage/shippingservice
+    newTag: CONTAINER_IMAGES_TAG
