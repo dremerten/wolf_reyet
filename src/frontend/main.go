@@ -16,9 +16,11 @@ package main
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 	"net/http"
 	"os"
+	"strings"
 	"time"
 
 	"cloud.google.com/go/profiler"
@@ -86,6 +88,12 @@ type frontendServer struct {
 	collectorConn *grpc.ClientConn
 
 	shoppingAssistantSvcAddr string
+
+	googleClientID     string
+	googleClientSecret string
+	oauthRedirectURL   string
+
+	db *sql.DB
 }
 
 func main() {
@@ -138,6 +146,19 @@ func main() {
 	mustMapEnv(&svc.shippingSvcAddr, "SHIPPING_SERVICE_ADDR")
 	mustMapEnv(&svc.adSvcAddr, "AD_SERVICE_ADDR")
 	mustMapEnv(&svc.shoppingAssistantSvcAddr, "SHOPPING_ASSISTANT_SERVICE_ADDR")
+	optionalMapEnv(&svc.googleClientID, "GOOGLE_OAUTH_CLIENT_ID")
+	optionalMapEnv(&svc.googleClientSecret, "GOOGLE_OAUTH_CLIENT_SECRET")
+	optionalMapEnv(&svc.oauthRedirectURL, "OAUTH_REDIRECT_URL")
+
+	dbPath := os.Getenv("USER_DATA_PATH")
+	if dbPath == "" {
+		dbPath = "/data/users.db"
+	}
+	db, err := initDB(dbPath)
+	if err != nil {
+		log.Fatalf("failed to init user database: %v", err)
+	}
+	svc.db = db
 
 	mustConnGRPC(ctx, &svc.currencySvcConn, svc.currencySvcAddr)
 	mustConnGRPC(ctx, &svc.productCatalogSvcConn, svc.productCatalogSvcAddr)
@@ -158,9 +179,14 @@ func main() {
 	r.HandleFunc(baseUrl+"/cart/update", svc.updateCartItemHandler).Methods(http.MethodPost)
 	r.HandleFunc(baseUrl+"/cart/remove", svc.removeCartItemHandler).Methods(http.MethodPost)
 	r.HandleFunc(baseUrl+"/setCurrency", svc.setCurrencyHandler).Methods(http.MethodPost)
+	r.HandleFunc(baseUrl+"/auth/google", svc.authGoogleHandler).Methods(http.MethodGet)
+	r.HandleFunc(baseUrl+"/auth/google/callback", svc.authGoogleCallbackHandler).Methods(http.MethodGet)
 	r.HandleFunc(baseUrl+"/logout", svc.logoutHandler).Methods(http.MethodGet)
 	r.HandleFunc(baseUrl+"/cart/checkout", svc.placeOrderHandler).Methods(http.MethodPost)
 	r.HandleFunc(baseUrl+"/assistant", svc.assistantHandler).Methods(http.MethodGet)
+	r.HandleFunc(baseUrl+"/profile", svc.profileHandler).Methods(http.MethodGet, http.MethodHead)
+	r.HandleFunc(baseUrl+"/profile", svc.updateProfileHandler).Methods(http.MethodPost)
+	r.HandleFunc(baseUrl+"/orders", svc.ordersHandler).Methods(http.MethodGet, http.MethodHead)
 	r.PathPrefix(baseUrl + "/static/").Handler(http.StripPrefix(baseUrl+"/static/", http.FileServer(http.Dir("./static/"))))
 	r.HandleFunc(baseUrl+"/robots.txt", func(w http.ResponseWriter, _ *http.Request) { fmt.Fprint(w, "User-agent: *\nDisallow: /") })
 	r.HandleFunc(baseUrl+"/_healthz", func(w http.ResponseWriter, _ *http.Request) { fmt.Fprint(w, "ok") })
@@ -170,6 +196,7 @@ func main() {
 	var handler http.Handler = r
 	handler = &logHandler{log: log, next: handler}     // add logging
 	handler = ensureSessionID(handler)                 // add session ID
+	handler = requireAuth(handler)                     // protect shop routes
 	handler = otelhttp.NewHandler(handler, "frontend") // add OTel tracing
 
 	log.Infof("starting server on %s:%s", addr, srvPort)
@@ -225,6 +252,30 @@ func mustMapEnv(target *string, envKey string) {
 		panic(fmt.Sprintf("environment variable %q not set", envKey))
 	}
 	*target = v
+}
+
+func optionalMapEnv(target *string, envKey string) {
+	*target = os.Getenv(envKey)
+}
+
+func requireAuth(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		p := r.URL.Path
+		if p == baseUrl+"/" ||
+			p == baseUrl+"/_healthz" ||
+			p == baseUrl+"/robots.txt" ||
+			strings.HasPrefix(p, baseUrl+"/static/") ||
+			strings.HasPrefix(p, baseUrl+"/auth/") ||
+			p == baseUrl+"/logout" {
+			next.ServeHTTP(w, r)
+			return
+		}
+		if currentUser(r) == nil {
+			http.Redirect(w, r, baseUrl+"/", http.StatusFound)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
 }
 
 func mustConnGRPC(ctx context.Context, conn **grpc.ClientConn, addr string) {

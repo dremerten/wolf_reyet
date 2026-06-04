@@ -89,6 +89,12 @@ func hasCategory(cats []string, cat string) bool {
 
 func (fe *frontendServer) homeHandler(w http.ResponseWriter, r *http.Request) {
 	log := r.Context().Value(ctxKeyLog{}).(logrus.FieldLogger)
+	if currentUser(r) == nil {
+		if err := templates.ExecuteTemplate(w, "landing", injectCommonTemplateData(r, map[string]interface{}{})); err != nil {
+			log.Error(err)
+		}
+		return
+	}
 	log.WithField("currency", currentCurrency(r)).Info("home")
 	currencies, err := fe.getCurrencies(r.Context())
 	if err != nil {
@@ -100,7 +106,7 @@ func (fe *frontendServer) homeHandler(w http.ResponseWriter, r *http.Request) {
 		renderHTTPError(log, r, w, errors.Wrap(err, "could not retrieve products"), http.StatusInternalServerError)
 		return
 	}
-	cart, err := fe.getCart(r.Context(), sessionID(r))
+	cart, err := fe.getCart(r.Context(), cartUserID(r))
 	if err != nil {
 		renderHTTPError(log, r, w, errors.Wrap(err, "could not retrieve cart"), http.StatusInternalServerError)
 		return
@@ -179,7 +185,7 @@ func (fe *frontendServer) searchHandler(w http.ResponseWriter, r *http.Request) 
 		renderHTTPError(log, r, w, errors.Wrap(err, "could not search products"), http.StatusInternalServerError)
 		return
 	}
-	cart, err := fe.getCart(r.Context(), sessionID(r))
+	cart, err := fe.getCart(r.Context(), cartUserID(r))
 	if err != nil {
 		renderHTTPError(log, r, w, errors.Wrap(err, "could not retrieve cart"), http.StatusInternalServerError)
 		return
@@ -227,7 +233,7 @@ func (fe *frontendServer) categoryHandler(w http.ResponseWriter, r *http.Request
 		renderHTTPError(log, r, w, errors.Wrap(err, "could not retrieve products"), http.StatusInternalServerError)
 		return
 	}
-	cart, err := fe.getCart(r.Context(), sessionID(r))
+	cart, err := fe.getCart(r.Context(), cartUserID(r))
 	if err != nil {
 		renderHTTPError(log, r, w, errors.Wrap(err, "could not retrieve cart"), http.StatusInternalServerError)
 		return
@@ -328,7 +334,7 @@ func (fe *frontendServer) productHandler(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	cart, err := fe.getCart(r.Context(), sessionID(r))
+	cart, err := fe.getCart(r.Context(), cartUserID(r))
 	if err != nil {
 		renderHTTPError(log, r, w, errors.Wrap(err, "could not retrieve cart"), http.StatusInternalServerError)
 		return
@@ -420,7 +426,7 @@ func (fe *frontendServer) addToCartHandler(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
-	if err := fe.insertCart(r.Context(), sessionID(r), cartProductID, int32(payload.Quantity)); err != nil {
+	if err := fe.insertCart(r.Context(), cartUserID(r), cartProductID, int32(payload.Quantity)); err != nil {
 		renderHTTPError(log, r, w, errors.Wrap(err, "failed to add to cart"), http.StatusInternalServerError)
 		return
 	}
@@ -432,7 +438,7 @@ func (fe *frontendServer) emptyCartHandler(w http.ResponseWriter, r *http.Reques
 	log := r.Context().Value(ctxKeyLog{}).(logrus.FieldLogger)
 	log.Debug("emptying cart")
 
-	if err := fe.emptyCart(r.Context(), sessionID(r)); err != nil {
+	if err := fe.emptyCart(r.Context(), cartUserID(r)); err != nil {
 		renderHTTPError(log, r, w, errors.Wrap(err, "failed to empty cart"), http.StatusInternalServerError)
 		return
 	}
@@ -450,7 +456,7 @@ func (fe *frontendServer) updateCartItemHandler(w http.ResponseWriter, r *http.R
 		return
 	}
 
-	userID := sessionID(r)
+	userID := cartUserID(r)
 	cart, err := fe.getCart(r.Context(), userID)
 	if err != nil {
 		renderHTTPError(log, r, w, errors.Wrap(err, "could not retrieve cart"), http.StatusInternalServerError)
@@ -481,7 +487,7 @@ func (fe *frontendServer) removeCartItemHandler(w http.ResponseWriter, r *http.R
 	log := r.Context().Value(ctxKeyLog{}).(logrus.FieldLogger)
 	productID := r.FormValue("product_id")
 
-	userID := sessionID(r)
+	userID := cartUserID(r)
 	cart, err := fe.getCart(r.Context(), userID)
 	if err != nil {
 		renderHTTPError(log, r, w, errors.Wrap(err, "could not retrieve cart"), http.StatusInternalServerError)
@@ -512,7 +518,7 @@ func (fe *frontendServer) viewCartHandler(w http.ResponseWriter, r *http.Request
 		renderHTTPError(log, r, w, errors.Wrap(err, "could not retrieve currencies"), http.StatusInternalServerError)
 		return
 	}
-	cart, err := fe.getCart(r.Context(), sessionID(r))
+	cart, err := fe.getCart(r.Context(), cartUserID(r))
 	if err != nil {
 		renderHTTPError(log, r, w, errors.Wrap(err, "could not retrieve cart"), http.StatusInternalServerError)
 		return
@@ -560,6 +566,7 @@ func (fe *frontendServer) viewCartHandler(w http.ResponseWriter, r *http.Request
 		totalPrice = money.Must(money.Sum(totalPrice, multPrice))
 	}
 	totalPrice = money.Must(money.Sum(totalPrice, *shippingCost))
+	profile, _ := getProfile(fe.db, profileKey(r))
 	year := time.Now().Year()
 	expYears := make([]int, 0, 2048-year+1)
 	for y := year; y <= 2048; y++ {
@@ -575,6 +582,7 @@ func (fe *frontendServer) viewCartHandler(w http.ResponseWriter, r *http.Request
 		"total_cost":       totalPrice,
 		"items":            items,
 		"expiration_years": expYears,
+		"user_profile":     profile,
 	})); err != nil {
 		log.Println(err)
 	}
@@ -622,7 +630,7 @@ func (fe *frontendServer) placeOrderHandler(w http.ResponseWriter, r *http.Reque
 				CreditCardExpirationMonth: int32(payload.CcMonth),
 				CreditCardExpirationYear:  int32(payload.CcYear),
 				CreditCardCvv:             int32(payload.CcCVV)},
-			UserId:       sessionID(r),
+			UserId:       cartUserID(r),
 			UserCurrency: currentCurrency(r),
 			Address: &pb.Address{
 				StreetAddress: payload.StreetAddress,
@@ -649,6 +657,18 @@ func (fe *frontendServer) placeOrderHandler(w http.ResponseWriter, r *http.Reque
 	for _, v := range order.GetOrder().GetItems() {
 		multPrice := money.MultiplySlow(*v.GetCost(), uint32(v.GetItem().GetQuantity()))
 		totalPaid = money.Must(money.Sum(totalPaid, multPrice))
+	}
+
+	if fe.db != nil {
+		items, _ := json.Marshal(order.GetOrder().GetItems())
+		_ = saveOrder(fe.db, profileKey(r), userOrder{
+			OrderID:           order.GetOrder().GetOrderId(),
+			PlacedAt:          time.Now(),
+			TotalCostUnits:    int64(totalPaid.GetUnits()),
+			TotalCostNanos:    totalPaid.GetNanos(),
+			TotalCostCurrency: totalPaid.GetCurrencyCode(),
+			ItemsJSON:         string(items),
+		})
 	}
 
 	currencies, err := fe.getCurrencies(r.Context())
@@ -681,18 +701,6 @@ func (fe *frontendServer) assistantHandler(w http.ResponseWriter, r *http.Reques
 	})); err != nil {
 		log.Println(err)
 	}
-}
-
-func (fe *frontendServer) logoutHandler(w http.ResponseWriter, r *http.Request) {
-	log := r.Context().Value(ctxKeyLog{}).(logrus.FieldLogger)
-	log.Debug("logging out")
-	for _, c := range r.Cookies() {
-		c.Expires = time.Now().Add(-time.Hour * 24 * 365)
-		c.MaxAge = -1
-		http.SetCookie(w, c)
-	}
-	w.Header().Set("Location", baseUrl + "/")
-	w.WriteHeader(http.StatusFound)
 }
 
 func (fe *frontendServer) getProductByID(w http.ResponseWriter, r *http.Request) {
@@ -828,6 +836,8 @@ func injectCommonTemplateData(r *http.Request, payload map[string]interface{}) m
 		"frontendMessage":   frontendMessage,
 		"currentYear":       time.Now().Year(),
 		"baseUrl":           baseUrl,
+		"current_user":      currentUser(r),
+		"profile_key":       profileKey(r),
 	}
 
 	for k, v := range payload {
@@ -851,6 +861,15 @@ func sessionID(r *http.Request) string {
 		return v.(string)
 	}
 	return ""
+}
+
+// cartUserID returns a stable key for the cart: the OAuth user ID when authenticated,
+// otherwise the anonymous session UUID. This makes carts persist across logins.
+func cartUserID(r *http.Request) string {
+	if u := currentUser(r); u != nil {
+		return "user:" + u.ID
+	}
+	return sessionID(r)
 }
 
 func cartIDs(c []*pb.CartItem) []string {

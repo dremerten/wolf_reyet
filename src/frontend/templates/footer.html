@@ -15,8 +15,30 @@
         </div>
     </div>
 </footer>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"
-    integrity="sha384-smHYKdLADwkXOn1EmN1qk/HfnUcbVRZyYmZ4qpPea6sjB/pTJ0euyQp0Mk8ck+5T" crossorigin="anonymous">
+<script>
+(function() {
+    function initUserDropdown() {
+        var btn = document.getElementById('userDropdown');
+        if (!btn) return;
+        var menu = btn.parentElement.querySelector('.dropdown-menu');
+        if (!menu) return;
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            var open = menu.classList.contains('show');
+            menu.classList.toggle('show', !open);
+            btn.setAttribute('aria-expanded', String(!open));
+        });
+        document.addEventListener('click', function() {
+            menu.classList.remove('show');
+            btn.setAttribute('aria-expanded', 'false');
+        });
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initUserDropdown);
+    } else {
+        initUserDropdown();
+    }
+})();
 </script>
 </body>
 

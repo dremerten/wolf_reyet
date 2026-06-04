@@ -1,0 +1,38 @@
+{{ define "orders" }}
+    {{ template "header" . }}
+
+    <main role="main" class="cart-sections">
+        <section class="container">
+            <div class="row">
+                <div class="col">
+                    <h3>Order History</h3>
+
+                    {{ if $.orders }}
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {{ range $.orders }}
+                            <tr>
+                                <td>{{ .OrderID }}</td>
+                                <td>{{ .PlacedAt.Format "2006-01-02 15:04" }}</td>
+                                <td>{{ .TotalCostCurrency }} {{ .TotalCostUnits }}.{{ .TotalCostNanos }}</td>
+                            </tr>
+                        {{ end }}
+                        </tbody>
+                    </table>
+                    {{ else }}
+                    <p>No orders yet.</p>
+                    {{ end }}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    {{ template "footer" . }}
+{{ end }}

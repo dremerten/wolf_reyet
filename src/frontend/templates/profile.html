@@ -1,0 +1,109 @@
+{{ define "profile" }}
+    {{ template "header" . }}
+
+    <main role="main" class="cart-sections">
+        <section class="container">
+            <div class="row">
+                <div class="col-lg-6 col-xl-5 offset-xl-1">
+                    <h3>My Profile</h3>
+
+                    {{ if $.saved }}
+                    <div class="alert alert-success" role="alert">Profile saved.</div>
+                    {{ end }}
+
+                    <form method="POST" action="{{ $.baseUrl }}/profile">
+
+                        <div class="form-row">
+                            <div class="col cymbal-form-field">
+                                <label for="email">E-mail Address</label>
+                                <input type="email" id="email" name="email"
+                                    value="{{ if $.profile }}{{ $.profile.Email }}{{ end }}">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="col cymbal-form-field">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name"
+                                    value="{{ if $.profile }}{{ $.profile.Name }}{{ end }}">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="col cymbal-form-field">
+                                <label for="street_address">Street Address</label>
+                                <input type="text" id="street_address" name="street_address"
+                                    value="{{ if $.profile }}{{ $.profile.StreetAddress }}{{ end }}">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="col cymbal-form-field">
+                                <label for="zip_code">Zip Code</label>
+                                <input type="text" id="zip_code" name="zip_code"
+                                    value="{{ if $.profile }}{{ $.profile.ZipCode }}{{ end }}">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="col cymbal-form-field">
+                                <label for="city">City</label>
+                                <input type="text" id="city" name="city"
+                                    value="{{ if $.profile }}{{ $.profile.City }}{{ end }}">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="col-md-5 cymbal-form-field">
+                                <label for="state">State</label>
+                                <input type="text" id="state" name="state"
+                                    value="{{ if $.profile }}{{ $.profile.State }}{{ end }}">
+                            </div>
+                            <div class="col-md-7 cymbal-form-field">
+                                <label for="country">Country</label>
+                                <input type="text" id="country" name="country"
+                                    value="{{ if $.profile }}{{ $.profile.Country }}{{ end }}">
+                            </div>
+                        </div>
+
+                        <h4 class="payment-method-heading">Payment Info (saved for fast checkout)</h4>
+                        <p><small>&#9888; Demo only &mdash; never store real card data in production</small></p>
+
+                        <div class="form-row">
+                            <div class="col cymbal-form-field">
+                                <label for="credit_card_number">Card Number</label>
+                                <input type="text" id="credit_card_number" name="credit_card_number"
+                                    placeholder="0000000000000000"
+                                    value="{{ if $.profile }}{{ $.profile.CcNumber }}{{ end }}">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="col-md-6 cymbal-form-field">
+                                <label for="credit_card_expiration_month">Expiry Month</label>
+                                <input type="text" id="credit_card_expiration_month" name="credit_card_expiration_month"
+                                    placeholder="1-12"
+                                    value="{{ if $.profile }}{{ $.profile.CcMonth }}{{ end }}">
+                            </div>
+                            <div class="col-md-6 cymbal-form-field">
+                                <label for="credit_card_expiration_year">Expiry Year</label>
+                                <input type="text" id="credit_card_expiration_year" name="credit_card_expiration_year"
+                                    placeholder="{{ $.currentYear }}"
+                                    value="{{ if $.profile }}{{ $.profile.CcYear }}{{ end }}">
+                            </div>
+                        </div>
+
+                        <div class="form-row justify-content-center">
+                            <div class="col text-center">
+                                <button class="cymbal-button-primary" type="submit">Save Profile</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    {{ template "footer" . }}
+{{ end }}

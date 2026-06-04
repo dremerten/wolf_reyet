@@ -70,6 +70,16 @@ echo ""
 echo "── Namespace ────────────────────────────────────────────────────────────"
 kubectl apply -f k8s/namespace.yaml
 
+# ── Google OAuth secret (upsert) ─────────────────────────────────────────────
+echo ""
+echo "── Google OAuth secret ──────────────────────────────────────────────────"
+kubectl create secret generic google-oauth-secret \
+  --from-literal=client-id="${GOOGLE_OAUTH_CLIENT_ID:-}" \
+  --from-literal=client-secret="${GOOGLE_OAUTH_CLIENT_SECRET:-}" \
+  --from-literal=redirect-url="${GOOGLE_OAUTH_REDIRECT_URL:-https://${APP_DOMAIN}/auth/google/callback}" \
+  -n "$NAMESPACE" --dry-run=client -o yaml | kubectl apply -f -
+echo "  ✓ google-oauth-secret applied"
+
 # ── gateway listener (idempotent) ─────────────────────────────────────────────
 echo ""
 echo "── Gateway listener ─────────────────────────────────────────────────────"

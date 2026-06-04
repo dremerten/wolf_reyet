@@ -1,0 +1,38 @@
+{{ define "landing" }}
+{{ template "header" . }}
+<style>
+  .landing-hero {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 1rem;
+  }
+  .landing-title { font-size: 3rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 1rem; }
+  .landing-subtitle { font-size: 1.25rem; color: #555; margin-bottom: 0.75rem; }
+  .landing-description { color: #888; margin-bottom: 2.5rem; }
+  .landing-signin-btn {
+    background: #1a1a1a;
+    border: none;
+    padding: 0.9rem 2.5rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    border-radius: 2px;
+  }
+  .landing-signin-btn:hover { background: #333; }
+</style>
+<main role="main">
+  <section class="landing-hero">
+    <div class="container">
+      <h1 class="landing-title">Wolf Reyet Vintage</h1>
+      <p class="landing-subtitle">Curated vintage clothing &amp; accessories from the 1920s&ndash;1970s.</p>
+      <p class="landing-description">Member-exclusive access. Sign in to explore our collection.</p>
+      <a href="{{ $.baseUrl }}/auth/google" class="btn btn-dark btn-lg landing-signin-btn">
+        Sign in with Google
+      </a>
+    </div>
+  </section>
+</main>
+{{ template "footer" . }}
+{{ end }}
