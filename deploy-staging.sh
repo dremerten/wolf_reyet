@@ -8,7 +8,7 @@
 #   - docker login (images pushed to DockerHub: docker.io/dremer10/*)
 #   - cert-manager installed on staging cluster
 #   - nginx-gateway-fabric installed with global-gateway in nginx-gateway namespace
-#   - acme-http listener (port 80) already present on global-gateway
+#   - wrv-acme-http listener (port 80) managed by this script — no manual setup needed
 #   - DNS A record for APP_DOMAIN pointing to staging cluster ingress IP
 set -euo pipefail
 
