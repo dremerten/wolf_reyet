@@ -47,6 +47,7 @@ spec:
             privileged: false
             readOnlyRootFilesystem: true
           image: frontend
+          imagePullPolicy: Always
           ports:
           - containerPort: 8080
           readinessProbe:

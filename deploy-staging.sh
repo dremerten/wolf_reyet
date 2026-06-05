@@ -80,30 +80,46 @@ kubectl create secret generic google-oauth-secret \
   -n "$NAMESPACE" --dry-run=client -o yaml | kubectl apply -f -
 echo "  ✓ google-oauth-secret applied"
 
-# ── gateway listener (idempotent) ─────────────────────────────────────────────
+# ── gateway listeners (upsert — always re-apply so dropped listeners are restored) ──
 echo ""
-echo "── Gateway listener ─────────────────────────────────────────────────────"
-if ! kubectl get gateway global-gateway -n nginx-gateway \
-    -o jsonpath='{.spec.listeners[*].name}' | grep -qw "wrv-staging"; then
-  kubectl patch gateway global-gateway -n nginx-gateway --type=json -p="[{
-    \"op\": \"add\",
-    \"path\": \"/spec/listeners/-\",
-    \"value\": {
-      \"name\": \"wrv-staging\",
-      \"hostname\": \"${APP_DOMAIN}\",
-      \"port\": 443,
-      \"protocol\": \"HTTPS\",
-      \"tls\": {
-        \"mode\": \"Terminate\",
-        \"certificateRefs\": [{\"name\": \"wrv-staging-tls\", \"kind\": \"Secret\"}]
-      },
-      \"allowedRoutes\": {\"namespaces\": {\"from\": \"All\"}}
-    }
-  }]"
-  echo "  ✓ listener wrv-staging added"
-else
-  echo "  ✓ listener wrv-staging already present"
-fi
+echo "── Gateway listeners ────────────────────────────────────────────────────"
+
+upsert_listener() {
+  local name="$1" value="$2"
+  local idx
+  idx=$(kubectl get gateway global-gateway -n nginx-gateway -o json | python3 -c "
+import sys, json
+listeners = json.load(sys.stdin)['spec']['listeners']
+for i, l in enumerate(listeners):
+    if l['name'] == '${name}':
+        print(i); break
+" 2>/dev/null)
+  local op path_suffix
+  if [[ -n "$idx" ]]; then op="replace"; path_suffix="/$idx"; else op="add"; path_suffix="/-"; fi
+  kubectl patch gateway global-gateway -n nginx-gateway --type=json \
+    -p="[{\"op\":\"${op}\",\"path\":\"/spec/listeners${path_suffix}\",\"value\":${value}}]"
+  echo "  ✓ listener ${name} upserted"
+}
+
+upsert_listener "wrv-acme-http" "{
+  \"name\": \"wrv-acme-http\",
+  \"hostname\": \"*.wolfrayetvintage.com\",
+  \"port\": 80,
+  \"protocol\": \"HTTP\",
+  \"allowedRoutes\": {\"namespaces\": {\"from\": \"All\"}}
+}"
+
+upsert_listener "wrv-staging" "{
+  \"name\": \"wrv-staging\",
+  \"hostname\": \"${APP_DOMAIN}\",
+  \"port\": 443,
+  \"protocol\": \"HTTPS\",
+  \"tls\": {
+    \"mode\": \"Terminate\",
+    \"certificateRefs\": [{\"name\": \"wrv-staging-tls\", \"kind\": \"Secret\"}]
+  },
+  \"allowedRoutes\": {\"namespaces\": {\"from\": \"All\"}}
+}"
 
 # ── TLS certificate ───────────────────────────────────────────────────────────
 echo ""

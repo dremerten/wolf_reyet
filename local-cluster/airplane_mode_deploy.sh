@@ -4,6 +4,10 @@
 # (192.168.x.x:30500) pushed by the last 'deploy.sh' run.
 # Forces DISABLE_AUTH=true so login works without Google OAuth.
 # Run from repo root: bash local-cluster/airplane_mode_deploy.sh
+
+#The only requirement before the flight: run bash local-cluster/deploy.sh DISABLE_AUTH=true 
+#once with internet so images are in the local registry. After that, bash local-cluster/airplane_mode_deploy.sh works fully offline.
+
 set -euo pipefail
 
 if [[ ! -f ".env.local" ]]; then
