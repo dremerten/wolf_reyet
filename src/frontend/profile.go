@@ -59,11 +59,56 @@ func (fe *frontendServer) updateProfileHandler(w http.ResponseWriter, r *http.Re
 	http.Redirect(w, r, baseUrl+"/profile?saved=1", http.StatusFound)
 }
 
+// protoOrderItem matches the JSON shape produced by the old json.Marshal(*pb.OrderItem) calls.
+type protoOrderItem struct {
+	Item struct {
+		ProductId string `json:"product_id"`
+		Quantity  int32  `json:"quantity"`
+	} `json:"item"`
+	Cost struct {
+		CurrencyCode string `json:"currency_code"`
+		Units        int64  `json:"units"`
+		Nanos        int32  `json:"nanos"`
+	} `json:"cost"`
+}
+
+func decodeOrderItems(raw string) []savedOrderItem {
+	// Try new flat format first.
+	var items []savedOrderItem
+	if err := json.Unmarshal([]byte(raw), &items); err == nil && len(items) > 0 && items[0].Quantity > 0 {
+		return items
+	}
+	// Fall back to old proto-marshaled format.
+	var old []protoOrderItem
+	if err := json.Unmarshal([]byte(raw), &old); err != nil || len(old) == 0 {
+		return nil
+	}
+	for _, o := range old {
+		lineNanos := o.Cost.Nanos * o.Item.Quantity
+		lineUnits := o.Cost.Units*int64(o.Item.Quantity) + int64(lineNanos)/1_000_000_000
+		lineNanos = lineNanos % 1_000_000_000
+		items = append(items, savedOrderItem{
+			ProductID:   o.Item.ProductId,
+			ProductName: o.Item.ProductId,
+			Quantity:    o.Item.Quantity,
+			UnitUnits:   o.Cost.Units,
+			UnitNanos:   o.Cost.Nanos,
+			Currency:    o.Cost.CurrencyCode,
+			LineUnits:   lineUnits,
+			LineNanos:   lineNanos,
+		})
+	}
+	return items
+}
+
 func (fe *frontendServer) ordersHandler(w http.ResponseWriter, r *http.Request) {
 	log := r.Context().Value(ctxKeyLog{}).(logrus.FieldLogger)
 	orders, err := getOrders(fe.db, profileKey(r))
 	if err != nil {
 		log.WithField("error", err).Warn("failed to get orders")
+	}
+	for i := range orders {
+		orders[i].Items = decodeOrderItems(orders[i].ItemsJSON)
 	}
 	if err := templates.ExecuteTemplate(w, "orders", injectCommonTemplateData(r, map[string]interface{}{
 		"orders": orders,

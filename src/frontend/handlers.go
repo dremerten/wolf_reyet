@@ -50,6 +50,12 @@ var (
 				Funcs(template.FuncMap{
 			"renderMoney":        renderMoney,
 			"renderCurrencyLogo": renderCurrencyLogo,
+			"formatPrice": func(units int64, nanos int32) string {
+				if nanos < 0 {
+					nanos = -nanos
+				}
+				return fmt.Sprintf("%d.%02d", units, nanos/10_000_000)
+			},
 			"urlencode": func(s string) string {
 				return url.PathEscape(s)
 			},
@@ -660,7 +666,26 @@ func (fe *frontendServer) placeOrderHandler(w http.ResponseWriter, r *http.Reque
 	}
 
 	if fe.db != nil {
-		items, _ := json.Marshal(order.GetOrder().GetItems())
+		var savedItems []savedOrderItem
+		for _, v := range order.GetOrder().GetItems() {
+			realID, _ := splitProductID(v.GetItem().GetProductId())
+			name := realID
+			if p, err := fe.getProduct(r.Context(), realID); err == nil {
+				name = p.GetName()
+			}
+			lineCost := money.MultiplySlow(*v.GetCost(), uint32(v.GetItem().GetQuantity()))
+			savedItems = append(savedItems, savedOrderItem{
+				ProductID:   v.GetItem().GetProductId(),
+				ProductName: name,
+				Quantity:    v.GetItem().GetQuantity(),
+				UnitUnits:   v.GetCost().GetUnits(),
+				UnitNanos:   v.GetCost().GetNanos(),
+				Currency:    v.GetCost().GetCurrencyCode(),
+				LineUnits:   lineCost.GetUnits(),
+				LineNanos:   lineCost.GetNanos(),
+			})
+		}
+		items, _ := json.Marshal(savedItems)
 		_ = saveOrder(fe.db, profileKey(r), userOrder{
 			OrderID:           order.GetOrder().GetOrderId(),
 			PlacedAt:          time.Now(),

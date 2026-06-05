@@ -12,6 +12,17 @@ type userProfile struct {
 	CcNumber, CcMonth, CcYear                                          string
 }
 
+type savedOrderItem struct {
+	ProductID      string `json:"product_id"`
+	ProductName    string `json:"product_name"`
+	Quantity       int32  `json:"quantity"`
+	UnitUnits      int64  `json:"unit_units"`
+	UnitNanos      int32  `json:"unit_nanos"`
+	Currency       string `json:"currency"`
+	LineUnits      int64  `json:"line_units"`
+	LineNanos      int32  `json:"line_nanos"`
+}
+
 type userOrder struct {
 	OrderID           string
 	PlacedAt          time.Time
@@ -19,6 +30,7 @@ type userOrder struct {
 	TotalCostNanos    int32
 	TotalCostCurrency string
 	ItemsJSON         string
+	Items             []savedOrderItem
 }
 
 func initDB(path string) (*sql.DB, error) {

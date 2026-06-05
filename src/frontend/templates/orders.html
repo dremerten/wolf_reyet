@@ -5,29 +5,53 @@
         <section class="container">
             <div class="row">
                 <div class="col">
-                    <h3>Order History</h3>
+                    <h3 class="mb-4">Order History</h3>
 
                     {{ if $.orders }}
-                    <table class="table">
-                        <thead>
-                            <tr>
-                                <th>Order ID</th>
-                                <th>Date</th>
-                                <th>Total</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        {{ range $.orders }}
-                            <tr>
-                                <td>{{ .OrderID }}</td>
-                                <td>{{ .PlacedAt.Format "2006-01-02 15:04" }}</td>
-                                <td>{{ .TotalCostCurrency }} {{ .TotalCostUnits }}.{{ .TotalCostNanos }}</td>
-                            </tr>
+                    {{ range $.orders }}
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted d-block">Order ID</small>
+                                <code style="font-size:0.8rem;">{{ .OrderID }}</code>
+                            </div>
+                            <div class="text-center">
+                                <small class="text-muted d-block">Date</small>
+                                {{ if .PlacedAt.IsZero }}—{{ else }}{{ .PlacedAt.Format "Jan 2, 2006" }}{{ end }}
+                            </div>
+                            <div class="text-right">
+                                <small class="text-muted d-block">Order Total</small>
+                                <strong>{{ .TotalCostCurrency }} {{ formatPrice .TotalCostUnits .TotalCostNanos }}</strong>
+                            </div>
+                        </div>
+                        {{ if .Items }}
+                        <div class="card-body p-0">
+                            <table class="table table-sm mb-0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th class="pl-3">Item</th>
+                                        <th class="text-center">Qty</th>
+                                        <th class="text-right">Unit Price</th>
+                                        <th class="text-right pr-3">Line Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {{ range .Items }}
+                                <tr>
+                                    <td class="pl-3">{{ .ProductName }}</td>
+                                    <td class="text-center">{{ .Quantity }}</td>
+                                    <td class="text-right">{{ .Currency }} {{ formatPrice .UnitUnits .UnitNanos }}</td>
+                                    <td class="text-right pr-3">{{ .Currency }} {{ formatPrice .LineUnits .LineNanos }}</td>
+                                </tr>
+                                {{ end }}
+                                </tbody>
+                            </table>
+                        </div>
                         {{ end }}
-                        </tbody>
-                    </table>
+                    </div>
+                    {{ end }}
                     {{ else }}
-                    <p>No orders yet.</p>
+                    <p class="text-muted">No orders yet.</p>
                     {{ end }}
                 </div>
             </div>

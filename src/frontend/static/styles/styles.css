@@ -371,6 +371,11 @@ footer .footer-top .footer-social h4 {
   margin-bottom: 0;
 }
 
+footer .footer-text {
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
 footer .footer-top .footer-social div {
   width: 50%;
 }
