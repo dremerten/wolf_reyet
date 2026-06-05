@@ -216,6 +216,14 @@ header .top-left-logo-cymbal {
   height: 30px;
 }
 
+header .navbar-brand-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-left: 10px;
+  color: inherit;
+  white-space: nowrap;
+}
+
 header .navbar.sub-navbar .navbar-brand {
   padding: 0;
 }

@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"os"
 	"time"
 
 	"golang.org/x/oauth2"
@@ -37,6 +38,14 @@ func (fe *frontendServer) oauthConfig() *oauth2.Config {
 }
 
 func currentUser(r *http.Request) *oauthUser {
+	if os.Getenv("DISABLE_AUTH") == "true" {
+		return &oauthUser{
+			ID:      "dev-user",
+			Email:   "dev@local",
+			Name:    "Dev User",
+			Picture: "",
+		}
+	}
 	c, err := r.Cookie(cookieUser)
 	if err != nil || c.Value == "" {
 		return nil

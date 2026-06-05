@@ -9,8 +9,10 @@
   },
   "author": "Jonathan Lui",
   "license": "ISC",
+  "overrides": {
+    "protobufjs": "^7.5.5"
+  },
   "dependencies": {
-    "@google-cloud/profiler": "6.0.4",
     "@grpc/grpc-js": "1.14.3",
     "@grpc/proto-loader": "0.8.0",
     "@opentelemetry/api": "1.9.1",

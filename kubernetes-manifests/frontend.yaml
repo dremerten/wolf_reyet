@@ -19,6 +19,8 @@ metadata:
   labels:
     app: frontend
 spec:
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: frontend

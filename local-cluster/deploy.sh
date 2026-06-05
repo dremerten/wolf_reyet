@@ -3,6 +3,14 @@
 # Run from the repo root: ./local-cluster/deploy.sh
 set -euo pipefail
 
+# ── args ──────────────────────────────────────────────────────────────────────
+DISABLE_AUTH=false
+for arg in "$@"; do
+  if [[ "$arg" == "DISABLE_AUTH=true" ]]; then
+    DISABLE_AUTH=true
+  fi
+done
+
 # ── config ────────────────────────────────────────────────────────────────────
 if [[ ! -f ".env.local" ]]; then
   echo "ERROR: .env.local not found. Copy .env.local.example and fill in values."
@@ -30,3 +38,11 @@ echo "  ✓ google-oauth-secret applied"
 echo ""
 echo "── Build & deploy ───────────────────────────────────────────────────────"
 skaffold run --default-repo="$REGISTRY" --namespace="$NAMESPACE" --kube-context="$KUBE_CONTEXT"
+
+# ── auth mode ─────────────────────────────────────────────────────────────────
+echo ""
+echo "── Auth mode ────────────────────────────────────────────────────────────"
+kubectl --context="$KUBE_CONTEXT" set env deployment/frontend \
+  DISABLE_AUTH="$DISABLE_AUTH" \
+  -n "$NAMESPACE"
+echo "  ✓ frontend DISABLE_AUTH=$DISABLE_AUTH"

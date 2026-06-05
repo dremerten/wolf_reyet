@@ -39,10 +39,31 @@
     <link rel="stylesheet" type="text/css" href="{{ $.baseUrl }}/static/styles/cart.css">
     <link rel="stylesheet" type="text/css" href="{{ $.baseUrl }}/static/styles/order.css">
     <link rel="stylesheet" type="text/css" href="{{ $.baseUrl }}/static/styles/bot.css">
+    <script>
+    (function() {
+        function initUserDropdown() {
+            var btn = document.getElementById('userDropdown');
+            if (!btn) return;
+            var menu = btn.parentElement.querySelector('.dropdown-menu');
+            if (!menu) return;
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                var open = menu.classList.contains('show');
+                menu.classList.toggle('show', !open);
+                btn.setAttribute('aria-expanded', String(!open));
+            });
+            document.addEventListener('click', function() {
+                menu.classList.remove('show');
+                btn.setAttribute('aria-expanded', 'false');
+            });
+        }
+        document.addEventListener('DOMContentLoaded', initUserDropdown);
+    })();
+    </script>
     {{ if $.is_cymbal_brand }}
     <link rel='shortcut icon' type='image/x-icon' href='{{ $.baseUrl }}/static/favicon-cymbal.ico' />
     {{ else }}
-    <link rel='shortcut icon' type='image/x-icon' href='{{ $.baseUrl }}/static/favicon.ico' />
+    <link rel='shortcut icon' type='image/png' href='{{ $.baseUrl }}/static/images/wolf-rayet-vintage3.png' />
     {{ end }}
 </head>
 
@@ -61,7 +82,8 @@
                     {{ if $.is_cymbal_brand }}
                     <img src="{{ $.baseUrl }}/static/icons/Cymbal_NavLogo.svg" alt="" class="top-left-logo-cymbal" />
                     {{ else }}
-                    <img src="{{ $.baseUrl }}/static/icons/Hipster_NavLogo.svg" alt="" class="top-left-logo" />
+                    <img src="{{ $.baseUrl }}/static/images/wolf-rayet-vintage3.png" alt="" class="top-left-logo" />
+                    <span class="navbar-brand-text">Wolf Reyet Vintage</span>
                     {{ end }}
                 </a>
                 <div class="search-bar">

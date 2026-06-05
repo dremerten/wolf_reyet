@@ -15,31 +15,6 @@
         </div>
     </div>
 </footer>
-<script>
-(function() {
-    function initUserDropdown() {
-        var btn = document.getElementById('userDropdown');
-        if (!btn) return;
-        var menu = btn.parentElement.querySelector('.dropdown-menu');
-        if (!menu) return;
-        btn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            var open = menu.classList.contains('show');
-            menu.classList.toggle('show', !open);
-            btn.setAttribute('aria-expanded', String(!open));
-        });
-        document.addEventListener('click', function() {
-            menu.classList.remove('show');
-            btn.setAttribute('aria-expanded', 'false');
-        });
-    }
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initUserDropdown);
-    } else {
-        initUserDropdown();
-    }
-})();
-</script>
 </body>
 
 </html>
